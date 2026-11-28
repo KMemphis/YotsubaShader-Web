@@ -35,7 +35,7 @@ export default function technologies(ctx) {
 <p class="eyebrow">C# SHADERS</p>
 <h1 class="h-xl">Your shader, written in C#.</h1>
 <p class="lead">Use classes, structs, and methods to describe your shader. Attributes identify the stages, the values passed between them, and the resources supplied by your application.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="/get-started/first-shader/">Write your first shader ${icon('arrow-right')}</a><a class="btn btn-secondary" href="/syntaxes/hlsl/">Explore the HLSL vocabulary</a></div>
+<div class="hero-actions"><a class="btn btn-primary" href="__LEARN__/">Write your first shader ${icon('arrow-right')}</a><a class="btn btn-secondary" href="/syntaxes/hlsl/">Explore the HLSL vocabulary</a></div>
 </div></section>
 <section class="section language-foundations"><div class="container">
 <p class="language-status">The examples below use the current authoring API and the supported compiler path. HLSL is the default syntax throughout this guide; unsupported C# operations and resource paths are called out where they need additional implementation.</p>

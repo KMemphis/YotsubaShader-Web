@@ -22,7 +22,7 @@ const home = {
         <p class="lead"><span class="lead-u">Yotsuba Shader is an SDK for writing shaders in C#.</span> It covers Vertex, Fragment and Compute declarations, and the connected compiler emits SPIR-V plus backend source for the supported shader subset. Geometry, Hull, Domain and Ray Tracing are planned.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/playground/">Try Playground ${icon('arrow-right')}</a>
-          <a class="btn btn-secondary" href="/get-started/first-shader/">Write your first shader</a>
+          <a class="btn btn-secondary" href="__LEARN__/">Write your first shader</a>
         </div>
       </div>
       ${heroLive()}
@@ -224,7 +224,7 @@ public sealed class Material
       <h2>A portable shader library ecosystem for your framework or engine.</h2>
       <p>Shaders are ordinary C#, so a shader library is just a .NET library. Reuse your own types, use libraries from others, and share yours as a package on <a href="https://www.nuget.org/" rel="noopener">NuGet</a>, like any other C# code.</p>
       <code class="banner-code"><span class="tok-k">dotnet</span> add package Acme.Shaders.Lighting</code>
-      <a class="link-more" href="/get-started/">Get started ${icon('chevron-right')}</a>
+      <a class="link-more" href="__LEARN__/">Get started ${icon('chevron-right')}</a>
     </div>
   </div>
 </section>
@@ -279,7 +279,7 @@ public sealed class Material
     <h2 class="h-lg">Ready to write your first shader?</h2>
     <p class="lead" style="margin:16px auto 0">Build the repository, read the walkthrough, and see how a C# class becomes a shader stage.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="/get-started/first-shader/">Your first shader ${icon('arrow-right')}</a>
+      <a class="btn btn-primary" href="__LEARN__/">Your first shader ${icon('arrow-right')}</a>
       <a class="btn btn-secondary" href="${SITE.repo}" rel="noopener">${icon('github')} View on GitHub</a>
     </div>
   </div>

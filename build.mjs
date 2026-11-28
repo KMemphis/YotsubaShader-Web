@@ -21,7 +21,6 @@ import { SECTIONS, SITE, LEARN_URL } from './src/site.mjs';
 import { LOCALES, localePath, localizeHtml, translateText, i18nReport } from './src/i18n/index.mjs';
 
 import homePages from './src/pages/home.mjs';
-import getStarted from './src/pages/get-started.mjs';
 import syntaxes from './src/pages/syntaxes.mjs';
 import technologies from './src/pages/technologies.mjs';
 import community from './src/pages/community.mjs';
@@ -97,7 +96,7 @@ const REDIRECTS = {
 };
 
 // The documentation now lives at learn.yotsubashader.com. Every old address sends the visitor to the closest page there.
-const DOC_REDIRECTS = { '/resources/': '', '/technologies/language/': 'get-started/', '/technologies/compilation/': 'reference/compile/', '/technologies/spir-v/': 'reference/compile/', '/technologies/compiler/': 'reference/compile/', '/technologies/intermediate-representation/': 'reference/compile/', '/documentation/': 'reference/', '/documentation/yotsuba-shader/': 'reference/', ...legacyDocRedirects() };
+const DOC_REDIRECTS = { '/resources/': '', '/get-started/': '', '/get-started/first-shader/': '', '/get-started/build-from-source/': '', '/technologies/language/': 'get-started/', '/technologies/compilation/': 'reference/compile/', '/technologies/spir-v/': 'reference/compile/', '/technologies/compiler/': 'reference/compile/', '/technologies/intermediate-representation/': 'reference/compile/', '/documentation/': 'reference/', '/documentation/yotsuba-shader/': 'reference/', ...legacyDocRedirects() };
 
 function legacyDocRedirects() {
   const where = {
@@ -166,7 +165,6 @@ function build() {
 
   const pages = [
     ...resolve(homePages),
-    ...resolve(getStarted),
     ...resolve(syntaxes),
     ...resolve(technologies),
     ...resolve(community),

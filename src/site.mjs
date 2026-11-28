@@ -24,8 +24,8 @@ export const SITE = {
 
 /** Global navigation bar (left → right). */
 export const NAV = [
-  { id: 'get-started', label: 'Get Started', href: '/get-started/' },
-  { id: 'syntaxes', label: 'Syntaxes', href: '/syntaxes/' },
+  { id: 'get-started', label: 'Get Started', href: '__LEARN__/' },
+  { id: 'syntaxes', label: 'Syntaxes', href: '__LEARNPAGE__/reference/' },
   { id: 'playground', label: 'Playground', href: '/playground/' },
   { id: 'community', label: 'Community', href: '/community/' },
   { id: 'documentation', label: 'Documentation', href: '__LEARN__/reference/' },
@@ -46,15 +46,6 @@ export const SECTIONS = {
       ['Overview', '/'],
       ["What's New", '/whats-new/'],
       ['Resources', '__LEARN__/'],
-    ],
-  },
-  'get-started': {
-    title: 'Get Started',
-    href: '/get-started/',
-    sub: [
-      ['Overview', '/get-started/'],
-      ['Your First Shader', '/get-started/first-shader/'],
-      ['Build from Source', '/get-started/build-from-source/'],
     ],
   },
   syntaxes: {

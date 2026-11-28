@@ -7,7 +7,7 @@ The documentation is not part of this site: it lives at https://learn.yotsubasha
 | Section | URL | Sub-pages |
 | --- | --- | --- |
 | Home | `/` | `/whats-new/` (`/resources/` redirects to learn.yotsubashader.com) |
-| Get Started | `/get-started/` | `first-shader/`, `build-from-source/` |
+| Get Started | redirects to learn.yotsubashader.com | |
 | Styles | `/styles/` | `hlsl/`, `glsl/`, `metal/`, `vulkan/`, `wgsl/` |
 | Technologies | `/technologies/` | `language/`, `compiler/`, `intermediate-representation/`, `spir-v/` |
 | Community | `/community/` | `contributing/`, `licensing/` |
