@@ -44,6 +44,65 @@ Notice that `MyShaders` is a C# library like any other. That is the nice thing a
 
 ## 1. Create the folder and install the compiler
 
+### With the Hub (recommended)
+
+The Yotsuba Shader Hub installs the compiler and the plugin for your engine in a few clicks, and it checks that everything is in place. You do not need to type any command for it.
+
+Download the installer from the [latest release](https://github.com/KMemphis/YotsubaShader/releases/latest) and open it:
+
+- **macOS:** `Yotsuba-Shader-Hub-osx-arm64.pkg` (Apple silicon) or `Yotsuba-Shader-Hub-osx-x64.pkg` (Intel).
+- **Windows:** `Yotsuba-Shader-Hub-win-x64.exe` (or `win-arm64`).
+- **Linux:** `Yotsuba-Shader-Hub-linux-x64.AppImage` (or `linux-arm64`). Make it executable and run it.
+
+Use the installer, not the portable zip. If macOS or Windows warns that it comes from an unidentified developer, open it anyway: on macOS, right-click the app and choose **Open**; on Windows, choose **More info** and then **Run anyway**.
+
+The Hub opens on the **Install** screen. Read the first page, which also tells you whether the .NET SDK and the compiler are already on your computer, press **Continue**, accept the license and press **Continue** again.
+
+![The Hub's welcome page: the .NET SDK is found and the compiler is not installed yet](../../assets/get-started/hub/welcome.jpg)
+
+On **Components**, the compiler is always selected. Below it, choose the plugin for your engine:
+
+:::monogame
+Tick **MonoGame**.
+
+![Components with only MonoGame ticked under Engine plugins](../../assets/get-started/hub/components-monogame.jpg)
+:::
+
+:::kni
+Tick **KNI**.
+
+![Components with only KNI ticked under Engine plugins](../../assets/get-started/hub/components-kni.jpg)
+:::
+
+:::fna
+Tick **FNA**.
+
+![Components with only FNA ticked under Engine plugins](../../assets/get-started/hub/components-fna.jpg)
+:::
+
+:::godot
+Tick **Godot**.
+
+![Components with only Godot ticked under Engine plugins](../../assets/get-started/hub/components-godot.jpg)
+:::
+
+:::raylib silknet
+{{engine}} does not need a plugin: leave every box under **Engine plugins** unticked and keep only the compiler.
+
+![Components with the compiler only and no engine plugin ticked](../../assets/get-started/hub/components-compiler.jpg)
+:::
+
+Press **Continue** twice (the Location page only says where the plugins are stored), check the list on **Ready to install** and press **Install**. The Hub runs `dotnet tool update` for the compiler and `yotsuba plugin install` for the plugin and shows the output as it goes. The screenshots below install MonoGame; with another engine you see its name instead.
+
+![The Installing page: the compiler is done and the plugin is downloading from NuGet](../../assets/get-started/hub/installing.jpg)
+
+When the page says **All set**, press **Done**. The **Plugins** page of the Hub lists what is installed and whether it is up to date.
+
+![The Hub's Plugins page with MonoGame installed and up to date](../../assets/get-started/hub/plugins.jpg)
+
+From now on, from any folder, the compiler is called with `yotsuba`. If the Hub fails at some step, it marks the step in the log and you can try again; if it still fails, use the CLI below.
+### Create the folder
+
 ```bash
 mkdir Tutorial
 ```
@@ -51,6 +110,8 @@ mkdir Tutorial
 ```bash
 cd Tutorial
 ```
+
+### If you cannot use the Hub: install the CLI
 
 ```bash
 dotnet tool install --global YotsubaShader.Compiler.CLI
