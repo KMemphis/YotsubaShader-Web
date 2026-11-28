@@ -56,6 +56,8 @@ function finalize(html, pagePath, locale) {
     .replace(/__FILM_LANG__/g, () => L.htmlLang)
     .replace('__HTMLLANG__', () => L.htmlLang)
     .replace('<!--LANGREDIRECT-->', () => redirect)
+    // __LEARNPAGE__/<path> keeps the path and picks the visitor's language: learn serves its pages under /en/ and /es/.
+    .replace(/__LEARNPAGE__\/([^"'\s)<]*)/g, (_, path) => `${LEARN_URL}/${locale}/${path}`)
     .replace(/__LEARN__\/[^"'\s)<]*/g, () => `${LEARN_URL}/`)
     .replace('<!--SEO-->', () => seoTags(pagePath, locale))
     .replace('<!--I18N-->', () => strings)
@@ -111,7 +113,7 @@ function footer() {
       <p><a href="mailto:${SITE.email}">${SITE.email}</a></p>
     </div>
     <div class="foot-cols">
-      ${col('Explore', [['Get Started', '__LEARN__/'], ['Syntaxes', '/syntaxes/'], ['Playground', '/playground/'], ["What's New", '/whats-new/'], ['Resources', '__LEARN__/']])}
+      ${col('Explore', [['Get Started', '__LEARN__/'], ['Syntaxes', '__LEARNPAGE__/reference/'], ['Playground', '/playground/'], ["What's New", '/whats-new/'], ['Resources', '__LEARN__/']])}
       ${col('Documentation', [['Documentation', '__LEARN__/']])}
       ${col('Community', [['Community', '/community/'], ['Contributing', '/community/contributing/'], ['Contact', '/community/contact/'], ['GitHub', SITE.repo], ['Sponsor on GitHub', SITE.sponsors], ['Donations', '/donations/']])}
       ${col('Legal', [['Licensing', '/community/licensing/'], ['Sponsors', '/donations/sponsors/']])}

@@ -25,7 +25,7 @@ export const SITE = {
 /** Global navigation bar (left → right). */
 export const NAV = [
   { id: 'get-started', label: 'Get Started', href: '__LEARN__/' },
-  { id: 'syntaxes', label: 'Syntaxes', href: '/syntaxes/' },
+  { id: 'syntaxes', label: 'Syntaxes', href: '__LEARNPAGE__/reference/' },
   { id: 'playground', label: 'Playground', href: '/playground/' },
   { id: 'community', label: 'Community', href: '/community/' },
   { id: 'documentation', label: 'Documentation', href: '__LEARN__/reference/' },
