@@ -8,6 +8,14 @@ Este capítulo parte de un shader que ya está escrito. Lo copias, lo compilas a
 
 ## El shader
 
+Instala el compilador con el Yotsuba Shader Hub: descarga el instalador de tu sistema desde la [última versión](https://github.com/KMemphis/YotsubaShader/releases/latest) (usa el instalador, no el zip portable), ábrelo, acepta la licencia y, en **Components**, deja solo el compilador. Una API gráfica no necesita plugin de motor, así que deja sin marcar todas las casillas de **Engine plugins**. Después pulsa **Continue** hasta **Install** y espera a **All set**.
+
+![Components con solo el compilador y ningún plugin de motor marcado](../../assets/get-started/hub/components-compiler.jpg)
+
+![El Hub al terminar la instalación](../../assets/get-started/hub/finish.jpg)
+
+Si no puedes usar el Hub, el primer comando del bloque de abajo instala el compilador desde una terminal. Si usaste el Hub, sáltate ese comando y ejecuta los otros dos.
+
 Instala la CLI una sola vez y crea un proyecto para el shader:
 
 ```bash
