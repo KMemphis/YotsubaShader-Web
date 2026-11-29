@@ -21,7 +21,7 @@ Not to be confused with the manga "Yotsuba&!". This project is a shader compiler
 - [Documentation](https://learn.yotsubashader.com): guides and reference
 - [NuGet packages](https://www.nuget.org/packages?q=YotsubaShader): all YotsubaShader.* packages
 - [GitHub](https://github.com/KMemphis): source code and issues
-- [Playground](REPLACE_WITH_PLAYGROUND_URL): example shaders to try and copy
+- [Playground](https://yotsubashader.com/playground/): example shaders to try and copy
 
 ## Main NuGet packages
 
