@@ -111,7 +111,9 @@ jobs:
           path: Web/dist
 
   deploy:
-    if: github.event_name != 'pull_request'   # los pull requests solo construyen
+    # Los pull requests solo construyen. `check` se omite fuera de la ejecución horaria y, sin esta condición explícita, GitHub
+    # omitiría también `deploy` (un trabajo omitido más arriba en la cadena de `needs` lo arrastra).
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.event_name != 'pull_request' }}
     needs: build
     runs-on: ubuntu-latest
     environment:
