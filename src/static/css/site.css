@@ -191,6 +191,13 @@ a.api-row:hover span { color: var(--text); }
 .feature > * { min-width: 0; }
 .feature--rev > :first-child { order: 2; }
 .feature h2 { margin-bottom: 18px; }
+.feature--stack { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.feature--stack > div:first-child { max-width: 760px; }
+.feature-shots { display: grid; gap: 12px; }
+.feature-shot { margin: 0; }
+.feature-shot--code { width: 33.5%; min-width: 240px; }
+.feature-shot--tall { width: 57.5%; min-width: 280px; }
+.feature-shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border, rgba(255,255,255,.12)); }
 .feature p { color: var(--text-3); }
 .media-frame { border-radius: var(--radius); overflow: hidden; background: var(--elev); border: 1px solid var(--line-soft); }
 .media-frame img { display: block; width: 100%; height: auto; }
@@ -1004,8 +1011,17 @@ main { position: relative; }
 .engine-strip { list-style: none; margin: 28px 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .engine-strip a { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 8px; border: 1px solid var(--border, rgba(255,255,255,.12)); border-radius: 14px; color: inherit; text-decoration: none; font-weight: 600; }
 .engine-strip a:hover { border-color: var(--accent, #ff4f9a); }
+.engine-strip .engine-planned > div { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 8px; border: 1px dashed var(--border, rgba(255,255,255,.12)); border-radius: 14px; font-weight: 600; }
+.engine-strip .engine-planned small { font-weight: 500; opacity: .7; }
 .engine-strip img { width: 48px; height: 48px; object-fit: contain; border-radius: 10px; }
 .engine-strip--apis { grid-template-columns: repeat(6, 1fr); margin-top: 16px; }
 .engine-strip--apis img { width: auto; max-width: 72px; height: 32px; border-radius: 0; }
 @media (max-width: 900px) { .engine-strip--apis { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 560px) { .engine-strip { grid-template-columns: repeat(2, 1fr); } }
+
+/* ------------------------------------------------------------ showcases: live thumbnail of a project */
+.thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; margin-bottom: 22px; background: #000; border: 1px solid var(--line-soft, rgba(255,255,255,.1)); }
+.thumb iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; transform: scale(var(--thumb-scale, .25)); pointer-events: none; }
+.thumb-link { position: absolute; inset: 0; z-index: 1; }
+/* In a card the thumbnail goes edge to edge, flush with the top and the sides (the card has 36px of padding). */
+.panel .thumb { margin: -36px -36px 24px; border: 0; border-radius: var(--radius) var(--radius) 0 0; }

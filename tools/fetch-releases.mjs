@@ -1,6 +1,7 @@
 // Downloads the releases and contributors of the repository from the GitHub API and writes src/data/releases.json,
-// which the What's New page renders. The site build never calls the network: run this when there is a new release,
-// then commit the JSON.
+// which the What's New page renders. The site build itself (build.mjs) never calls the network: the Pages workflow
+// runs this script right before it (and every hour it republishes the site if a newer release exists). Run it by hand
+// only to refresh the JSON you commit as a fallback.
 //
 //   node tools/fetch-releases.mjs
 //   GITHUB_TOKEN=... node tools/fetch-releases.mjs     (optional: raises the rate limit from 60 to 5000 per hour)

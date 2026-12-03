@@ -113,7 +113,7 @@ function footer() {
       <p><a href="mailto:${SITE.email}">${SITE.email}</a></p>
     </div>
     <div class="foot-cols">
-      ${col('Explore', [['Get Started', '__LEARN__/'], ['Syntaxes', '__LEARNPAGE__/reference/'], ['Playground', '/playground/'], ["What's New", '/whats-new/'], ['Resources', '__LEARN__/']])}
+      ${col('Explore', [['Get Started', '__LEARN__/'], ['Syntaxes', '__LEARNPAGE__/reference/'], ['Playground', '/playground/'], ["What's New", '/whats-new/'], ['Showcases', '/showcases/']])}
       ${col('Documentation', [['Documentation', '__LEARN__/']])}
       ${col('Community', [['Community', '/community/'], ['Contributing', '/community/contributing/'], ['Contact', '/community/contact/'], ['GitHub', SITE.repo], ['Sponsor on GitHub', SITE.sponsors], ['Donations', '/donations/']])}
       ${col('Legal', [['Licensing', '/community/licensing/'], ['Sponsors', '/donations/sponsors/']])}

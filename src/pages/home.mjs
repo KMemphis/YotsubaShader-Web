@@ -18,6 +18,7 @@ const home = {
   <div class="container">
     <div class="hero-intro">
       <div class="hero-copy">
+        <p class="eyebrow">C# AS A SHADER LANGUAGE</p>
         <h1 class="h-xl">Write Shaders in C#.</h1>
         <p class="lead"><span class="lead-u">Yotsuba Shader is an SDK for writing shaders in C#.</span> It covers Vertex, Fragment and Compute declarations, and the connected compiler emits SPIR-V plus backend source for the supported shader subset. Geometry, Hull, Domain and Ray Tracing are planned.</p>
         <div class="hero-actions">
@@ -36,10 +37,12 @@ const home = {
     <div class="center">
       <p class="eyebrow">ENGINES AND FRAMEWORKS</p>
       <h2 class="h-lg" id="engines-home-title">Write the shader once. Use it in your engine.</h2>
-      <p class="lead">Guides and reference for MonoGame, KNI, FNA, Godot, raylib-cs and Silk.NET.</p>
+      <p class="lead">Guides and reference for MonoGame, KNI, FNA, Godot, raylib-cs and Silk.NET. Unity, Unreal and Stride are planned.</p>
     </div>
     <ul class="engine-strip">
-      ${[['monogame', 'MonoGame', 'png'], ['kni', 'KNI', 'png'], ['fna', 'FNA', 'png'], ['godot', 'Godot', 'svg'], ['raylib', 'raylib-cs', 'png'], ['silknet', 'Silk.NET', 'svg']].map(([id, name, ext]) => `<li><a href="__LEARN__/engines/${id}-reference/">${ext ? `<img src="/img/engines/${id}.${ext}" alt="" width="48" height="48">` : ''}<span>${name}</span></a></li>`).join('')}
+      ${[['monogame', 'MonoGame', 'png'], ['kni', 'KNI', 'png'], ['fna', 'FNA', 'png'], ['godot', 'Godot', 'svg'], ['raylib', 'raylib-cs', 'png'], ['silknet', 'Silk.NET', 'svg'], ['unity', 'Unity', 'svg', true], ['unreal', 'Unreal', 'svg', true], ['stride', 'Stride', 'png', true]].map(([id, name, ext, planned]) => planned
+        ? `<li class="engine-planned"><div><img src="/img/engines/${id}.${ext}" alt="" width="48" height="48"><span>${name}</span></div></li>`
+        : `<li><a href="__LEARN__/engines/${id}-reference/">${ext ? `<img src="/img/engines/${id}.${ext}" alt="" width="48" height="48">` : ''}<span>${name}</span></a></li>`).join('')}
     </ul>
     <p class="lead center mt-24">Or compile it for your own engine, for the graphics API you use.</p>
     <ul class="engine-strip engine-strip--apis">
@@ -69,7 +72,7 @@ const home = {
       </article>
       <article class="stages-timeline-item stages-timeline-item--roadmap">
         <div class="stages-timeline-copy">
-          <p class="stages-timeline-date">March 2027 · Planned</p>
+          <p class="stages-timeline-date">March 2027</p>
           <h3><span lang="en">Geometry</span>, <span lang="en">Hull</span>, <span lang="en">Domain</span></h3>
           <p>Planned support for geometry processing and GPU tessellation.</p>
         </div>
@@ -80,7 +83,7 @@ const home = {
       </article>
       <article class="stages-timeline-item stages-timeline-item--ray">
         <div class="stages-timeline-copy">
-          <p class="stages-timeline-date">October 2027 · Planned</p>
+          <p class="stages-timeline-date">October 2027</p>
           <h3>4. Ray tracing pipeline</h3>
           <p>Planned support for the programmable stages that make ray tracing extensible.</p>
           <ul class="stages-timeline-stage-list">
@@ -145,7 +148,6 @@ public VertexOutput Vertex(
 <section class="section section--rule" id="compile-formats">
   <div class="container">
     <div class="center">
-      <p class="eyebrow"><span class="badge badge--plain">Available now</span></p>
       <h2 class="h-lg">Write shaders once. Compile to multiple formats.</h2>
       <p class="lead">The current CLI turns one supported C# shader into SPIR-V, HLSL, GLSL, GLSL ES, MSL, WGSL and C++. The <code>compile</code> command writes target files to an output directory, while <code>add</code> writes a readable <code>YotsubaShader.g.cs</code> accessor file beside the project. Add a language version after the name, like <code>--target glsl:430</code>, when a driver needs it.</p>
     </div>
@@ -157,7 +159,6 @@ public VertexOutput Vertex(
 <section class="section section--rule" id="project-targets">
   <div class="container feature">
     <div>
-      <p class="eyebrow"><span class="badge badge--plain">Available now</span></p>
       <h2 class="h-lg">Generate accessors from the <code>.csproj</code>.</h2>
       <p>A project build can invoke the CLI <code>add</code> command and generate <code>YotsubaShader.g.cs</code> beside the project. The file contains the compiled SPIR-V bytes and readable HLSL, GLSL, GLSL ES, MSL and, if you ask for it with <code>--target wgsl</code>, WGSL accessors for each discovered shader stage.</p>
       <p class="mt-24"><a class="link-more" href="__LEARN__/reference/compile/">Read the current build workflow ${icon('chevron-right')}</a></p>
@@ -170,9 +171,8 @@ public VertexOutput Vertex(
 </section>
 
 <section class="section section--rule" id="ide-diagnostics">
-  <div class="container feature feature--rev">
+  <div class="container feature feature--stack">
     <div>
-      <p class="eyebrow"><span class="badge badge--plain">Planned</span></p>
       <h2 class="h-lg">Catch shader errors while you code.</h2>
       <p>The playground exposes C# diagnostics and shader discovery today. Shader-specific IDE diagnostics and per-backend compatibility analysis are planned.</p>
       <p>Inputs, outputs, resources, locations, bindings and stages are already declared explicitly with attributes. Those declarations are the foundation for reporting incompatible functions and interface mistakes before a shader reaches the GPU.</p>
@@ -183,24 +183,24 @@ public VertexOutput Vertex(
       </ul>
       <p class="mt-24"><a class="link-more" href="__LEARN__/reference/compile/">Read the current validation status ${icon('chevron-right')}</a></p>
     </div>
-    <div>${code('csharp', `using Microsoft.Xna.Framework;
-using YotsubaShader.HlslSyntax;
-using YotsubaShader.HlslSyntax.Resources;
+    <div class="feature-shots">
+      <figure class="feature-shot feature-shot--code"><img src="/img/diagnostics-code.webp" alt="A C# shader struct with a built-in declared twice: SV_Position and SV_POSITION, with the second one underlined as an error" width="466" height="352" loading="lazy"></figure>
+      <figure class="feature-shot"><img src="/img/diagnostics-errors.webp" alt="Two YS0204 errors in the IDE: Position appears more than once as output of Vs, and FragCoord appears more than once as input of Fs. Each built-in is declared only once per stage." width="1452" height="312" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
 
-public struct VertexOutput
-{
-    [SV_Position]
-    public Vector4 Position;
-
-    [COLOR]
-    public Vector4 Color;
-}
-
-public sealed class Material
-{
-    [cbuffer, register(RegisterPrefix.b, 0)]
-    public float Exposure;
-}`, 'Interfaces.cs')}</div>
+<section class="section section--rule" id="shader-targets">
+  <div class="container feature feature--stack">
+    <div>
+      <h2 class="h-lg">Choose the graphics APIs your shader must run on.</h2>
+      <p>List the APIs you ship to with <code>[ShaderTargets]</code>. The IDE and the build check the shader against all of them and report what one of them is missing.</p>
+      <p class="mt-24"><a class="link-more" href="__LEARN__/reference/targets/">Read how [ShaderTargets] works ${icon('chevron-right')}</a></p>
+    </div>
+    <div class="feature-shots">
+      <figure class="feature-shot feature-shot--tall"><img src="/img/targets-code.webp" alt="A shader class with ShaderTargets for Vulkan 1.1 to 1.4, OpenGL 4.3, OpenGL ES 3.1, Direct3D 11 and 12, Metal and WebGPU, and a double variable underlined as an error" width="1096" height="810" loading="lazy"></figure>
+      <figure class="feature-shot"><img src="/img/targets-error.webp" alt="YS0701: 'double' is not available in all graphics APIs. Optional in Vulkan 1.1 to 1.4 and Direct3D 11 and 12; missing in OpenGL ES 3.1, Metal 1 to 4 and WebGPU 1.0." width="1908" height="146" loading="lazy"></figure>
+    </div>
   </div>
 </section>
 
@@ -318,4 +318,37 @@ ${releasesSection(`<div class="panel">
 `,
 };
 
-export default [home, whatsNew];
+/* ------------------------------------------------------------ Showcases */
+const showcases = {
+  path: '/showcases/',
+  section: 'home',
+  title: 'Showcases',
+  description: 'Projects built with Yotsuba Shader.',
+  scripts: ['/js/showcases.js'],
+  body: `
+<section class="hero hero--compact">
+  <div class="container">
+    <h1 class="h-xl">Showcases</h1>
+    <p class="lead">Projects built with Yotsuba Shader.</p>
+  </div>
+  <hr class="hero-rule">
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      <div class="panel">
+        <div class="thumb">
+          <iframe src="https://karinyrachell13-jpg.github.io/Battleship/" title="Battleship" width="1280" height="800" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+          <a class="thumb-link" href="https://karinyrachell13-jpg.github.io/Battleship/" target="_blank" rel="noopener" aria-label="Battleship"></a>
+        </div>
+        <h2 class="h-md" style="font-size:20px;margin-bottom:10px">Battleship</h2>
+        <p class="card-body">A complete game that runs on 76 shaders written in C# with Yotsuba Shader.</p>
+        <p class="mt-24"><a class="link-more" href="https://karinyrachell13-jpg.github.io/Battleship/" target="_blank" rel="noopener">Play Battleship ${icon('chevron-right')}</a></p>
+      </div>
+    </div>
+    <p class="mt-24">Want to add yours? Send the request to <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
+  </div>
+</section>`,
+};
+
+export default [home, whatsNew, showcases];

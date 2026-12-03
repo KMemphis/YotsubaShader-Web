@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'   # cada hora: si hay un release nuevo que la web aún no muestra, la vuelve a publicar
 
 permissions:
   contents: read
@@ -19,7 +21,30 @@ env:
   SITE_URL: https://yotsubashader.com     # sin barra final
 
 jobs:
+  # Solo en la ejecución horaria: mira el último release de GitHub y compara con lo que muestra la web publicada
+  # (cada release tiene un ancla id="vX.Y.Z" en /whats-new/). Si falta, build y deploy se ejecutan; si no, se omiten.
+  check:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      stale: ${{ steps.compare.outputs.stale }}
+    steps:
+      - id: compare
+        env:
+          GH_TOKEN: ${{ secrets.MAIN_REPO_TOKEN || github.token }}
+        run: |
+          latest=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/KMemphis/YotsubaShader/releases/latest | python3 -c "import json,sys; print(json.load(sys.stdin)['tag_name'])")
+          echo "Último release: $latest"
+          if curl -fsS "${SITE_URL}/whats-new/" | grep -qF "id=\"$latest\""; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: check
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.check.outputs.stale == 'true') }}
     runs-on: ubuntu-latest
     steps:
       # El build lee los proyectos YotsubaShader.*Syntax (referencia de atributos) y algunos archivos de
@@ -55,6 +80,14 @@ jobs:
       - name: Construir el playground (compilador en WebAssembly)
         working-directory: Web
         run: npm run playground
+
+      # La lista de releases sale de la API de GitHub en cada build. Si la llamada falla, se queda el releases.json
+      # del repositorio (el script no escribe nada si falla) y la web se publica igualmente.
+      - name: Traer los releases de GitHub
+        working-directory: Web
+        env:
+          GITHUB_TOKEN: ${{ secrets.MAIN_REPO_TOKEN || github.token }}
+        run: node tools/fetch-releases.mjs || echo "::warning::No se pudieron traer los releases; se usa src/data/releases.json"
 
       - name: Construir la web
         working-directory: Web
