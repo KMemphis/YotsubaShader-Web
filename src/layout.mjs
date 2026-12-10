@@ -98,7 +98,7 @@ function subNav(sectionId, currentPath) {
     .map(([label, href]) => `<a href="${href}"${href === currentPath ? ' aria-current="page"' : ''}>${label}</a>`)
     .join('');
   return `<div class="subnav"><div class="subnav-inner">${s.standard
-    ? `<a class="subnav-title subnav-title--std" href="__LEARN__/reference/compile/" aria-label="Compiles to ${OUTPUT_FORMATS.join(', ')}"><span class="std-lead">Compiles to</span><span class="spirv-chip spirv-chip--sm"><img src="/img/backends/spirv.svg" alt="SPIR-V"></span>${AVAILABLE_BACKENDS.filter((b) => b.format !== 'SPIR-V').map((b) => `<span class="fmt${b.logo ? ' fmt--logo' : ''}" title="${esc(b.name)}">${b.logo ? `<img src="${b.logo}" alt="${esc(b.name)}">` : ''}${esc(b.format)}</span>`).join('')}<span class="fmt">C++</span><span class="fmt fmt--more" title="${CROSS_FORMATS.join(', ')}">+${CROSS_FORMATS.length}</span></a>`
+    ? `<a class="subnav-title subnav-title--std" href="__LEARN__/reference/compile/" aria-label="Compiles to ${OUTPUT_FORMATS.join(', ')}"><span class="std-lead">Compiles to</span><span class="spirv-chip spirv-chip--sm"><img src="/img/backends/spirv.svg" alt="SPIR-V"></span>${AVAILABLE_BACKENDS.filter((b) => b.format !== 'SPIR-V').map((b) => `<span class="fmt${b.logo ? ' fmt--logo' : ''}" title="${esc(b.name)}">${b.logo ? `<img src="${b.logo}" alt="${esc(b.name)}">` : ''}${esc(b.format)}</span>`).join('')}<span class="fmt fmt--more" title="${CROSS_FORMATS.join(', ')}">+${CROSS_FORMATS.length}</span></a>`
     : `<a class="subnav-title" href="${s.href}">${s.title}</a>`}<nav class="subnav-links" aria-label="${s.title}">${links}</nav></div></div>`;
 }
 

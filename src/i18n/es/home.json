@@ -110,7 +110,7 @@
  "What’s new in Yotsuba Shader": "Novedades de Yotsuba Shader",
  "Explore the latest updates in the language, the compiler and related technologies.": "Descubre las últimas novedades del lenguaje, el compilador y las tecnologías relacionadas.",
  "One shader. Five ways to write it.": "Un shader. Cinco formas de escribirlo.",
- "Compiles to SPIR-V, HLSL, MSL, WGSL, GLSL, GLSL ES, C++": "Compila a SPIR-V, HLSL, MSL, WGSL, GLSL, GLSL ES y C++",
+ "Compiles to SPIR-V, HLSL, MSL, WGSL, GLSL, GLSL ES, CUDA, C++": "Compila a SPIR-V, HLSL, MSL, WGSL, GLSL, GLSL ES, CUDA y C++",
  "A supported C# shader is compiled by Yotsuba Shader to SPIR-V. SPIR-V is one of the outputs, Yotsuba ShaderCross translates it to HLSL, MSL, C++, GLSL and GLSL ES, and naga translates it to WGSL.": "Yotsuba Shader compila un shader C# compatible a SPIR-V. SPIR-V es una de las salidas, Yotsuba ShaderCross lo traduce a HLSL, MSL, C++, GLSL y GLSL ES, y naga lo traduce a WGSL.",
  "ENGINES AND FRAMEWORKS": "ENGINES Y FRAMEWORKS",
  "Write the shader once. Use it in your engine.": "Escribe el shader una vez. Úsalo en tu engine.",

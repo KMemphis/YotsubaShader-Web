@@ -46,7 +46,7 @@ const home = {
     </ul>
     <p class="lead center mt-24">Or compile it for your own engine, for the graphics API you use.</p>
     <ul class="engine-strip engine-strip--apis">
-      ${[['opengl', 'OpenGL'], ['direct3d', 'Direct3D'], ['vulkan', 'Vulkan'], ['metal', 'Metal'], ['webgl', 'WebGL'], ['webgpu', 'WebGPU']].map(([page, name]) => `<li><a href="__LEARN__/custom-engine/${page}/"><img src="/img/apis/${{ direct3d: 'directx' }[page] ?? page}.svg" alt="" height="32"><span>${name}</span></a></li>`).join('')}
+      ${[['opengl', 'OpenGL'], ['direct3d', 'Direct3D'], ['vulkan', 'Vulkan'], ['metal', 'Metal'], ['webgl', 'WebGL'], ['webgpu', 'WebGPU'], ['cuda', 'CUDA']].map(([page, name]) => `<li><a href="__LEARN__/custom-engine/${page}/"><img src="/img/apis/${{ direct3d: 'directx' }[page] ?? page}.svg" alt="" height="32"><span>${name}</span></a></li>`).join('')}
     </ul>
   </div>
 </section>

@@ -44,5 +44,14 @@
       { "name": "Spatial", "value": 0 },
       { "name": "CanvasItem", "value": 1 }
     ]
-  }
+  },
+  {
+  "name": "cuda",
+  "description": "CUDA backend. Compiles compute shaders to CUDA C++ (.cu).",
+  "package": "YotsubaShader.Extensions.CUDA",
+  "extension": ".cu",
+  "method": "ToCUDA",
+  "text": true
+}
+
 ]

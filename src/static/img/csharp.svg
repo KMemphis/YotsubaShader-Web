@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 144" fill="none">
+  <defs>
+    <clipPath id="hex">
+      <path d="M58.5 2.5a11 11 0 0 1 11 0l51 29.4a11 11 0 0 1 5.5 9.5v61.2a11 11 0 0 1-5.5 9.5l-51 29.4a11 11 0 0 1-11 0L7.5 112.1A11 11 0 0 1 2 102.6V41.4a11 11 0 0 1 5.5-9.5L58.5 2.5Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#hex)">
+    <!-- Top / Left light purple -->
+    <rect width="128" height="144" fill="#9B72C7"/>
+    <!-- Bottom deep purple (from bottom-left edge through center to bottom-right edge) -->
+    <polygon points="0,109 64,72 128,109 128,144 0,144" fill="#28005C"/>
+    <!-- Right wedge medium-dark purple -->
+    <polygon points="64,72 128,35 128,109" fill="#3D0087"/>
+    <!-- White C ring (cut open on the right wedge) -->
+    <path fill="#FFFFFF" d="M64 26A46 46 0 1 0 103.8 95L84.8 84A24 24 0 1 1 84.8 60L103.8 49A45.9 45.9 0 0 0 64 26Z"/>
+    <!-- White # symbol in the right wedge -->
+    <path fill="#FFFFFF" d="M98.5 60h3.8l-1.2 8h5.2l1.2-8h3.8l-1.2 8h4.4v3.4h-4.9l-.8 5.2h4.7v3.4h-5.2l-1.2 8h-3.8l1.2-8h-5.2l-1.2 8h-3.8l1.2-8h-4.2v-3.4h4.7l.8-5.2h-4.5V68h5l1.2-8Zm2.1 11.4-.8 5.2h5.2l.8-5.2h-5.2Z"/>
+  </g>
+</svg>

@@ -124,7 +124,7 @@ export default function playground() {
           <button class="pg-output-card" role="tab" type="button" data-tab="glsl" aria-selected="false"><span class="pg-output-card-symbol pg-output-card-symbol--logo" aria-hidden="true"><img src="/img/backends/opengl.svg" alt=""></span><span><strong>GLSL</strong><small>OpenGL</small></span></button>
           <button class="pg-output-card" role="tab" type="button" data-tab="gles" aria-selected="false"><span class="pg-output-card-symbol pg-output-card-symbol--logo" aria-hidden="true"><img src="/img/backends/webgl.svg" alt=""></span><span><strong>GLSL ES</strong><small>WebGL</small></span></button>
           <button class="pg-output-card" role="tab" type="button" data-tab="msl" aria-selected="false"><span class="pg-output-card-symbol" aria-hidden="true">${icon('box')}</span><span><strong>MSL</strong><small>Metal</small></span></button>
-          <button class="pg-output-card" role="tab" type="button" data-tab="cpp" aria-selected="false"><span class="pg-output-card-symbol" aria-hidden="true">${icon('cpu')}</span><span><strong>C++</strong><small>CPU</small></span></button>
+          <button class="pg-output-card" role="tab" type="button" data-tab="cuda" aria-selected="false"><span class="pg-output-card-symbol pg-output-card-symbol--logo" aria-hidden="true"><img src="/img/backends/cuda.svg" alt=""></span><span><strong>CUDA</strong><small>NVIDIA</small></span></button>
           <button class="pg-output-card" role="tab" type="button" data-tab="image" aria-selected="false" hidden><span><strong>Input image</strong></span></button>
         </div>
       </nav>
@@ -135,7 +135,7 @@ export default function playground() {
         <div class="pg-panel" data-panel="glsl" role="tabpanel" hidden></div>
         <div class="pg-panel" data-panel="gles" role="tabpanel" hidden></div>
         <div class="pg-panel" data-panel="msl" role="tabpanel" hidden></div>
-        <div class="pg-panel" data-panel="cpp" role="tabpanel" hidden></div>
+        <div class="pg-panel" data-panel="cuda" role="tabpanel" hidden></div>
         <div class="pg-panel" data-panel="image" role="tabpanel" hidden>
           <figure class="pg-figure">
             <img id="pg-image" alt="" width="720" height="1080" decoding="async">

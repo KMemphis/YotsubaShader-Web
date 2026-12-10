@@ -52,5 +52,6 @@
  "Cubemap.cs(7, 6)",
  "Cubemap.cs(14, 50)",
  "WebGL 2",
- "HLSL, MSL, WGSL, GLSL, GLSL ES, C++"
+ "HLSL, MSL, WGSL, GLSL, GLSL ES, C++",
+ "HLSL, MSL, WGSL, GLSL, GLSL ES, CUDA, C++"
 ]
