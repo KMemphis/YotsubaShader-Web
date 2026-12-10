@@ -152,7 +152,7 @@
           diagnostics: [{ severity: 'info', message: 'Demo output. Connect the compiler to see real results.', line: 1, column: 1 }],
           shaders: [{ name: names[names.length - 1] || 'Shader', entryPoints: stages.map((m) => ({ name: m[3], stage: m[1], returnType: m[2], parameters: [] })) }],
           spirv: { text: '; demo: SPIR-V text appears here\nOpCapability Shader\nOpMemoryModel Logical GLSL450' },
-          outputs: [{ name: names[names.length - 1] || 'Shader', stages: stages.map((m) => ({ name: m[3], stage: m[1], hlsl: '// HLSL output', glsl: '#version 450\n// GLSL output', glslEs: '#version 300 es\n// GLSL ES output', msl: '// MSL output', cpp: '// C++ output' })) }],
+          outputs: [{ name: names[names.length - 1] || 'Shader', stages: stages.map((m) => ({ name: m[3], stage: m[1], hlsl: '// HLSL output', glsl: '#version 450\n// GLSL output', glslEs: '#version 300 es\n// GLSL ES output', msl: '// MSL output', cuda: '// CUDA output' })) }],
         };
       },
     };
@@ -1194,11 +1194,93 @@
     renderBackendOutput('glsl', 'GLSL', 'glsl', outputs);
     renderBackendOutput('gles', 'GLSL ES', 'glslEs', outputs);
     renderBackendOutput('msl', 'MSL', 'msl', outputs);
-    renderBackendOutput('cpp', 'C++', 'cpp', outputs);
+    renderBackendOutput('cuda', 'CUDA', 'cuda', outputs);
+    compileCudaOutputs(outputs);
     updateLivePreview(outputs);
     if (focusResults) selectTab(sp && sp.text ? 'spirv' : 'shaders');
     if (focusResults && mobileViewport.matches) setMobileView('results');
     return errors;
+  }
+
+  /* ---------------------------------------------------------- Slang CUDA */
+  const SLANG_STAGE_COMPUTE = 6;
+  let slangPromise = null;
+  let cudaCompileSeq = 0;
+
+  function getSlangCompiler() {
+    if (!slangPromise) {
+      const base = new URL(root + 'slang-wasm/', location.href);
+      slangPromise = import(new URL('slang-wasm.js', base).href)
+        .then((mod) => (mod.default || mod)({
+          locateFile: (path) => new URL(path, base).href,
+        }))
+        .then((slang) => {
+          const cudaTarget = slang.getCompileTargets().find((t) => t.name === 'CUDA');
+          if (!cudaTarget) throw new Error('CUDA target not available in slang-wasm.');
+          const globalSession = slang.createGlobalSession();
+          if (!globalSession) throw new Error(slang.getLastError()?.message || 'Failed to create Slang global session.');
+          return { slang, cudaTargetValue: cudaTarget.value, globalSession };
+        })
+        .catch((err) => {
+          slangPromise = null;
+          throw err;
+        });
+    }
+    return slangPromise;
+  }
+
+  async function compileHlslToCuda(moduleName, entryName, hlslSource) {
+    const { slang, cudaTargetValue, globalSession } = await getSlangCompiler();
+    let session = null;
+    let module = null;
+    let entryPoint = null;
+    let program = null;
+    let linked = null;
+    try {
+      session = globalSession.createSession(cudaTargetValue);
+      if (!session) throw new Error(slang.getLastError()?.message || 'Failed to create Slang session.');
+      const safeName = String(moduleName || 'shader').replace(/[^A-Za-z0-9_]/g, '_');
+      module = session.loadModuleFromSource(hlslSource, safeName, `${safeName}.slang`);
+      if (!module) throw new Error(slang.getLastError()?.message || 'Slang failed to load HLSL module.');
+      entryPoint = module.findAndCheckEntryPoint(entryName, SLANG_STAGE_COMPUTE);
+      if (!entryPoint) throw new Error(slang.getLastError()?.message || `Entry point "${entryName}" not found.`);
+      program = session.createCompositeComponentType([module, entryPoint]);
+      if (!program) throw new Error(slang.getLastError()?.message || 'Failed to create Slang composite component.');
+      linked = program.link();
+      if (!linked) throw new Error(slang.getLastError()?.message || 'Failed to link Slang CUDA program.');
+      const code = linked.getEntryPointCode(0, 0);
+      if (!code) throw new Error(slang.getLastError()?.message || 'Slang returned empty CUDA code.');
+      return code;
+    } finally {
+      linked?.delete();
+      program?.delete();
+      entryPoint?.delete();
+      module?.delete();
+      session?.delete();
+    }
+  }
+
+  async function compileCudaOutputs(outputs) {
+    const seq = ++cudaCompileSeq;
+    const computeStages = (outputs || []).flatMap((shader) =>
+      (shader.stages || [])
+        .filter((stage) => String(stage.stage).toLowerCase() === 'compute' && stage.hlsl && !stage.cuda)
+        .map((stage) => ({ shader, stage })));
+
+    if (!computeStages.length) return;
+
+    el.panels.cuda.innerHTML = emptyState(T('Compiling CUDA with Slang WebAssembly…'));
+    for (const { shader, stage } of computeStages) {
+      if (seq !== cudaCompileSeq) return;
+      try {
+        stage.cuda = await compileHlslToCuda(shader.name, stage.name, stage.hlsl);
+      } catch (err) {
+        stage.cuda = `// CUDA compilation error:\n// ${String(err?.message || err).replace(/\n/g, '\n// ')}`;
+      }
+    }
+    if (seq === cudaCompileSeq) {
+      renderBackendOutput('cuda', 'CUDA', 'cuda', outputs);
+    }
   }
 
   /** The "Input image" tab only exists for examples that come with an image. */

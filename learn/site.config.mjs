@@ -173,6 +173,7 @@ export const SOURCE_LANGUAGES = [
       { name: 'Metal', logo: 'metal.svg', page: ['custom-engine', 'metal'] },
       { name: 'WebGL', logo: 'webgl.svg', wide: true, page: ['custom-engine', 'webgl'] },
       { name: 'WebGPU', logo: 'webgpu.svg', page: ['custom-engine', 'webgpu'] },
+      { name: 'CUDA', logo: 'cuda.svg', wide: true, page: ['custom-engine', 'cuda'] },
     ],
     example: `yotsuba compile Game.Shaders.csproj \\
   --target spirv --target glsl \\
@@ -199,7 +200,7 @@ export const UI = {
     paneExample: 'Example shader',
     bannerSlide: (i, n) => `${i} of ${n}`,
     banners: {
-      custom: { title: 'Implement in your own engine', text: 'Compile the shaders in your build and load them in your renderer. The same C# shader comes out as SPIR-V, GLSL, HLSL, Metal and WGSL, with the locations and bindings you write. Pick your graphics API:' },
+      custom: { title: 'Implement in your own engine', text: 'Compile the shaders in your build and load them in your renderer. The same C# shader comes out as SPIR-V, GLSL, HLSL, Metal, WGSL and CUDA, with the locations and bindings you write. Pick your graphics API:' },
       csharp: { title: 'Get Started', text: 'Learn from scratch how to write shaders in C# and see them run. The tutorial has one guide for each engine: MonoGame, KNI, FNA, Godot, raylib-cs and Silk.NET. The chapters and the shaders are the same; only the window, the project and the commands change. Pick your engine:' },
     },
     sections: {
@@ -265,7 +266,7 @@ export const UI = {
     paneExample: 'Shader de ejemplo',
     bannerSlide: (i, n) => `${i} de ${n}`,
     banners: {
-      custom: { title: 'Implementar en tu propio motor', text: 'Compila los shaders en tu build y cárgalos en tu renderer. El mismo shader de C# sale como SPIR-V, GLSL, HLSL, Metal y WGSL, con las ubicaciones y los bindings que escribes. Elige tu API gráfica:' },
+      custom: { title: 'Implementar en tu propio motor', text: 'Compila los shaders en tu build y cárgalos en tu renderer. El mismo shader de C# sale como SPIR-V, GLSL, HLSL, Metal, WGSL y CUDA, con las ubicaciones y los bindings que escribes. Elige tu API gráfica:' },
       csharp: { title: 'Get Started', text: 'Aprende desde cero a escribir shaders en C# y verlos funcionar. El tutorial tiene una guía para cada engine: MonoGame, KNI, FNA, Godot, raylib-cs y Silk.NET. Los capítulos y los shaders son los mismos; solo cambian la ventana, el proyecto y los comandos. Elige tu engine:' },
     },
     sections: {
