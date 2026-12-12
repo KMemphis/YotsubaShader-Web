@@ -292,7 +292,6 @@ const whatsNew = {
   section: 'home',
   title: "What's New",
   description: 'The latest updates to the Yotsuba Shader framework, compiler and related technologies.',
-  scripts: ['/js/subscribe.js'],
   body: `
 <section class="hero hero--compact">
   <div class="container">
@@ -304,15 +303,12 @@ const whatsNew = {
 
 ${releasesSection(`<div class="panel">
       <h2 class="h-md" style="margin-bottom:10px">Get every change</h2>
-      <p class="card-body" style="margin:0 0 20px">Leave your email and you will get a note from ${SITE.newsEmail} when there is a new release or a notable change. Nothing else. Your address is kept in the project's contact list and used only for these updates, and you can reply "unsubscribe" at any time.</p>
-      <form class="sub-form" id="sub-form" data-endpoint="${SITE.subscribeEndpoint}" novalidate>
+      <p class="card-body" style="margin:0 0 20px">Leave your email and you will get a note when there is a new release or a notable change. Nothing else. The emails are sent by follow.it, your address is used only for these updates, and you can unsubscribe at any time.</p>
+      <form class="sub-form" id="sub-form" action="${SITE.subscribeAction}" method="post" target="_blank">
         <label class="sub-label" for="sub-email">Email</label>
         <input id="sub-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
-        <input class="sub-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-primary" type="submit">Subscribe</button>
       </form>
-      <p class="sub-msg sub-msg--ok" id="sub-ok" role="status" hidden>Thanks! You are on the list.</p>
-      <p class="sub-msg sub-msg--err" id="sub-err" role="alert" hidden>That did not work. Please check the address and try again, or write to ${SITE.email}.</p>
       <p class="don-note">No email? Follow the changes with a feed reader: <a href="${SITE.feedReleases}" rel="noopener">releases (Atom)</a> · <a href="${SITE.feedCommits}" rel="noopener">every change (Atom)</a>. On GitHub you can also choose Watch → Custom → Releases.</p>
     </div>`)}
 `,
