@@ -12,9 +12,8 @@ export const SITE = {
   email: 'hello@yotsubashader.com',
   sponsorsEmail: 'sponsors@yotsubashader.com',
   legalEmail: 'legal@yotsubashader.com',
-  newsEmail: 'news@yotsubashader.com',
-  /** Public endpoint of the contact list (static-site form, no key). Only https://yotsubashader.com may call it. */
-  subscribeEndpoint: 'https://flexocablemarketing.net/api/v1/public/companies/b066f9fc-7deb-4d3c-b8f1-0adc2871e139/contacts',
+  /** Email subscription form handled by follow.it (the form posts straight to it; it keeps the list and sends the emails). */
+  subscribeAction: 'https://api.follow.it/subscription-form/bTF4RUpicmRZN0Q3bUVtL28yZWJXd29uNUxPMUhxSHpSK2ZxZmhXV0lKR2JldXFIYkF5bHlZUmNXbW9DYWdZMU9wR1IwQ0lMdlpLcTlKM254L0FUODNJRDFFOFZ2bDJTSXNVdzVXOVZ1S0hUcUZYUjFjUVVZcTRSaytaL0Q4SXh8V2RNK2thSFR6Z09qellKVXVQckFoVmtzcVpycU81cVRJZnVJclZOZzBrTT0=/8',
   feedReleases: 'https://github.com/KMemphis/YotsubaShader/releases.atom',
   feedCommits: 'https://github.com/KMemphis/YotsubaShader/commits/main.atom',
   year: 2026,
