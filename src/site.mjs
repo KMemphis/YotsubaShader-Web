@@ -8,6 +8,7 @@ export const SITE = {
   name: 'Yotsuba Shader',
   tagline: 'Write shaders in C#. Compile for the backend you choose.',
   repo: 'https://github.com/KMemphis/YotsubaShader',
+  discord: 'https://discord.gg/YUzj3JXD2w',
   sponsors: 'https://github.com/sponsors/KMemphis',
   email: 'hello@yotsubashader.com',
   sponsorsEmail: 'sponsors@yotsubashader.com',

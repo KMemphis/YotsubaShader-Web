@@ -131,6 +131,8 @@ code, kbd, pre { font-family: var(--mono); }
 .btn:hover { text-decoration: none; }
 .btn-primary { background: var(--accent-strong); color: #fff; }
 .btn-primary:hover { background: #e6518a; }
+.btn-outline { background: var(--elev); color: var(--text); border-color: var(--line); }
+.btn-outline:hover { background: var(--elev-2); border-color: #48484a; }
 .btn-secondary { padding: 0; background: none; color: var(--link); border: 0; }
 .btn-secondary::after { content: "›"; font-size: 1.15em; margin-left: 1px; }
 .btn-secondary:hover { text-decoration: underline; }
@@ -554,9 +556,9 @@ code { font-size: .88em; background: rgba(255,255,255,.09); padding: .12em .4em;
   .sidebar-open .doc-backdrop { display: block; position: fixed; inset: calc(var(--gnav-h) + var(--docbar-h)) 0 0 0; background: rgba(0,0,0,.55); z-index: 60; }
   .doc-hero-icon { display: none; }
 }
-@media (max-width: 1040px) { .gnav-links { gap: 22px; } .gnav-gh { display: none; } }
+@media (max-width: 1040px) { .gnav-links { gap: 22px; } .gnav-gh, .gnav-dc { display: none; } }
 @media (max-width: 860px) {
-  .gnav-links, .gnav-gh, .gnav-actions .support-btn { display: none; }
+  .gnav-links, .gnav-gh, .gnav-dc, .gnav-actions .support-btn { display: none; }
   .gnav-inner { gap: 12px; }
   .brand { margin-right: auto; }
   .nav-toggle { display: inline-grid; }

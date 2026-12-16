@@ -13,6 +13,7 @@ const community = {
     <p class="lead">Yotsuba Shader is developed in the open. Contributions are welcome, from a motivating shader to a new backend.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="${SITE.repo}" rel="noopener">${icon('github')} GitHub repository</a>
+      <a class="btn btn-outline" href="${SITE.discord}" rel="noopener">${icon('discord')} Join Discord</a>
       <a class="btn btn-secondary" href="/community/contributing/">How to contribute</a>
     </div>
   </div>

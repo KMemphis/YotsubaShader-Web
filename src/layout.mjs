@@ -83,6 +83,7 @@ function globalNav(currentSection) {
     <div class="gnav-actions">
       <button class="icon-btn" type="button" data-search-open aria-label="Search the site" title="Search (Ctrl/⌘ K)">${icon('search')}</button>
       <a class="icon-btn gnav-gh" href="${SITE.repo}" aria-label="GitHub repository" rel="noopener">${icon('github')}</a>
+      <a class="icon-btn gnav-dc" href="${SITE.discord}" aria-label="Discord server" rel="noopener">${icon('discord')}</a>
       <a class="support-btn" href="${DONATIONS.href}"${currentSection === 'donations' ? ' aria-current="true"' : ''}>${icon('heart')}<span>Donations</span></a>
       <button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="gnav-drawer">${icon('menu', 'i-open')}${icon('close', 'i-close')}</button>
     </div>
@@ -115,7 +116,7 @@ function footer() {
     <div class="foot-cols">
       ${col('Explore', [['Get Started', '__LEARN__/'], ['Syntaxes', '__LEARNPAGE__/reference/'], ['Playground', '/playground/'], ["What's New", '/whats-new/'], ['Showcases', '/showcases/']])}
       ${col('Documentation', [['Documentation', '__LEARN__/']])}
-      ${col('Community', [['Community', '/community/'], ['Contributing', '/community/contributing/'], ['Contact', '/community/contact/'], ['GitHub', SITE.repo], ['Sponsor on GitHub', SITE.sponsors], ['Donations', '/donations/']])}
+      ${col('Community', [['Community', '/community/'], ['Contributing', '/community/contributing/'], ['Contact', '/community/contact/'], ['GitHub', SITE.repo], ['Discord', SITE.discord], ['Sponsor on GitHub', SITE.sponsors], ['Donations', '/donations/']])}
       ${col('Legal', [['Licensing', '/community/licensing/'], ['Sponsors', '/donations/sponsors/']])}
     </div>
   </div>
