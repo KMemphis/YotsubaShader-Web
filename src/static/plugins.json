@@ -46,12 +46,26 @@
     ]
   },
   {
-  "name": "cuda",
-  "description": "CUDA backend. Compiles compute shaders to CUDA C++ (.cu).",
-  "package": "YotsubaShader.Extensions.CUDA",
-  "extension": ".cu",
-  "method": "ToCUDA",
-  "text": true
-}
+    "name": "cuda",
+    "description": "CUDA backend. Compiles compute shaders to CUDA C++ (.cu).",
+    "package": "YotsubaShader.Extensions.CUDA",
+    "extension": ".cu",
+    "method": "ToCUDA",
+    "text": true
+  },
+  {
+    "name": "unity",
+    "description": "Unity backend. Compiles shaders to ShaderLab (.shader) and compute (.compute).",
+    "package": "YotsubaShader.Extensions.Unity",
+    "extension": ".shader",
+    "method": "ToUnity",
+    "optionsEnum": "UnityShader",
+    "optionsParameter": "type",
+    "text": true,
+    "options": [
+      { "name": "ShaderLab", "value": 0, "extension": ".shader", "stages": ["Vertex", "Fragment"] },
+      { "name": "Compute", "value": 1, "extension": ".compute", "stages": ["Compute"] }
+    ]
+  }
 
 ]
