@@ -47,10 +47,10 @@ jobs:
     if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.check.outputs.stale == 'true') }}
     runs-on: ubuntu-latest
     steps:
-      # El build lee los proyectos YotsubaShader.*Syntax (referencia de atributos) y algunos archivos de
-      # Core/ (src/repo-paths.mjs dice dónde está cada proyecto), y el playground compila los proyectos del
-      # compilador, así que se necesitan al lado de Web/ (como en tu máquina). Las carpetas siguen las de
-      # YotsubaShader.sln: Core/ incluye el submódulo Core/ShaderCross/YotsubaShaderCross.
+      # El build lee los proyectos YotsubaShader.*Syntax (referencia de atributos) y algunos archivos del
+      # compilador (src/repo-paths.mjs dice dónde está cada proyecto), y el playground compila los proyectos
+      # del compilador, así que se necesitan al lado de Web/ (como en tu máquina). Los proyectos están en la
+      # raíz del repositorio del compilador; ThirdParty/YotsubaShaderCross es el submódulo que usa Extensions.
       - name: Código del compilador
         uses: actions/checkout@v7
         with:
@@ -60,9 +60,21 @@ jobs:
           submodules: recursive
           sparse-checkout: |
             build
-            Core
-            Plugins/YotsubaShader.Extensions
-            Tools/YotsubaShader.Generator
+            ThirdParty/YotsubaShaderCross
+            YotsubaShader.Compiler.Library
+            YotsubaShader.Compiler.Metadata
+            YotsubaShader.Compiler.SpirV
+            YotsubaShader.Concepts
+            YotsubaShader.Extensions
+            YotsubaShader.Generator
+            YotsubaShader.GlslSyntax
+            YotsubaShader.HlslSyntax
+            YotsubaShader.IR
+            YotsubaShader.Language
+            YotsubaShader.MslSyntax
+            YotsubaShader.Roslyn
+            YotsubaShader.SpirvSyntax
+            YotsubaShader.WgslSyntax
 
       - name: Esta web
         uses: actions/checkout@v7
