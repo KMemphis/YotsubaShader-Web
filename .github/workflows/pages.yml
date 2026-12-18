@@ -69,10 +69,12 @@ jobs:
             YotsubaShader.Generator
             YotsubaShader.GlslSyntax
             YotsubaShader.HlslSyntax
+            YotsubaShader.IDE.Analyzer
             YotsubaShader.IR
             YotsubaShader.Language
             YotsubaShader.MslSyntax
             YotsubaShader.Roslyn
+            YotsubaShader.Rules
             YotsubaShader.SpirvSyntax
             YotsubaShader.WgslSyntax
 
