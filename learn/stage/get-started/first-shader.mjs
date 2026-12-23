@@ -7,7 +7,7 @@ const cs = (title, code) => ({ title, code, lang: 'csharp' });
 const term = (code) => ({ title: 'Terminal', code, lang: 'bash' });
 
 // the sunset gradient in GLSL (uv.y = 0 at the bottom here, so "top" is 1 - uv.y)
-const ENGINE_LOGO = { route: { kni: '/img/engines/kni.png', fna: '/img/engines/fna.png', godot: '/img/engines/godot.svg', raylib: '/img/engines/raylib.png', silknet: '/img/engines/silknet.svg', default: '/img/engines/monogame.png' } };
+const ENGINE_LOGO = { route: { kni: '/img/engines/kni.png', fna: '/img/engines/fna.png', godot: '/img/engines/godot.svg', unity: '/img/engines/unity.svg', raylib: '/img/engines/raylib.png', silknet: '/img/engines/silknet.svg', default: '/img/engines/monogame.png' } };
 // a live shader inside the window of this route's engine (gl = one WebGL canvas behind the tiles; w60 = 60% of the stage width)
 const win = (frag, at, extra = {}) => ({ k: 'gl', cls: 'window w60', title: '{{engine}}', logo: ENGINE_LOGO, at, fx: 'pop', radius: 10, tiles: [{ frag, at }], ...extra });
 const SUNSET = 'float y=1.-uv.y;return vec4(1.,.25+.6*y,.45-.35*y,1.);';

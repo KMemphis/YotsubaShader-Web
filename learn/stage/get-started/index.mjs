@@ -69,7 +69,7 @@ const SH = {
 };
 
 const FISH = '/assets/get-started/pez.jpg';
-const ENGINE_LOGO = { route: { kni: '/img/engines/kni.png', fna: '/img/engines/fna.png', godot: '/img/engines/godot.svg', raylib: '/img/engines/raylib.png', silknet: '/img/engines/silknet.svg', default: '/img/engines/monogame.png' } };
+const ENGINE_LOGO = { route: { kni: '/img/engines/kni.png', fna: '/img/engines/fna.png', godot: '/img/engines/godot.svg', unity: '/img/engines/unity.svg', raylib: '/img/engines/raylib.png', silknet: '/img/engines/silknet.svg', default: '/img/engines/monogame.png' } };
 const cap = (text, logo) => (typeof text === 'object'
   ? { en: cap(text.en, logo), es: cap(text.es, logo) }
   : `${logo ? `<img src="${logo}" alt="">` : ''}<b>${text}</b>`);
@@ -97,7 +97,7 @@ export default [
         keys: [{ x: -24, y: -21, w: 18, s: 0.4 }, { at: `apis+${i * 0.1}`, x: -33 + i * 22, y: 20, s: 1, d: 0.8 }],
       })),
       { k: 'gl', at: 'engines', fx: 'fade', cols: 4, gap: 2, radius: 10, keys: [{ x: 0, y: 21, w: 92 }],
-        tiles: [['MonoGame', '/img/engines/monogame.png'], ['KNI', '/img/engines/kni.png'], ['FNA', '/img/engines/fna.png'], ['Godot', '/img/engines/godot.svg']]
+        tiles: [['MonoGame', '/img/engines/monogame.png'], ['KNI', '/img/engines/kni.png'], ['FNA', '/img/engines/fna.png'], ['Godot', '/img/engines/godot.svg'], ['Unity', '/img/engines/unity.svg']]
           .map(([name, logo], i) => ({ frag: SH.plasma, at: `engines+${i * 0.15}`, cap: cap(name, logo) })) },
     ],
   },
