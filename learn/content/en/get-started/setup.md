@@ -24,6 +24,11 @@ When you finish the tutorial, you will use that same library in your {{engine}} 
 - **Godot 4.4 or newer.** Download it from [godotengine.org](https://godotengine.org/download). Both versions work: the standard one (GDScript) and the **.NET** one (C#). You will use it from step 5 of this chapter, and it is also where you will write your shaders: the Yotsuba Shader addon adds a C# editor to it.
 :::
 
+:::unity
+- **Unity 6 or newer**, installed from [Unity Hub](https://unity.com/download). You will use it from step 5.
+- **Rider**, the JetBrains IDE, to write the shaders and scripts of this route. Visual Studio and Visual Studio Code work too.
+:::
+
 > [!SCENE] tree
 
 ## What the folder will look like
@@ -86,6 +91,12 @@ Tick **Godot**.
 ![Components with only Godot ticked under Engine plugins](../../assets/get-started/hub/components-godot.jpg)
 :::
 
+:::unity
+Do not tick any plugin: in this route, `yotsuba` downloads the Unity plugin the first time you compile with `--target unity`.
+
+![Components with only the compiler and no engine plugin ticked](../../assets/get-started/hub/components-compiler.jpg)
+:::
+
 :::raylib silknet
 {{engine}} does not need a plugin: leave every box under **Engine plugins** unticked and keep only the compiler.
 
@@ -134,13 +145,13 @@ dotnet new classlib -n MyShaders -f net8.0
 
 The template creates a `Class1.cs` file that you will not use. Delete it.
 
-Now tell the project that it is going to use Yotsuba Shader. It is a single reference:
+Now tell the project that it is going to use Yotsuba Shader. It is this reference:
 
 ```bash
 dotnet add MyShaders package YotsubaShader.GlslSyntax
 ```
 
-That one line brings you two things:
+That line brings you two things:
 
 | Package | What it gives you |
 | --- | --- |
@@ -148,6 +159,12 @@ That one line brings you two things:
 | `YotsubaShader.Language` | The basics: `[ShaderStage]`, which you use to mark which method is a shader. |
 
 You do not add `YotsubaShader.Language` yourself. `GlslSyntax` already uses it inside, and when a package uses another, NuGet brings you both.
+
+Also add the analyzer, which shows the errors of the shader in your editor and in `dotnet build`:
+
+```bash
+dotnet add MyShaders package YotsubaShader.IDE.Analyzer
+```
 
 > [!SCENE] styles
 
@@ -166,7 +183,7 @@ dotnet new console -n TryIt -f net8.0
 dotnet add TryIt reference MyShaders/MyShaders.csproj
 ```
 
-`TryIt` is an ordinary console program. It plays the role of "your game" or "your application": the program that will ask for the compiled shaders. We will use it to see with our own eyes what the compiler produces.
+`TryIt` is an ordinary console program. It stands for "your game" or "your application": the program that will ask for the compiled shaders. We will use it to see what the compiler produces.
 
 > [!SCENE] build
 
@@ -214,18 +231,18 @@ It goes **inside** `Tutorial` on purpose, so everything stays together and the r
 Yotsuba Shader has an addon for the Godot editor. Every time you press **Play**, it asks `yotsuba` to translate your shaders into Godot files, so you never have to run the command by hand. The addon comes inside the NuGet package of the Godot plugin. From the `Tutorial` folder:
 
 ```bash tab="macOS / Linux"
-curl -L -o godot-addon.zip https://www.nuget.org/api/v2/package/YotsubaShader.Extensions.Godot/0.9.5
+curl -L -o godot-addon.zip https://www.nuget.org/api/v2/package/YotsubaShader.Extensions.Godot/1.1.0
 unzip -q godot-addon.zip "content/addon/addons/*" -d godot-addon
 cp -R godot-addon/content/addon/addons GodotGame/
 ```
 
 ```powershell tab="Windows (PowerShell)"
-curl.exe -L -o godot-addon.zip https://www.nuget.org/api/v2/package/YotsubaShader.Extensions.Godot/0.9.5
+curl.exe -L -o godot-addon.zip https://www.nuget.org/api/v2/package/YotsubaShader.Extensions.Godot/1.1.0
 Expand-Archive godot-addon.zip -DestinationPath godot-addon -Force
 Copy-Item -Recurse -Force godot-addon/content/addon/addons GodotGame/
 ```
 
-`0.9.5` is the version this tutorial was written with; install the same one as your `yotsuba` tool (`dotnet tool list --global` shows it). The Yotsuba tab, which you will use in a moment, comes in the addon from version 0.9.1 on. In PowerShell you have to write `curl.exe`, because `curl` alone is another command there.
+`1.1.0` is the version this tutorial was written with; install the same one as your `yotsuba` tool (`dotnet tool list --global` shows it). The Yotsuba tab, which you will use in a moment, comes in the addon from version 0.9.1 on. In PowerShell you have to write `curl.exe`, because `curl` alone is another command there.
 
 Godot only looks at its files when it starts, so reload the project (**Project → Reload Current Project**). The new `addons` folder appears in the FileSystem panel.
 
@@ -277,6 +294,51 @@ Three things worth knowing:
 
 > [!NOTE]
 > The Yotsuba tab needs Godot 4.4 or newer and a `yotsuba` tool that has the `lsp` command (the one you installed in step 1 has it). If the status says it could not start the language server, write the full path of `yotsuba` in **Lsp Command**, in the same section of the Project Settings. It is a young editor: if you prefer, any other C# editor (Rider, Visual Studio, VS Code) can open `MyShaders/MyShaders.csproj` and everything else in the tutorial works the same.
+:::
+
+:::unity
+> [!SCENE] u_project
+
+## 5. Create the Unity project
+
+> [!NOTE]
+> Use the Unity editor in **English** (the default language): the menus then match this text, the captures and the official documentation.
+
+Open Unity Hub, go to **Projects** and press **New project**. Choose the **3D (Built-In Render Pipeline)** template:
+
+![The New project screen of Unity Hub with the 3D (Built-In Render Pipeline) template selected](../../assets/get-started/unity/crear-proyecto.jpg)
+
+- **Project name:** `UnityGame`.
+- **Location:** your `Tutorial` folder.
+
+The template matters: the plugin generates shaders for the Built-In Render Pipeline, and a URP or HDRP project does not draw them. Press **Create project**. The editor opens with an empty scene:
+
+![The Unity editor right after creating the project, with Main Camera and Directional Light](../../assets/get-started/unity/editor-nuevo.jpg)
+
+```text
+Tutorial/
+├── MyShaders/        your shaders
+├── TryIt/            the console program from step 3
+└── UnityGame/        new: the Unity project
+```
+
+## 6. Set up Rider
+
+In Unity open **Unity → Settings… → External Tools** (on Windows and Linux, **Edit → Preferences → External Tools**) and choose **Rider** in **External Script Editor**. From then on, double-clicking a Unity script opens it in Rider.
+
+For the shaders, open `MyShaders/MyShaders.csproj` in Rider. It is a .NET project separate from the Unity project.
+
+> [!SCENE] u_compile
+
+## 7. How shaders reach Unity
+
+In this route nothing is installed inside Unity. The compiler writes the `.shader` files into the `Assets` folder and Unity imports them:
+
+```bash
+yotsuba compile MyShaders/MyShaders.csproj --target unity --output ../UnityGame/Assets/Shaders
+```
+
+The `--output` path is relative to the folder of the `.csproj`. Do not run it yet: you write the first shader in the next chapter.
 :::
 
 > [!SCENE] cli

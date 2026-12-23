@@ -6,7 +6,7 @@ order: 9
 
 > [!SCENE] intro
 
-As a shader grows, it starts to repeat itself. You are going to see that problem in action by drawing a face. First you will draw it in the most direct way, you will notice the code getting heavy, and then you will fix it with functions. That is the right order to learn this: feel the problem before using the tool.
+As a shader grows, code starts to repeat. You are going to see that problem by drawing a face. First you will draw it in the most direct way, you will see the code become long and repetitive, and then you will fix it with functions. That way you understand what the tool is for before using it.
 
 > [!SCENE] sky
 
@@ -131,7 +131,7 @@ if (dx * dx + dy * dy < 0.06f * 0.06f)
 
 Notice that we reuse `dx` and `dy` (without writing `float` again): we just give them a new value. One eye is `0.15` to the left of the center and the other `0.15` to the right.
 
-Run the work cycle. You now have a face with two eyes. And there is another important idea hidden here: **the order in which you paint matters**. The eyes come after the head, so they are painted on top. If you put the eyes first and the head after, the head would cover them.
+Run the work cycle. You now have a face with two eyes. Notice also that **the order in which you paint matters**. The eyes come after the head, so they are painted on top. If you put the eyes first and the head after, the head would cover them.
 
 > [!SCENE] mouth
 
@@ -152,6 +152,10 @@ Run the work cycle.
 
 :::godot
 ![Godot after pressing Play: the game window shows the yellow face on the light blue sky](../../assets/get-started/godot/en/face.gif)
+:::
+
+:::unity
+![Unity in Play mode: a yellow face on a light blue background](../../assets/get-started/unity/carita.jpg)
 :::
 
 It works. Now take a calm look at what you wrote.
@@ -265,7 +269,7 @@ Now, if you want the face to be green, you change **a single line**.
 
 There is still something that can be improved. Each circle is described with three loose numbers (`x`, `y` and radius), and we always have to pass them to the function in the right order. It is easy to confuse the center with the radius.
 
-C# lets you group data that goes together into a `struct`: a named box. In fact, you already use one all the time: `vec4` is a struct that holds four numbers. Now you are going to make your own.
+C# lets you group data that goes together into a single type: a `struct`. You already use one all the time: `vec4` is a struct that holds four numbers. Now you are going to declare your own.
 
 Add this inside the `Face` class, below the functions:
 

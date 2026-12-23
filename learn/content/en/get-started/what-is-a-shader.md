@@ -44,7 +44,7 @@ There are no `string`s either, no lists, no classes with inheritance and no exce
 
 > [!SCENE] math
 
-So you can think of the GPU as a machine with no operating system. What you can run there is, above all, math: adding, multiplying, comparing. Not the things you normally do with languages made for the CPU, such as Rust, JS, Java, Python or GDScript.
+So there is no operating system on the GPU. What you can run there is, above all, math: adding, multiplying, comparing. Not the things you normally do with languages made for the CPU, such as Rust, JS, Java, Python or GDScript.
 
 ## Why do we want to run code on the GPU, then?
 
@@ -56,11 +56,11 @@ Even though you cannot do everything on the GPU, there are good reasons to write
 
 A MacBook Air M5 usually has 10 cores in its CPU. That means it can do, at most, 10 things truly at the same time. Each of those things running at once is called a thread.
 
-A GPU, on the other hand, does not work the same way: inside it has thousands of small workers, and each one can do a calculation at the same time as the others, without waiting for anyone. While the CPU runs 10 threads at once, the GPU runs thousands. That is why a game, an AI or a drawing program is not slow: the GPU can do far more calculations at once than the CPU.
+A GPU, on the other hand, has thousands of small processing units, and each one can do a calculation at the same time as the others. While the CPU runs 10 threads at once, the GPU runs thousands. That is why a game, an AI or a drawing program is not slow: the GPU can do far more calculations at once than the CPU.
 
 ![On the left the CPU with 10 large squares; on the right the GPU with hundreds of small squares](../../assets/get-started/en/cpu-vs-gpu.svg)
 
-> [!SAY] In this image we can compare two chips. On the left, the CPU: ten big squares, each one a powerful core. On the right, the GPU: hundreds and hundreds of tiny squares packed together. Ten strong workers against a crowd of small ones, and that crowd is what lets the GPU do so many calculations at the same time.
+> [!SAY] In this image we can compare two chips. On the left, the CPU: ten big squares, each one a powerful core. On the right, the GPU: hundreds of small squares, each one a simple processing unit. The CPU has ten powerful cores and the GPU many simple units, and that number is what lets it do so many calculations at the same time.
 
 #### Why don't we run everything on the GPU, then?
 

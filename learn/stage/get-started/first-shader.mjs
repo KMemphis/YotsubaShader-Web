@@ -112,10 +112,10 @@ export default [
   },
   {
     id: 'plan',
-    beats: { a: L('door A, is written as a struct', 'la puerta A, se escriben con un struct'), b: L('door B, is another struct', 'la puerta B, es otro struct'), fns: L('The two functions', 'Las dos funciones'), c: L('door C', 'la puerta C'), nothing: L('There is nothing else', 'No hay nada más') },
+    beats: { a: L('the input, is written as a struct', 'la entrada, se escriben con un struct'), b: L('the hand-off, is another struct', 'el paso, es otro struct'), fns: L('The two functions', 'Las dos funciones'), c: L('the output', 'la salida'), nothing: L('There is nothing else', 'No hay nada más') },
     items: [
       { k: 'kicker', text: L('The plan · 5 decisions in C#', 'El plan · 5 decisiones en C#') },
-      { k: 'code', at: 0.2, code: L({ title: 'C#', lang: '', code: '1  door A    →  struct + [location]\n2  door B    →  another struct\n3  Vertex    →  [ShaderStage(Stage.Vertex)]\n4  Fragment  →  [ShaderStage(Stage.Fragment)]\n5  door C    →  [return: location(0)]' }, { title: 'C#', lang: '', code: '1  puerta A  →  struct + [location]\n2  puerta B  →  otro struct\n3  Vertex    →  [ShaderStage(Stage.Vertex)]\n4  Fragment  →  [ShaderStage(Stage.Fragment)]\n5  puerta C  →  [return: location(0)]' }),
+      { k: 'code', at: 0.2, code: L({ title: 'C#', lang: '', code: '1  input     →  struct + [location]\n2  hand-off  →  another struct\n3  Vertex    →  [ShaderStage(Stage.Vertex)]\n4  Fragment  →  [ShaderStage(Stage.Fragment)]\n5  door C    →  [return: location(0)]' }, { title: 'C#', lang: '', code: '1  puerta A  →  struct + [location]\n2  puerta B  →  otro struct\n3  Vertex    →  [ShaderStage(Stage.Vertex)]\n4  Fragment  →  [ShaderStage(Stage.Fragment)]\n5  puerta C  →  [return: location(0)]' }),
         hl: [{ at: 'a', until: 'b', lines: [0] }, { at: 'b', until: 'fns', lines: [1] }, { at: 'fns', until: 'c', lines: [2, 3] }, { at: 'c', until: 'nothing', lines: [4] }] },
       { k: 'text', at: 'nothing', text: L('A few <b>structs</b> and a <b>class with two methods</b>', 'Unos <b>struct</b> y una <b>clase con dos métodos</b>') },
     ],
@@ -135,7 +135,7 @@ export default [
   },
   {
     id: 'uv',
-    beats: { top: L('whether it is at the top or at the bottom', 'si está arriba o abajo'), corner: L('which corner of the rectangle it is', 'en qué esquina del rectángulo está'), rest: L('the spreading does the rest', 'el reparto hace el resto'), half: L('A pixel halfway between', 'Un píxel a mitad de camino'), center: L('One right in the center', 'Uno justo en el centro'), name: L('is a custom', 'es una costumbre') },
+    beats: { top: L('whether it is at the top or at the bottom', 'si está arriba o abajo'), corner: L('which corner of the rectangle it is', 'en qué esquina del rectángulo está'), rest: L('Interpolation does the rest', 'La interpolación hace el resto'), half: L('A pixel halfway between', 'Un píxel a mitad de camino'), center: L('One right in the center', 'Uno justo en el centro'), name: L('is a custom', 'es una costumbre') },
     items: [
       { k: 'kicker', text: 'Uv' },
       { k: 'uv', width: 86, corners: 'corner', fill: 'rest', probes: [{ at: 'half', u: 0.5, v: 0 }, { at: 'center', u: 0.5, v: 0.5 }] },
@@ -144,10 +144,10 @@ export default [
   },
   {
     id: 'doors',
-    beats: { same: L('the same drawing of the three doors', 'el mismo dibujo de las tres puertas'), line: L('is going to be a line of C#', 'va a ser una línea de C#') },
+    beats: { same: L('the same diagram you already know', 'el mismo diagrama que ya conoces'), line: L('is going to be a line of C#', 'va a ser una línea de C#') },
     items: [
-      { k: 'kicker', text: L('The three doors of this shader', 'Las tres puertas de este shader') },
-      { k: 'code', at: 0.2, type: 0.4, cps: 50, code: L({ title: L('doors', 'puertas'), lang: '', code: 'A  ·  0 Position   1 Uv\nB  ·  ★ Position   0 Uv\nC  ·  0 color' }, { title: 'puertas', lang: '', code: 'A  ·  0 Posicion   1 Uv\nB  ·  ★ Posicion   0 Uv\nC  ·  0 color' }),
+      { k: 'kicker', text: L('The three connections of this shader', 'Las tres conexiones de este shader') },
+      { k: 'code', at: 0.2, type: 0.4, cps: 50, code: L({ title: L('connections', 'conexiones'), lang: '', code: 'A  ·  0 Position   1 Uv\nB  ·  ★ Position   0 Uv\nC  ·  0 color' }, { title: 'puertas', lang: '', code: 'A  ·  0 Posicion   1 Uv\nB  ·  ★ Posicion   0 Uv\nC  ·  0 color' }),
         hl: [{ at: 'same', lines: [0, 1, 2] }], tags: [{ at: 'line', line: 0, text: 'C#' }, { at: 'line+0.2', line: 1, text: 'C#' }, { at: 'line+0.4', line: 2, text: 'C#' }] },
     ],
   },
@@ -179,44 +179,44 @@ export default [
   },
   {
     id: 'doorA',
-    beats: { file: L('Both go in a file called', 'Van las dos en un archivo que se llama'), two: L('in two parts', 'en dos partes') },
+    beats: { file: L('go in a file called', 'van en un archivo que se llama'), two: L('in two parts', 'en dos partes') },
     items: [
-      { k: 'kicker', text: L('Door A', 'Puerta A') },
+      { k: 'kicker', text: L('Input', 'Entrada') },
       { k: 'code', at: 'file', type: 'file+0.3', cps: 45, code: DOOR_A, hl: [{ at: 'two', lines: [2, 3] }] },
       { k: 'text', at: 'two+1', text: L('What your game sends for each vertex', 'Lo que tu juego manda por cada vértice') },
     ],
   },
   {
     id: 'doorB',
-    beats: { add: L('Add the second', 'Añade el segundo'), kinds: L('the special one and', 'el especial y'), special: L('is the special data', 'es el dato especial'), yours: L('is data of yours', 'es un dato tuyo') },
+    beats: { add: L('Add the second', 'Añade el segundo'), kinds: L('the final position and', 'la posición final y'), special: L('is the special data', 'es la posición final'), yours: L('is data of yours', 'es un dato tuyo') },
     items: [
-      { k: 'kicker', text: L('Door B', 'Puerta B') },
+      { k: 'kicker', text: L('Hand-off', 'Paso') },
       { k: 'code', at: 'add', type: 'add+0.3', cps: 55, code: DOOR_B,
         hl: [{ at: 'special', until: 'yours', lines: [2] }, { at: 'yours', lines: [3, 8] }],
-        tags: [{ at: 'special+0.4', line: 2, text: '★ GPU' }, { at: 'yours+0.4', line: 3, text: L('slot 0', 'casillero 0') }] },
+        tags: [{ at: 'special+0.4', line: 2, text: '★ GPU' }, { at: 'yours+0.4', line: 3, text: L('number 0', 'número 0') }] },
     ],
   },
   {
     id: 'zero',
-    beats: { yes: L('this is the moment to look at it carefully', 'es el momento de mirarlo bien'), gaps: L('without leaving gaps', 'sin dejar huecos') },
+    beats: { yes: L('this is the moment to look at it carefully', 'Conviene verlo con calma'), gaps: L('without skipping any', 'sin saltar ninguno') },
     items: [
       { k: 'kicker', text: L('location(0) again?', '¿Otra vez location(0)?') },
       { k: 'row', at: 'yes', items: [
-        { k: 'box', cls: 'accent', text: L('Door A · 0', 'Puerta A · 0'), sub: '{{pos}}', at: 'yes' },
+        { k: 'box', cls: 'accent', text: L('Input · 0', 'Entrada · 0'), sub: '{{pos}}', at: 'yes' },
         { k: 'word', text: '≠', at: 'yes+0.4', fx: 'pop' },
-        { k: 'box', cls: 'gpu', text: L('Door B · 0', 'Puerta B · 0'), sub: 'Uv', at: 'yes+0.8' },
+        { k: 'box', cls: 'gpu', text: L('Hand-off · 0', 'Paso · 0'), sub: 'Uv', at: 'yes+0.8' },
       ] },
-      { k: 'text', at: 'gaps', text: L('Each door counts from <b>0</b>, without gaps', 'Cada puerta cuenta desde <b>0</b>, sin huecos') },
+      { k: 'text', at: 'gaps', text: L('Each connection counts from <b>0</b>', 'Cada conexión cuenta desde <b>0</b>') },
     ],
   },
   {
     id: 'pixel',
-    beats: { reach: L('it is what reaches each pixel', 'es lo que le llega a cada píxel'), notwhole: L('does not receive the whole', 'no recibe el'), agree: L('The two sides of door B have to agree', 'Los dos lados de la puerta B tienen que coincidir') },
+    beats: { reach: L('it is what each pixel receives', 'es lo que recibe cada píxel'), notwhole: L('does not receive the whole', 'no recibe el'), agree: L('The two ends of the hand-off have to agree', 'Los dos extremos del paso tienen que coincidir') },
     items: [
       { k: 'row', at: 'reach', items: [
         { k: 'box', cls: 'accent', text: 'Vertex', sub: L('fills it per vertex', 'lo llena por vértice'), at: 'reach' },
         { k: 'arrow', at: 'reach+0.4' },
-        { k: 'box', cls: 'gpu', text: 'GPU', sub: L('spreads it', 'lo reparte'), at: 'reach+0.8' },
+        { k: 'box', cls: 'gpu', text: 'GPU', sub: L('interpolates it', 'lo interpola'), at: 'reach+0.8' },
         { k: 'arrow', at: 'reach+1.2' },
         { k: 'box', cls: 'accent', text: 'Fragment', sub: L('once per pixel', 'una vez por píxel'), at: 'reach+1.6' },
       ] },
@@ -236,21 +236,21 @@ export default [
   },
   {
     id: 'fragfn',
-    beats: { doorC: L('is door C', 'es la puerta C'), red: L('which is red', 'que es rojo'), screen: L('the whole screen is going to be red', 'toda la pantalla va a quedar roja') },
+    beats: { doorC: L('is the output', 'es la salida'), red: L('which is red', 'que es rojo'), screen: L('the whole screen is going to be red', 'toda la pantalla va a quedar roja') },
     items: [
       { k: 'kicker', text: L('The Fragment function', 'La función Fragment') },
-      { k: 'code', at: 0.2, type: 0.4, cps: 55, code: FRAGMENT_RED, hl: [{ at: 'doorC', until: 'red', lines: [1] }, { at: 'red', lines: [4] }], tags: [{ at: 'doorC+0.3', line: 1, text: L('door C', 'puerta C') }] },
+      { k: 'code', at: 0.2, type: 0.4, cps: 55, code: FRAGMENT_RED, hl: [{ at: 'doorC', until: 'red', lines: [1] }, { at: 'red', lines: [4] }], tags: [{ at: 'doorC+0.3', line: 1, text: L('output', 'salida') }] },
       win('return vec4(1.,0.,0.,1.);', 'screen', { cls: 'window w50' }),
     ],
   },
   {
     id: 'zeros',
-    beats: { three: L('Three zeros, three doors', 'Tres ceros, tres puertas') },
+    beats: { three: L('Number 0 three times', 'Tres veces el 0') },
     items: [
       { k: 'kicker', text: L('The three zeros', 'Los tres ceros') },
       { k: 'code', at: 0.2, type: 0.4, cps: 50, code: L({ title: 'location(0)', lang: '', code: '[location(0)]  {{pos}}        → A\n[location(0)]  Uv             → B\n[return: location(0)]  color  → C' }, { title: 'location(0)', lang: '', code: '[location(0)]  {{pos}}        → A\n[location(0)]  Uv             → B\n[return: location(0)]  color  → C' }),
         hl: [{ at: 'three', lines: [0, 1, 2] }] },
-      { k: 'text', at: 'three', text: L('Three zeros, three doors, <b>three different things</b>', 'Tres ceros, tres puertas, <b>tres cosas distintas</b>') },
+      { k: 'text', at: 'three', text: L('Three zeros, three connections, <b>three different things</b>', 'Tres ceros, tres conexiones, <b>tres datos distintos</b>') },
     ],
   },
   {
@@ -297,14 +297,14 @@ export default [
         { k: 'term', at: 'run', out: 'out', type: 'run+0.2', cps: 35, code: L(term('dotnet run --project TryIt'), term('dotnet run --project Probar')) },
         { k: 'code', at: 'out', type: 'out+0.2', cps: 110, code: { title: 'GLSL', lang: '', code: '#version 450\n\nlayout(location = 0) in vec2 pixel_Uv;\nlayout(location = 0) out vec4 _return;\n\nvec4 Vec4(float x, float y, float z, float w) { … }\n\nvoid main()\n{\n    _return = Vec4(1.0, 0.0, 0.0, 1.0);\n}' },
           hl: [{ at: 'inn', until: 'outt', lines: [2] }, { at: 'outt', until: 'real', lines: [3] }],
-          tags: [{ at: 'inn+0.3', line: 2, text: L('door B', 'puerta B') }, { at: 'outt+0.3', line: 3, text: L('door C', 'puerta C') }] },
+          tags: [{ at: 'inn+0.3', line: 2, text: L('hand-off', 'paso') }, { at: 'outt+0.3', line: 3, text: L('output', 'salida') }] },
       ] },
       { k: 'text', at: 'real', text: L('A real GLSL shader, written from your C#', 'Un shader de GLSL de verdad, salido de tu C#'), mark: { at: 'real+0.5', kind: 'check' } },
     ],
   },
   {
     id: 'gradient',
-    beats: { diff: L('what is different about one pixel', 'qué tiene de distinto un píxel'), uvy: L('is `0` at the top pixels', 'vale `0` en los píxeles de arriba'), replace: L('Replace the', 'Cambia el método'), math: L('Do the math for two pixels', 'Haz la cuenta para dos píxeles'), noloop: L('You did not write any loop', 'No escribiste ningún bucle') },
+    beats: { diff: L('Which data is different', 'Qué dato es distinto'), uvy: L('is `0` at the top pixels', 'vale `0` en los píxeles de arriba'), replace: L('Replace the', 'Cambia el método'), math: L('Do the math for two pixels', 'Haz la cuenta para dos píxeles'), noloop: L('You did not write any loop', 'No escribiste ningún bucle') },
     items: [
       { k: 'slot', items: [
         { k: 'uv', width: 70, at: 0, out: 'replace', corners: 0, fill: 0, y: 'uvy' },
@@ -345,10 +345,10 @@ export default [
   {
     id: 'learned',
     dense: true,
-    beats: { a: L('A shader in C# is a few', 'Un shader en C# son unos'), b: L('Door A is a', 'La puerta A es un'), c: L('Door B is another', 'La puerta B es otro'), d: L('Door C is', 'La puerta C es'), e: L('Each door counts its slots from 0', 'Cada puerta cuenta sus casilleros desde 0'), f: L('Each stage is a method', 'Cada etapa es un método'), g: L('What Vertex returns reaches Fragment', 'Lo que devuelve Vertex le llega a Fragment'), h: L('The `add` command compiles', 'El comando `add` compila') },
+    beats: { a: L('A shader in C# is a few', 'Un shader en C# son unos'), b: L('The input is a', 'La entrada es un'), c: L('The hand-off is another', 'El paso es otro'), d: L('The output is', 'La salida es'), e: L('Each connection numbers its data from 0', 'Cada conexión numera sus datos desde 0'), f: L('Each stage is a method', 'Cada etapa es un método'), g: L('The GPU interpolates what Vertex returns', 'La GPU interpola lo que devuelve Vertex'), h: L('The `add` command compiles', 'El comando `add` compila') },
     items: [
       { k: 'kicker', text: L('What you learned', 'Lo que aprendiste') },
-      ...[['a', 'structs + a class', 'structs + una clase'], ['b', 'Door A · [location(n)]', 'Puerta A · [location(n)]'], ['c', 'Door B · [gl_Position]', 'Puerta B · [gl_Position]'], ['d', 'Door C · [return: location(0)]', 'Puerta C · [return: location(0)]'], ['e', 'Three location(0)', 'Tres location(0)'], ['f', '[ShaderStage]', '[ShaderStage]'], ['g', 'Uv, spread per pixel', 'Uv, repartido por píxel'], ['h', 'add → YotsubaShader.g.cs', 'add → YotsubaShader.g.cs']]
+      ...[['a', 'structs + a class', 'structs + una clase'], ['b', 'Input · [location(n)]', 'Entrada · [location(n)]'], ['c', 'Hand-off · [gl_Position]', 'Paso · [gl_Position]'], ['d', 'Output · [return: location(0)]', 'Salida · [return: location(0)]'], ['e', 'Three location(0)', 'Tres location(0)'], ['f', '[ShaderStage]', '[ShaderStage]'], ['g', 'Uv, spread per pixel', 'Uv, repartido por píxel'], ['h', 'add → YotsubaShader.g.cs', 'add → YotsubaShader.g.cs']]
         .map(([b, en, es]) => ({ k: 'word', cls: 's-mono', at: b, fx: 'left', text: L(en, es), mark: { at: `${b}+0.4`, kind: 'check' } })),
     ],
   },

@@ -72,7 +72,7 @@ export default [
   /* Step 1: if X < 0.5 orange, else blue; the split line then moves */
   {
     id: 'split',
-    beats: { sentence: L('Read it like a sentence', 'Léelo como una frase'), cond: L('the condition', 'la condición'), braces: L('Between braces', 'Entre llaves'), skips: L('skips the braces', 'se salta las llaves'), move: L('Move the', 'Mueve el') },
+    beats: { sentence: L('It means', 'Significa'), cond: L('the condition', 'la condición'), braces: L('Between braces', 'Entre llaves'), skips: L('skips the braces', 'se salta las llaves'), move: L('Move the', 'Mueve el') },
     items: [
       { k: 'kicker', text: L('Step 1 · splitting the screen in two', 'Paso 1 · partir la pantalla en dos') },
       { k: 'code', at: 0.2, type: 0.4, cps: 50, code: SPLIT, hl: [{ at: 'cond', until: 'braces', lines: [0] }, { at: 'braces', until: 'skips', lines: [2] }, { at: 'skips', until: 'move', lines: [4] }] },
@@ -135,7 +135,7 @@ export default [
   /* Step 5: a chessboard: which square am I in, is the sum even or odd */
   {
     id: 'checker',
-    beats: { count: L('count which square', 'contar en qué casilla'), cut: L('cuts off the decimals', 'corta los decimales'), rem: L('remainder of dividing by 2', 'resto de dividir entre 2'), alternate: L('squares alternate', 'se van alternando'), rect: L('rectangular squares', 'casillas rectangulares') },
+    beats: { count: L('which square the pixel is in', 'en qué casilla está'), cut: L('cuts off the decimals', 'corta los decimales'), rem: L('remainder of dividing by 2', 'resto de dividir entre 2'), alternate: L('squares alternate', 'se van alternando'), rect: L('rectangular squares', 'casillas rectangulares') },
     items: [
       { k: 'kicker', text: L('Step 5 · a chessboard', 'Paso 5 · un tablero de ajedrez') },
       { k: 'code', at: 'count', type: 'count+0.3', cps: 55, code: CHECKER, hl: [{ at: 'cut', until: 'rem', lines: [0, 1] }, { at: 'rem', lines: [2] }] },

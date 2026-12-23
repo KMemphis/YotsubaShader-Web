@@ -44,7 +44,7 @@ Tampoco existen los `string`, las listas, las clases con herencia ni las excepci
 
 > [!SCENE] math
 
-Así que puedes pensar en la GPU como una máquina sin sistema operativo. Lo que puedes ejecutar allí son, sobre todo, cuentas: sumar, multiplicar, comparar. No las cosas que normalmente haces con lenguajes pensados para la CPU, como Rust, JS, Java, Python o GDScript.
+Así que en la GPU no hay sistema operativo. Lo que puedes ejecutar allí son, sobre todo, cuentas: sumar, multiplicar, comparar. No las cosas que normalmente haces con lenguajes pensados para la CPU, como Rust, JS, Java, Python o GDScript.
 
 ## ¿Por qué queremos ejecutar código en la GPU entonces?
 
@@ -56,11 +56,11 @@ Aunque en la GPU no se puede hacer de todo, hay buenas razones para escribir có
 
 Una MacBook Air M5 suele tener 10 núcleos en su CPU. Eso quiere decir que puede hacer, como máximo, 10 cosas a la vez de verdad. A cada una de esas cosas que corren a la vez se le llama hilo.
 
-Una GPU, en cambio, no funciona igual: por dentro tiene miles de trabajadores pequeños, y cada uno puede hacer una cuenta al mismo tiempo que los demás, sin esperar a nadie. Mientras la CPU lleva 10 hilos a la vez, la GPU lleva miles. Por eso un juego, una IA o un programa de dibujo no van lentos: la GPU puede hacer muchísimas más cuentas a la vez que la CPU.
+Una GPU, en cambio, tiene miles de unidades de cálculo pequeñas, y cada una puede hacer una cuenta al mismo tiempo que las demás. Mientras la CPU ejecuta 10 hilos a la vez, la GPU ejecuta miles. Por eso un juego, una IA o un programa de dibujo no van lentos: la GPU puede hacer muchísimas más cuentas a la vez que la CPU.
 
 ![A la izquierda la CPU con 10 cuadros grandes; a la derecha la GPU con cientos de cuadros pequeños](../../assets/get-started/cpu-vs-gpu.svg)
 
-> [!SAY] En esta imagen podemos comparar dos chips. A la izquierda, la CPU: diez cuadros grandes, cada uno un núcleo potente. A la derecha, la GPU: cientos y cientos de cuadros pequeños, apretados unos junto a otros. Diez trabajadores fuertes contra una multitud de pequeños, y esa multitud es lo que le permite a la GPU hacer tantos cálculos al mismo tiempo.
+> [!SAY] En esta imagen podemos comparar dos chips. A la izquierda, la CPU: diez cuadros grandes, cada uno un núcleo potente. A la derecha, la GPU: cientos de cuadros pequeños, cada uno una unidad de cálculo sencilla. La CPU tiene diez núcleos potentes y la GPU muchas unidades sencillas, y esa cantidad es lo que le permite hacer tantos cálculos al mismo tiempo.
 
 #### ¿Por qué no ejecutamos todo en la GPU entonces?
 

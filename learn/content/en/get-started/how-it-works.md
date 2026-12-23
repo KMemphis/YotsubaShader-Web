@@ -17,7 +17,7 @@ Yotsuba Shader comes with five "styles". Each one is a library with the same att
 This is the most important thing on this page: the style you write with does **not** decide which graphics API the shader comes out for. You can write with HLSL names and compile to Metal, or write with GLSL names and compile to DirectX. You choose the target when compiling, as you saw in [the CLI](cli.md).
 
 ```text
-C# in the style you prefer  →  compiler  →  SPIR-V · HLSL · GLSL · GLSL ES · Metal · C++
+C# in the style you prefer  →  compiler  →  SPIR-V · HLSL · GLSL · GLSL ES · Metal · WGSL · C++
 ```
 
 | Style | Library | The vertex position is marked with | Target required? |
@@ -27,9 +27,6 @@ C# in the style you prefer  →  compiler  →  SPIR-V · HLSL · GLSL · GLSL E
 | Metal | `YotsubaShader.MslSyntax` | `[position]` | No, any |
 | Vulkan | `YotsubaShader.SpirvSyntax` | `[BuiltIn_Position]` | No, any |
 | WGSL | `YotsubaShader.WgslSyntax` | `[@builtin_position]` | No, any |
-
-> [!NOTE]
-> WGSL-style *writing* is available. WGSL *output* is planned and not implemented yet.
 
 > [!SCENE] five
 

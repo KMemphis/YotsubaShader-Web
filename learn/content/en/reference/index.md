@@ -20,6 +20,6 @@ A syntax is the vocabulary of attributes you write shaders with. There are five,
 
 - [The compile command](compile.md): shaders as separate files, one per format and stage.
 - [The add command](add.md): shaders as C# methods inside your project.
-- [Plugins](plugins.md): install, update and use the plugins for MonoGame, KNI, FNA and Godot.
+- [Plugins](plugins.md): install, update and use the plugins for MonoGame, KNI, FNA, Godot and Unity.
 
 For the engines, each one has its own reference page in [Engines](../engines/index.md).

@@ -9,7 +9,13 @@ A shader that works on one graphics API can fail on another: WebGPU has no `doub
 - `[ShaderTargets(Target...)]`: the graphics APIs and versions the shader must work on.
 - `[ShaderEngines(GameEngine...)]`: the game engines whose own rules are checked too (today, Godot).
 
-Both live in the `YotsubaShader.Compiler.Metadata` namespace. The package arrives by itself with any syntax package (`YotsubaShader.GlslSyntax` and the others), so there is nothing extra to install.
+Both live in the `YotsubaShader.Compiler.Metadata` namespace. The package of the attributes arrives by itself with any syntax package (`YotsubaShader.GlslSyntax` and the others), so there is nothing extra to install.
+
+To see the diagnostics while you type and in `dotnet build`, add the analyzer package to the shader project (`yotsuba add` and `yotsuba compile` report them even without it):
+
+```bash
+dotnet add MyShaders package YotsubaShader.IDE.Analyzer
+```
 
 ```csharp
 using YotsubaShader.Compiler.Metadata;
@@ -236,12 +242,12 @@ yotsuba compile MyShaders/MyShaders.csproj --target spirv --output out
 ```
 
 ```text
-Cases.Web: no se compiló.
+Cases.Web: failed to compile.
 The shader has errors:
   Web.cs(16,16): error YS0701: 'double' is not available in all graphics APIs:
       Vulkan 1.3: optional (shaderFloat64); WebGPU 1.0: does not exist in
       WGSL. Affects: Vulkan 1.3, WebGPU 1.0.
-3 shader(s) con errores; se compilaron 5.
+3 shader(s) had errors; 5 compiled.
 ```
 
 The shaders with an error are skipped, the rest are written, and the exit code is `1`. A shader that only has warnings compiles.

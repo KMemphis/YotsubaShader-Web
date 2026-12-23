@@ -207,7 +207,7 @@ Sin `break`, cada vuelta pinta encima de la anterior, así que **gana el último
 
 Hasta ahora, lo que cambiaba en cada vuelta salía de una **fórmula** con `i`. Pero a veces los datos no siguen ninguna fórmula: son simplemente una lista. Por ejemplo, las alturas de las barras de un gráfico.
 
-Para eso sirve el **array**: una fila de valores numerados. Se crea así:
+Para eso sirve el **array**: una serie de valores numerados. Se crea así:
 
 ```csharp
 float[] alturas = new float[5];
@@ -218,8 +218,8 @@ alturas[3] = 0.9f;
 alturas[4] = 0.6f;
 ```
 
-- `new float[5]` crea una lista con **cinco** casilleros.
-- `alturas[2]` es el casillero número `2`. Se empieza a contar en `0`: los casilleros son `0, 1, 2, 3, 4`.
+- `new float[5]` crea un array con **cinco** elementos.
+- `alturas[2]` es el elemento número `2`. Se empieza a contar en `0`: los elementos son `0, 1, 2, 3, 4`.
 
 Ahora, un gráfico de barras. Reemplaza `Fragment` entero por esto:
 
@@ -252,9 +252,13 @@ Ejecuta el ciclo de trabajo.
 ![Godot al pulsar Play: la ventana del juego muestra el gráfico de cinco barras](../../assets/get-started/godot/es/bucles.gif)
 :::
 
+:::unity
+![Unity en Play: cinco barras de distinta altura sobre fondo oscuro](../../assets/get-started/unity/bucles.jpg)
+:::
+
 Cada vuelta dibuja una barra: su borde izquierdo y derecho salen de `i`, y su altura sale de la lista `alturas[i]`. Fíjate en la condición de la altura: `Uv.Y > 1f - alturas[i]`. Recuerda que `Y` crece hacia abajo, así que "estar por debajo de la línea" significa tener una `Y` **mayor**.
 
-Cambia los números de la lista y verás las barras subir y bajar. Ese es el poder de combinar un bucle con un array: añadir una barra más es agregar un casillero y cambiar el `5` por un `6`.
+Cambia los números de la lista y verás las barras subir y bajar. Al combinar un bucle con un array, para añadir una barra basta con añadir un número a la lista y cambiar el `5` por un `6`.
 
 > [!NOTE]
 > Los arrays de un shader tienen un tamaño fijo, que debes escribir al crearlos: `new float[5]`. No puedes pedir un tamaño que dependa de una variable, porque la GPU necesita saber cuánta memoria reservar antes de empezar.

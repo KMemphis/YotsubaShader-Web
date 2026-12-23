@@ -276,7 +276,7 @@ yotsuba add MyShaders/MyShaders.csproj --target spirv
 ```
 
 ```text
-Archivo generado: /home/you/Tutorial/MyShaders/YotsubaShader.g.cs
+Generated file: /home/you/Tutorial/MyShaders/YotsubaShader.g.cs
 ```
 
 In the project that draws, which references `MyShaders`, the bytes come from the shader itself:

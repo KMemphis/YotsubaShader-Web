@@ -213,7 +213,7 @@ export default [
   {
     id: 'cores',
     world: true,
-    beats: { ten: L('10 cores', '10 núcleos'), gpu: L('A GPU, on the other hand', 'Una GPU, en cambio'), why: L('a game, an AI', 'un juego, una IA'), image: L('In this image', 'En esta imagen'), left: L('On the left', 'A la izquierda'), right: L('On the right', 'A la derecha'), crowd: L('a crowd', 'una multitud') },
+    beats: { ten: L('10 cores', '10 núcleos'), gpu: L('A GPU, on the other hand', 'Una GPU, en cambio'), why: L('a game, an AI', 'un juego, una IA'), image: L('In this image', 'En esta imagen'), left: L('On the left', 'A la izquierda'), right: L('On the right', 'A la derecha'), crowd: L('many simple units', 'muchas unidades sencillas') },
     cam: [{ s: 1 }, { at: 'why', x: 24.2, y: 1.4, s: 1.8, d: 1.4 }, { at: 'image', x: 0, y: 0, s: 1, d: 1.4 }, { at: 'left', x: -24, s: 1.5 }, { at: 'right', x: 24, s: 1.5 }, { at: 'crowd', x: 0, s: 1, d: 1.4 }],
     items: [
       { k: 'cores', cpu: 'ten', gpu: 'gpu', cpuText: L('<b>10</b> threads', '<b>10</b> hilos'), gpuText: L('<b>thousands</b>', '<b>miles</b>'), keys: [{ x: 0, y: 0, w: 92 }] },

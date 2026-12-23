@@ -63,7 +63,7 @@ public Clock Time;
 ```
 
 - `uniform` says that field is data that comes from your program.
-- `layout(0, 0)` is its address. It is the same idea as the slots of `[location]`, but for this kind of data the address has two numbers: the group and the slot inside the group. Here it is group 0, slot 0. Your program will have to leave the clock at exactly that address.
+- `layout(0, 0)` is its address. It does the same job as the `[location]` number, but for this kind of data the address has two numbers: the group and the number inside the group (*binding*). Here it is group 0, number 0. Your program will have to leave the clock at exactly that address.
 
 These two attributes are in `YotsubaShader.GlslSyntax.Resources`, so you have to add that `using`.
 
@@ -79,7 +79,7 @@ One thing to keep in mind: the shader can **read** a uniform, but not change it.
 
 ## A wave: the `sin` function
 
-`sin` is the sine. You do not need to remember trigonometry. For what we care about, `sin` is a function that, whatever number you give it, returns something between `-1` and `1`, going up and down without stopping, like a wave.
+`sin` is the sine. You do not need to remember trigonometry. For what we care about, `sin` is a function that, whatever number you give it, returns a value between `-1` and `1` that goes up and down periodically without stopping.
 
 Look at what happens if we paint each pixel according to `sin(x * 6f)`, with black for `-1` and white for `1`:
 
@@ -99,7 +99,7 @@ as `t` grows, all the stripes slide to one side. With that addition you already 
 
 ## Four waves together
 
-Stripes that slide are boring. The plasma comes from adding several waves, each one in a different direction and at a different speed:
+With a single wave you only get stripes that move. The plasma comes from adding several waves, each one in a different direction and at a different speed:
 
 ```csharp
 float waves = sin(x * 6f + t)
@@ -115,7 +115,7 @@ One by one:
 | `sin(x * 6f + t)` | Vertical stripes. | Sideways. |
 | `sin(y * 6f + t * 1.3f)` | Horizontal stripes. | Up and down, a bit faster. |
 | `sin((x + y) * 6f + t * 0.7f)` | Diagonal stripes. | Diagonally, slower. |
-| `sin(sqrt(x * x + y * y) * 9f - t * 2f)` | Circles, like the ripples from a stone in water. You will recognize the distance to the center from the previous chapter. | Outward. |
+| `sin(sqrt(x * x + y * y) * 9f - t * 2f)` | Concentric circles, calculated with the distance to the center from the previous chapter. | Outward. |
 
 When you add them, where several crests meet the value is high, and where several troughs meet it is low. Since each one goes at its own pace, the drawing never repeats exactly:
 
@@ -427,7 +427,7 @@ layout(binding = 0, std140) uniform Clock
 } Time;
 ```
 
-There are your `Clock`, your `Seconds`, your `Time` field and the slot from `layout(0, 0)`: `binding = 0` is the slot. The other number, the group, is not in the GLSL: this GLSL is for OpenGL, which has no groups. The group travels in the SPIR-V, the format for Vulkan.
+There are your `Clock`, your `Seconds`, your `Time` field and the number from `layout(0, 0)`: it appears as `binding = 0`. The other number, the group, is not in the GLSL: this GLSL is for OpenGL, which has no groups. The group is kept in the SPIR-V, the format for Vulkan.
 
 > [!SCENE] program
 
@@ -437,7 +437,7 @@ This part happens outside the shader, in your program, and it is what makes the 
 
 1. You check how many seconds have passed since the program started.
 2. You store that number in a `Clock`.
-3. You hand that `Clock` to the GPU, at group 0, slot 0.
+3. You hand that `Clock` to the GPU, at group 0, number 0.
 4. You draw.
 
 Step 3 is different in each engine and each graphics API. But steps 1 and 2 are normal C#, and they have an advantage you only get from writing the shader in C#: **the `struct Clock` the shader uses is the same one your program uses.** There are not two definitions to keep in sync by hand.
@@ -476,6 +476,25 @@ If you rename the field to something else (`Clock.Seconds` in a field called `Wa
 ![Godot after pressing Play: the game window shows the moving colorful plasma](../../assets/get-started/godot/en/plasma.gif)
 :::
 
+:::unity
+## In Unity the viewer sends the time
+
+The generated `.shader` declares your uniform as a property named after the field and the member:
+
+```shaderlab
+Properties
+{
+    Time_Seconds ("Seconds", Float) = 0
+}
+```
+
+The script of the [viewer chapter](visor.md) goes through the properties of the shader every frame and writes the elapsed seconds into those that end in `_Seconds`. That is why `Plasma` animates without extra code: compile, write `Plasma` in **Shader Name** and press **Play**.
+
+If you rename the field (to `Wall`, for example), the property becomes `Wall_Seconds` and the viewer still finds it, because it only checks how the name ends.
+
+![Unity in Play mode: colored patches that change over time](../../assets/get-started/unity/plasma.gif)
+:::
+
 > [!SCENE] play
 
 ## Play with it
@@ -489,7 +508,7 @@ If you rename the field to something else (`Clock.Seconds` in a field called `Wa
 ## What you learned
 
 - A uniform is data your program sends to the shader. It has the same value for every pixel.
-- It is declared with a `struct` and a field marked with `[uniform, layout(group, slot)]`.
+- It is declared with a `struct` and a field marked with `[uniform, layout(group, binding)]`.
 - The shader reads it, but cannot change it.
 - The same `struct` works in the shader and in your program.
 - `sin` makes waves. If you add the time to it, the waves move.

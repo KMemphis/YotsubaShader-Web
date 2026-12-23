@@ -276,7 +276,7 @@ yotsuba add MisShaders/MisShaders.csproj --target spirv
 ```
 
 ```text
-Archivo generado: /home/tu/Tutorial/MisShaders/YotsubaShader.g.cs
+Generated file: /home/tu/Tutorial/MisShaders/YotsubaShader.g.cs
 ```
 
 En el proyecto que dibuja, que referencia a `MisShaders`, los bytes salen del propio shader:

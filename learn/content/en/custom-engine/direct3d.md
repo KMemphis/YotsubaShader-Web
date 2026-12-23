@@ -224,7 +224,7 @@ yotsuba add MyShaders/MyShaders.csproj --target hlsl
 ```
 
 ```text
-Archivo generado: /home/you/Tutorial/MyShaders/YotsubaShader.g.cs
+Generated file: /home/you/Tutorial/MyShaders/YotsubaShader.g.cs
 ```
 
 In the project that draws, which references `MyShaders`, ask for each stage by name. The text is the same one `compile` writes to disk:

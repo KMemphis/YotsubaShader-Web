@@ -129,4 +129,4 @@ Prints the usage of every command and the list of targets. `-h` and `help` do th
 | `YOTSUBA_DEBUG` | Set to `1` to print the full stack of an internal error and every MSBuild warning. |
 
 > [!NOTE]
-> The CLI prints its messages in Spanish. The message list is in the [Get Started chapter about the CLI](../get-started/cli.md).
+> The CLI prints its messages in English. The message list is in the [Get Started chapter about the CLI](../get-started/cli.md).

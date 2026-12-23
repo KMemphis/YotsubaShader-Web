@@ -1,17 +1,8 @@
 ---
 title: Unity
-summary: Use Yotsuba Shader with Unity.
+summary: Go to the Unity Get Started.
 order: 6
-status: planned
+redirect: unity
 ---
 
-This is a placeholder guide. Describe how to use Yotsuba Shader with Unity.
-
-## Outline
-
-- Install the packages.
-- Add the compile step to your project.
-- Load the compiled shader at runtime.
-
-> [!PLANNED]
-> Nothing on this page is implemented yet.
+Go to the Unity Get Started.

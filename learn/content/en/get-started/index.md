@@ -36,7 +36,7 @@ Nothing is taken for granted here. It is designed for someone who has never seen
 | Chapter | What you learn |
 | --- | --- |
 | [What is a shader?](what-is-a-shader.md) | What it is for, and why it runs on the GPU. |
-| [How a shader is built](how-a-shader-is-built.md) | Vertices, pixels and the three doors the data travels through. |
+| [How a shader is built](how-a-shader-is-built.md) | Vertices, pixels and the three connections the data goes through. |
 | [Set up your project](setup.md) | You get everything installed, in a C# library for your shaders. |
 | [Shader 1: a sunset](first-shader.md) | Your first complete shader, and how to compile it with the `add` command. |
 

@@ -239,7 +239,7 @@ yotsuba add MyShaders/MyShaders.csproj --target wgsl
 ```
 
 ```text
-Archivo generado: /home/you/Tutorial/MyShaders/YotsubaShader.g.cs
+Generated file: /home/you/Tutorial/MyShaders/YotsubaShader.g.cs
 ```
 
 In the web project, which references `MyShaders`, serve the text:

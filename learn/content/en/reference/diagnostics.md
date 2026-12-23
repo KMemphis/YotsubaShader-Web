@@ -4,7 +4,7 @@ summary: "Every error and warning of the analyzer, by validation target: what ea
 order: 10
 ---
 
-The analyzer checks your shader **while you type**, in the editor and in the build, with the same rules the compiler uses: a shader without errors compiles. Each diagnostic has an id (`YS` and four digits), a severity and a message.
+The analyzer checks your shader **while you type**, in the editor and in the build, with the same rules the compiler uses: a shader without errors compiles. Each diagnostic has an id (`YS` and four digits), a severity and a message. The analyzer is the `YotsubaShader.IDE.Analyzer` package: add it with `dotnet add package`.
 
 - **Error**: the shader would not compile for the GPU, or a graphics API you declared with `[ShaderTargets]` does not have what the shader uses.
 - **Warning**: it compiles, but something is not guaranteed everywhere (an optional feature, a hardware limit, a value that is undefined on some GPUs).

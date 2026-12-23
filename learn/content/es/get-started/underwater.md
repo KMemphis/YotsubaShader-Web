@@ -30,7 +30,7 @@ public sampler2D Foto;
 ```
 
 - `sampler2D` es el tipo. Significa "una imagen en 2D que puedo leer". Está en `YotsubaShader.GlslSyntax.Resources.Types`.
-- `layout(0, 1)` es su dirección: grupo 0, casillero 1. El casillero 0 ya lo ocupa el reloj, y dos cosas no pueden estar en la misma dirección.
+- `layout(0, 1)` es su dirección: grupo 0, número 1. El número 0 ya lo ocupa el reloj, y dos datos no pueden tener la misma dirección.
 
 Tu programa es quien carga la foto y la deja en esa dirección, igual que hacía con el reloj.
 
@@ -44,7 +44,7 @@ Para leer la textura se usa la función `texture`. Le das la textura y un punto,
 vec4 foto = texture(Foto, new vec2(u, v));
 ```
 
-El punto se da con dos números de `0` a `1`. `(0, 0)` es la esquina de arriba a la izquierda de la foto y `(1, 1)` la de abajo a la derecha. ¿Te suena? Es exactamente lo mismo que `Uv`.
+El punto se da con dos números de `0` a `1`. `(0, 0)` es la esquina de arriba a la izquierda de la foto y `(1, 1)` la de abajo a la derecha. Son las mismas coordenadas que usa `Uv`.
 
 Por eso, si a cada píxel le das el color de la foto en su propio `Uv`, la foto aparece en pantalla tal cual, sin cambios:
 
@@ -60,9 +60,9 @@ using static YotsubaShader.GlslSyntax.Methods.Intrinsic;
 
 > [!SCENE] trick
 
-## El truco: leer de un sitio un poco distinto
+## Leer desde un punto desplazado
 
-Aquí está la idea de todo el efecto. Nadie te obliga a leer la foto justo en el `Uv` del píxel. Puedes leerla **un poquito al lado**.
+Todo el efecto se basa en que no estás obligado a leer la foto justo en el `Uv` del píxel. Puedes leerla **un poco al lado**.
 
 Si todos los píxeles leyeran un poco a la derecha, la foto entera se vería desplazada. Pero si cada píxel se desvía una cantidad distinta, la foto se deforma. Y si esa cantidad sigue una ola, la foto se ondula:
 
@@ -78,7 +78,7 @@ Mira la primera línea por partes:
 - `pixel.Uv.X` es el punto donde le tocaría leer al píxel.
 - `sin(pixel.Uv.Y * 25f + t * 2f)` es una ola que depende de la altura del píxel. Cada fila de píxeles recibe un valor distinto, entre `-1` y `1`.
 - `* 0.012f` hace la ola muy pequeña. El desvío máximo es un 1,2 % del ancho de la foto. Con más, la imagen se rompe; con menos, no se nota.
-- `+ t * 2f` es el truco del capítulo anterior: al sumar el tiempo, la ola avanza.
+- `+ t * 2f` es lo mismo que en el capítulo anterior: al sumar el tiempo, la ola avanza.
 
 La segunda línea hace lo mismo para la altura, con otros números para que las dos olas no vayan a la par.
 
@@ -252,6 +252,111 @@ El naufragio, las rocas y la arena son modelos normales de Godot. Todo lo que ve
 Para volver al capítulo estándar, abre `visor.tscn`: sigue con `BajoElAgua` y el pez payaso en **Foto**.
 :::
 
+:::unity
+## En Unity la textura y el sampler se declaran por separado
+
+El plugin de Unity no admite `sampler2D`: si compilas el archivo tal como está, termina con `IR/HLSL texture mismatch`. Haz tres cambios en `MisShaders/BajoElAgua.cs`. Añade estos tres `using`; el paquete `YotsubaShader.HlslSyntax` se instala con `dotnet add MisShaders package YotsubaShader.HlslSyntax`:
+
+```csharp
+using YotsubaShader.HlslSyntax.Resources.Types;
+using YotsubaShader.HlslSyntax.Types;
+using static YotsubaShader.HlslSyntax.Methods.Intrinsic;
+```
+
+Sustituye la declaración de `Foto` por una textura y un sampler:
+
+```csharp
+[layout(0, 1)]
+public Texture2D Foto;
+
+[layout(0, 2)]
+public SamplerState sampler_Foto;
+```
+
+Y sustituye la línea que leía la textura por esta:
+
+```csharp
+float4 foto = Foto.Sample(sampler_Foto, new float2(u, v));
+```
+
+El nombre `sampler_Foto` es obligatorio: así Unity aplica a ese sampler los ajustes de la imagen.
+
+## Entregar la foto a Unity
+
+Un shader no puede abrir archivos: el programa le entrega la imagen.
+
+1. Copia `pez.jpg` dentro de `UnityGame/Assets/`.
+2. Compila con `yotsuba compile`.
+3. Selecciona `Visor`, escribe `BajoElAgua` en **Nombre Shader** y arrastra `pez` desde la ventana Project al campo **Foto**.
+
+Pulsa **Play**. El pez aparece con ondas, tono azul y bordes oscuros:
+
+![Unity en Play: un pez payaso con ondas, tono azul y bordes oscuros](../../assets/get-started/unity/pez.gif)
+
+## Un extra para Unity: una escena 3D con el efecto de agua
+
+La imagen que recibe el shader puede ser **lo que ve una cámara**. Este script construye un fondo marino con figuras básicas de Unity, lo dibuja en una `RenderTexture` y entrega esa textura al visor como foto.
+
+> [!NOTE]
+> Es un ejercicio **opcional**. Cuando termines, quita el componente y `BajoElAgua` vuelve a usar el pez.
+
+Crea en Unity el script `Assets/FondoMarino.cs` y escríbelo en Rider:
+
+```csharp title="UnityGame/Assets/FondoMarino.cs"
+using UnityEngine;
+
+// Dibuja una escena 3D en una textura y se la entrega al Visor como si fuera la foto.
+[RequireComponent(typeof(Visor))]
+public class FondoMarino : MonoBehaviour
+{
+    // La escena se construye lejos, para que la cámara principal no la vea.
+    static readonly Vector3 Origen = new(1000f, 0f, 0f);
+
+    void Awake()
+    {
+        var textura = new RenderTexture(1280, 720, 24);
+
+        var camara = new GameObject("CamaraMarina").AddComponent<Camera>();
+        camara.transform.position = Origen + new Vector3(0f, 6f, -13f);
+        camara.transform.rotation = Quaternion.Euler(22f, 0f, 0f);
+        camara.clearFlags = CameraClearFlags.SolidColor;
+        camara.backgroundColor = new Color(0.05f, 0.3f, 0.4f);
+        camara.targetTexture = textura;
+
+        var arena = new Color(0.85f, 0.72f, 0.45f);
+        var madera = new Color(0.45f, 0.26f, 0.12f);
+        var roca = new Color(0.4f, 0.42f, 0.45f);
+
+        Crear(PrimitiveType.Plane, new Vector3(0f, 0f, 4f), new Vector3(5f, 1f, 4f), Vector3.zero, arena);
+        // El barco hundido: un casco inclinado y dos mástiles.
+        Crear(PrimitiveType.Cube, new Vector3(0f, 1.2f, 3f), new Vector3(7f, 2f, 2.5f), new Vector3(0f, 25f, 12f), madera);
+        Crear(PrimitiveType.Cylinder, new Vector3(-1.5f, 3.5f, 3.5f), new Vector3(0.3f, 2.5f, 0.3f), new Vector3(0f, 0f, 18f), madera);
+        Crear(PrimitiveType.Cylinder, new Vector3(1.8f, 3f, 2.5f), new Vector3(0.25f, 2f, 0.25f), new Vector3(0f, 0f, -10f), madera);
+        // Rocas, un cofre y un barril.
+        Crear(PrimitiveType.Sphere, new Vector3(-6f, 0.5f, 1f), new Vector3(3f, 2f, 2.5f), Vector3.zero, roca);
+        Crear(PrimitiveType.Sphere, new Vector3(6.5f, 0.4f, 2f), new Vector3(2.5f, 1.6f, 2f), Vector3.zero, roca);
+        Crear(PrimitiveType.Cube, new Vector3(2.8f, 0.45f, -1.5f), new Vector3(1.4f, 0.9f, 0.9f), new Vector3(0f, -20f, 0f), new Color(0.75f, 0.55f, 0.1f));
+        Crear(PrimitiveType.Cylinder, new Vector3(-3f, 0.7f, -1f), new Vector3(1f, 0.7f, 1f), Vector3.zero, madera);
+
+        GetComponent<Visor>().foto = textura;
+    }
+
+    static void Crear(PrimitiveType tipo, Vector3 posicion, Vector3 escala, Vector3 giro, Color color)
+    {
+        GameObject objeto = GameObject.CreatePrimitive(tipo);
+        objeto.transform.position = Origen + posicion;
+        objeto.transform.localScale = escala;
+        objeto.transform.rotation = Quaternion.Euler(giro);
+        objeto.GetComponent<Renderer>().material.color = color;
+    }
+}
+```
+
+Selecciona `Visor`, pulsa **Add Component**, elige **Fondo Marino** y pulsa **Play**:
+
+![Un fondo marino con un barco hundido, rocas, un cofre y un barril, con ondas y tono azul](../../assets/get-started/unity/agua.gif)
+:::
+
 
 :::raylib
 ## Entregarle la foto al visor
@@ -292,7 +397,7 @@ Aparece el pez payaso ondulándose, teñido de azul y con los bordes oscuros, ex
 
 ### Dónde cae la foto
 
-El shader dice `[layout(0, 1)]` para `Foto`: grupo 0, ranura 1. Cada API tiene su propia forma de poner la imagen ahí. Esta es la línea del visor que lo hace:
+El shader dice `[layout(0, 1)]` para `Foto`: grupo 0, número 1. Cada API tiene su propia forma de poner la imagen ahí. Esta es la línea del visor que lo hace:
 
 ```csharp tab="OpenGL"
 gl.ActiveTexture(TextureUnit.Texture0);
@@ -313,8 +418,8 @@ layoutEntries[2] = new BindGroupLayoutEntry { Binding = 2, /* sampler */ };
 ```
 
 - En **OpenGL** y **OpenGL ES** el sampler `Foto` lee la unidad de textura 0, así que el visor deja la foto ahí.
-- En **Vulkan** la ranura 1 del set 0 es un `CombinedImageSampler`: la imagen y la forma de leerla viajan juntas. La ranura 0 es el reloj.
-- En **WebGPU** la imagen y la forma de leerla son **dos recursos distintos**: la textura va en la ranura 1 y el sampler en la 2.
+- En **Vulkan** el número 1 del set 0 es un `CombinedImageSampler`: la imagen y la forma de leerla van juntas. El número 0 es el reloj.
+- En **WebGPU** la imagen y la forma de leerla son **dos recursos distintos**: la textura va en el número 1 y el sampler en el 2.
 
 ### WebGPU: la textura y su sampler
 
@@ -413,7 +518,7 @@ Casi todos los efectos que ves en un juego están hechos con estas mismas piezas
 
 ## Lo que aprendiste
 
-- Una textura es una imagen que el shader puede leer. Se declara como un campo `sampler2D` con su `[layout(grupo, casillero)]`.
+- Una textura es una imagen que el shader puede leer. Se declara como un campo `sampler2D` con su `[layout(grupo, binding)]`.
 - `texture(imagen, punto)` devuelve el color de la imagen en ese punto. El punto va de `0` a `1`, igual que `Uv`.
 - Leer la imagen en un punto distinto al que toca es la base de casi todos los efectos de deformación.
 - Multiplicar un color por un número lo oscurece. `smoothstep` hace que el paso de un valor a otro sea suave.

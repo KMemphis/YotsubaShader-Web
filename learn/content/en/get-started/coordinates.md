@@ -20,7 +20,7 @@ Copy `Template.cs` as `Coordinates.cs` and change the class name to `Coordinates
 return new vec4(pixel.Uv.X, 0f, 0f, 1f);
 ```
 
-Here we are using the pixel's position as if it were the amount of red. Run the work cycle:
+Here we are using the pixel's position as the amount of red. Run the work cycle:
 
 {{register Coordinates}}
 
@@ -28,7 +28,7 @@ Here we are using the pixel's position as if it were the amount of red. Run the 
 
 Black on the left and red on the right. What you are seeing is the value of `Uv.X` drawn as brightness: at the left edge it is `0` (no red) and at the right edge it is `1` (full red).
 
-This is the best tool for understanding a shader: **turning a number into color so you can see it**. You will use it many times.
+This is the most useful technique for understanding a shader: **turning a number into color so you can see it**. You will use it many times.
 
 > [!SCENE] down
 
@@ -90,7 +90,7 @@ Together, they make the number rise from `0` to `1`, go back to `0`, rise again,
 
 ![Four gradients from black to red, side by side](../../assets/get-started/taller/cr4.png)
 
-Change the `4f` to `10f` and you will see ten stripes. Change the `1f` of the remainder to `0.5f` and see how the stripes change. Playing with these numbers is the best way to make them stick.
+Change the `4f` to `10f` and you will see ten stripes. Change the `1f` of the remainder to `0.5f` and see how the stripes change. Trying different values is the best way to understand what each number does.
 
 > [!SCENE] center
 
@@ -129,7 +129,7 @@ Let us read the third line from the inside out:
 
 1. `dx * dx + dy * dy` is the number from before: `0` at the center and bigger and bigger toward the outside.
 2. `* 4f` makes it grow faster, so the effect reaches the edges.
-3. `1f - ...` flips it: now it is `1` at the center (white) and falls toward the edges (black).
+3. `1f - ...` inverts the value: now it is `1` at the center (white) and falls toward the edges (black).
 
 ![A white spot shaped like an oval on a black background, fading out toward the edges](../../assets/get-started/taller/cr6.png)
 
@@ -260,12 +260,20 @@ Run the work cycle.
 ![Godot after pressing Play: the game window shows the round white spot on a black background](../../assets/get-started/godot/en/coordinates.gif)
 :::
 
+:::unity
+![Unity in Play mode: a soft white circle on a black background](../../assets/get-started/unity/coordenadas.jpg)
+:::
+
 :::xna raylib silknet
 Now it is a circle. Try one more thing: stretch the window with the mouse (or change the `800` and the `450` in `Viewer/Program.cs`). The circle stays round, because the shader recomputes the aspect with every new size.
 :::
 
 :::godot
 Now it is a circle. Try one more thing: stretch the window with the mouse (or change **Viewport Width** and **Viewport Height** in **Project → Project Settings → Display → Window**). The circle stays round, because the shader recomputes the aspect with every new size.
+:::
+
+:::unity
+Now it is a circle. To check it, change the aspect of the **Game** view (the dropdown above the picture) and press **Play** again. The circle stays round, because the viewer sends the width and height every frame and the shader computes `aspect` from them.
 :::
 
 > [!NOTE]

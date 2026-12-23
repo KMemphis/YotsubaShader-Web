@@ -14,9 +14,9 @@ Con `if` vas a poder dibujar figuras: rectángulos, círculos, tableros. Todo lo
 
 ## Una idea que conviene tener clara
 
-Antes de escribir código, una cosa sobre cómo trabaja la GPU, porque te va a ahorrar confusiones: **cada píxel ejecuta tu `Fragment` por su cuenta**. Es como si tuvieras 360.000 personas con la misma hoja de instrucciones, cada una pintando su cuadradito, sin hablar entre ellas.
+Antes de escribir código, una cosa sobre cómo trabaja la GPU, porque te va a ahorrar confusiones: **cada píxel ejecuta tu `Fragment` por su cuenta**. En una ventana de 800 por 450 son 360.000 ejecuciones del mismo código, independientes entre sí.
 
-Eso significa que dentro del `if`, "yo" es siempre un solo píxel. El píxel de la izquierda puede decidir "naranja" y el de la derecha "azul", y ninguno sabe qué decidió el otro. No puedes preguntarle "¿de qué color es tu vecino?". Tienes que decidir solo con lo que sabes de ti: tu posición, el tiempo, los datos que te dieron.
+Eso significa que cada ejecución del `if` corresponde a un solo píxel. El píxel de la izquierda puede devolver naranja y el de la derecha azul, y ninguno sabe qué devolvió el otro. No puedes preguntar de qué color es el vecino. Tienes que decidir solo con los datos de ese píxel: su posición, el tiempo y lo que le haya enviado el programa.
 
 > [!SCENE] split
 
@@ -38,7 +38,7 @@ Ejecuta el ciclo de trabajo:
 
 ![La ventana partida en dos: naranja a la izquierda y azul oscuro a la derecha](../../assets/get-started/taller/de1.png)
 
-Léelo como una frase: *"si la posición X es menor que 0,5, devuelve naranja. Si no, devuelve azul"*.
+Significa: *"si la posición X es menor que 0,5, devuelve naranja. Si no, devuelve azul"*.
 
 - Entre paréntesis va la **condición**, algo que puede ser verdadero o falso. Aquí, `pixel.Uv.X < 0.5f` es verdadero para los píxeles de la mitad izquierda.
 - Entre llaves va lo que se hace **si es verdadera**. Como hay un `return`, el shader termina ahí para ese píxel.
@@ -203,6 +203,10 @@ return new vec4(0.1f, 0.1f, 0.2f, 1f);
 ![Godot al pulsar Play: la ventana del juego muestra un círculo naranja sobre fondo azul oscuro](../../assets/get-started/godot/es/decisiones.gif)
 :::
 
+:::unity
+![Unity en Play: un círculo naranja centrado sobre fondo azul oscuro](../../assets/get-started/unity/decisiones.jpg)
+:::
+
 La condición `dx * dx + dy * dy < 0.3f * 0.3f` dice: "estoy más cerca del centro que el borde". `0.3f * 0.3f` es el radio `0.3` multiplicado por sí mismo; lo dejamos escrito así para que se vea de dónde sale.
 
 Cambia el `0.3f` (en los dos factores) por `0.1f` y el círculo se hace pequeño. Cambia el `0.5f` de `dx` por `0.3f` y el círculo se mueve a la izquierda.
@@ -211,7 +215,7 @@ Cambia el `0.3f` (en los dos factores) por `0.1f` y el círculo se hace pequeño
 
 ## Paso 5: un tablero de ajedrez
 
-Un truco muy usado para decidir "esta casilla es clara, esta es oscura" es contar en qué casilla estás y mirar si ese número es par o impar. Reemplaza `Fragment` por esto:
+Para decidir si una casilla es clara u oscura, calcula en qué casilla está el píxel y comprueba si la suma de columna y fila es par o impar. Reemplaza `Fragment` por esto:
 
 ```csharp
 int columna = (int)(pixel.Uv.X * 8f);

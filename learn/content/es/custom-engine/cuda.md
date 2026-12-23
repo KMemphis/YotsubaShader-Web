@@ -174,7 +174,7 @@ yotsuba add MisShaders/MisShaders.csproj --target cuda
 ```
 
 ```text
-Archivo generado: /home/tu/Tutorial/MisShaders/YotsubaShader.g.cs
+Generated file: /home/tu/Tutorial/MisShaders/YotsubaShader.g.cs
 ```
 
 En el proyecto que lanza el kernel, que referencia a `MisShaders`, obtienes el código CUDA C++ directamente desde el shader:

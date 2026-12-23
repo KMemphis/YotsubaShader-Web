@@ -23,7 +23,7 @@ Three words have a fixed meaning in this chapter, because they sound alike:
 - **Output format**: what you ask the compiler to write, with `--target` (`spirv`, `glsl`, `hlsl`...). It is **not** the same as the graphics APIs of this chapter: the output format decides what is written, the graphics APIs decide what the analyzer warns about. The attribute you will use is called `[ShaderTargets]`, but it lists graphics APIs, not output formats.
 
 > [!NOTE]
-> The attributes of this chapter arrive with version 0.9.4 of the packages. `YotsubaShader.GlslSyntax` brings them along, so you do not add any package.
+> The attributes of this chapter arrive with version 0.9.4 of the packages, and `YotsubaShader.GlslSyntax` brings them along. The analyzer is the `YotsubaShader.IDE.Analyzer` package, which you added when you [set up your project](setup.md).
 
 ## Step 1: use something not every graphics API has
 
@@ -189,15 +189,17 @@ yotsuba add MyShaders/MyShaders.csproj --target spirv
 the compiler prints the error, skips `Precise` and writes the rest:
 
 ```text
-MyShaders.Precise: no se compiló.
+MyShaders.Precise: failed to compile.
 The shader has errors:
   Precise.cs(25,16): error YS0701: 'double' is not available in all graphics
       APIs: Vulkan 1.3: optional (shaderFloat64); WebGPU 1.0: does not exist
       in WGSL. Affects: Vulkan 1.3, WebGPU 1.0.
-1 shader(s) con errores; se compilaron 5.
+1 shader(s) had errors; 5 compiled.
 ```
 
-A shader with only warnings is written. With a `double` you may also see lines such as `Aviso: Precise.ToGlslEs(Fragment): FP64 not supported in ES profile.`: `add` always writes the five formats of [the CLI](cli.md), and OpenGL ES has no `double`, so that format cannot be written for this shader. It does not stop anything.
+While `Precise` has errors, `dotnet build` and `dotnet run` fail too, because the analyzer reports them. Fix it or delete `Precise.cs` before you continue with the tutorial.
+
+A shader with only warnings is written. With a `double` you may also see lines such as `Warning: Precise.ToGlslEs(Fragment): FP64 not supported in ES profile.`: `add` always writes the five formats of [the CLI](cli.md), and OpenGL ES has no `double`, so that format cannot be written for this shader. It does not stop anything.
 
 :::godot
 ## Godot has its own rules
@@ -215,6 +217,17 @@ With `GameEngine.Godot` the analyzer warns about what Godot cannot do, such as c
 ```text
 warning YS0710: 'Main' is a compute shader and Godot Shading Language has no
     compute (only vertex and fragment). Affects: Godot.
+```
+:::
+
+:::unity
+## Unity and graphics APIs
+
+Unity compiles the HLSL of your `.shader` for the graphics API of each platform: Direct3D on Windows, Metal on macOS and iOS, and Vulkan on Linux and Android. There is no `[ShaderEngines]` value for Unity; declare in `[ShaderTargets]` the APIs of the platforms you are going to ship to:
+
+```csharp
+[ShaderTargets(Target.DirectX_11 | Target.Metal_2 | Target.Vulkan_13)]
+public class Precise { /* ... */ }
 ```
 :::
 

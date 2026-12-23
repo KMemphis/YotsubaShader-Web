@@ -24,7 +24,7 @@ export default [
     items: [
       { k: 'kicker', text: L('You finished the tutorial', 'Terminaste el tutorial') },
       win([{ frag: SH.sunset }, { at: 'drew+2', frag: SH.mandelbrot }, { at: 'drew+3.5', frag: SH.neon }, { at: 'five', frag: SH.plasma }], 'fin', { cls: 'window w40' }),
-      ...[['a', 'what a shader is · the stages', 'qué es un shader · las etapas'], ['b', '[location] · the doors count from 0', '[location] · las puertas cuentan desde 0'], ['c', 'paint the value · a method for errors', 'pinta el valor · un método para errores'], ['d', 'if · loops · arrays · functions', 'if · bucles · arrays · funciones'], ['e', 'motion = computing from the time', 'movimiento = cálculo a partir del tiempo'], ['f', 'sqrt · sin · mix', 'sqrt · sin · mix'], ['g', 'uniform + texture', 'uniform + textura'], ['h', 'add → your own class', 'add → tu propia clase']]
+      ...[['a', 'what a shader is · the stages', 'qué es un shader · las etapas'], ['b', '[location] · each connection counts from 0', '[location] · cada conexión cuenta desde 0'], ['c', 'paint the value · a method for errors', 'pinta el valor · un método para errores'], ['d', 'if · loops · arrays · functions', 'if · bucles · arrays · funciones'], ['e', 'motion = computing from the time', 'movimiento = cálculo a partir del tiempo'], ['f', 'sqrt · sin · mix', 'sqrt · sin · mix'], ['g', 'uniform + texture', 'uniform + textura'], ['h', 'add → your own class', 'add → tu propia clase']]
         .map(([b, en, es]) => ({ k: 'word', cls: 's-mono', at: b, fx: 'left', text: L(en, es), mark: { at: `${b}+0.4`, kind: 'check' } })),
     ],
   },
@@ -65,6 +65,26 @@ export default [
         { k: 'box', cls: 's-mono', text: L('your shader', 'tu shader'), at: 'best' },
         { k: 'arrow', at: 'real-0.4' },
         { k: 'box', cls: 'accent s-mono', text: 'MeshInstance3D', sub: 'VERTEX · NORMAL', at: 'real' },
+      ] },
+    ],
+  },
+  /* Unity: you already drew on screen; the reference and a real object */
+  {
+    id: 'u_next',
+    beats: { drew: L('You have drawn on the screen', 'Ya has dibujado en pantalla'), ref: L('Unity reference', 'referencia de Unity'), next: L('The next step', 'El siguiente paso'), mat: L('create a material', 'crea un material') },
+    items: [
+      { k: 'kicker', text: L('What now?', '¿Y ahora qué?') },
+      { k: 'row', at: 'drew', out: 'ref', items: [
+        { k: 'box', cls: 's-mono', text: L('viewer', 'visor'), at: 'drew', mark: { at: 'drew+1', kind: 'check' } },
+        { k: 'box', cls: 's-mono', text: L('your shaders in Unity', 'tus shaders en Unity'), at: 'drew+1.2', mark: { at: 'drew+2.2', kind: 'check' } },
+      ] },
+      { k: 'row', at: 'ref', out: 'next', items: [
+        { k: 'box', cls: 'accent s-mono', text: L('Unity reference', 'referencia de Unity'), at: 'ref' },
+      ] },
+      { k: 'row', at: 'next', items: [
+        { k: 'box', cls: 's-mono', text: '.shader', at: 'next' },
+        { k: 'arrow', at: 'mat-0.4' },
+        { k: 'box', cls: 'accent s-mono', text: 'Material', sub: L('on your object', 'en tu objeto'), at: 'mat' },
       ] },
     ],
   },

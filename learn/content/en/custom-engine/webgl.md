@@ -103,7 +103,7 @@ yotsuba compile MyShaders/MyShaders.csproj --target webgl
 ```
 
 ```text
-El plugin 'webgl' no existe. Disponibles: monogame, kni, fna, godot.
+Plugin 'webgl' does not exist. Available: monogame, kni, fna, godot, cuda, unity.
 ```
 
 The target for WebGL is `gles`. WebGL 2 is OpenGL ES 3.0, so ask for that version by adding `:300` to the target:
@@ -255,7 +255,7 @@ yotsuba add MyShaders/MyShaders.csproj --target gles:300
 ```
 
 ```text
-Archivo generado: /home/you/Tutorial/MyShaders/YotsubaShader.g.cs
+Generated file: /home/you/Tutorial/MyShaders/YotsubaShader.g.cs
 ```
 
 In the web project, which references `MyShaders`, serve each stage as text:

@@ -4,7 +4,7 @@ summary: Install, update and use the plugins that add engine formats to the comp
 order: 8
 ---
 
-The compiler ships with SPIR-V, GLSL, GLSL ES, HLSL, Metal, WGSL and C++. Every other format is a **plugin**: a small NuGet package that teaches the CLI one more output. The plugins for MonoGame, KNI, FNA and Godot are available today.
+The compiler ships with SPIR-V, GLSL, GLSL ES, HLSL, Metal, WGSL and C++. Every other format is a **plugin**: a small NuGet package that teaches the CLI one more output. The plugins for MonoGame, KNI, FNA, Godot and Unity are available today.
 
 A plugin is used only by the CLI, while it compiles. Your game does not reference it.
 
@@ -49,6 +49,7 @@ Exit codes: `0` on success, `1` when the plugin or the network fails, `2` for wr
 | `kni` | `kni` (or `kni-webgl`) | `YotsubaShader.Extensions.KNI` | `.knifx` | `ToKNIWebGL_FX()` |
 | `fna` | `fna` | `YotsubaShader.Extensions.FNA` | `.fxb` | `ToFNA_FX()` |
 | `godot` | `godot` (or `gdshader`) | `YotsubaShader.Extensions.Godot` | `.gdshader`, one per type (`Spatial`, `CanvasItem`) | `ToGodotShader(GodotShaderType)` |
+| `unity` | `unity` | `YotsubaShader.Extensions.Unity` | `.shader` or `.compute` | `ToUnity(UnityShader)` |
 
 Each entry of the catalog declares its name, description, package, extension, the method `add` generates, and optionally an options enum with its values and whether the result is text. `add` and `compile` read that entry to decide what to write.
 
@@ -64,6 +65,6 @@ Each entry of the catalog declares its name, description, package, extension, th
 
 A plugin package contains an assembly with a class that implements `IShaderTargetBackend`. The CLI loads it in its own context, creates the class and calls its `Compile` method once per shader (and once per option, when the plugin has options). `Compile` receives the compiled shader and the numeric value of the option, and returns the bytes of the file. For text formats, those bytes are UTF-8 text.
 
-For the engine-specific details of each plugin (how the engine loads what it generates, vertex data, uniforms), see [MonoGame](../engines/monogame-reference.md), [KNI](../engines/kni-reference.md), [FNA](../engines/fna-reference.md) and [Godot](../engines/godot-reference.md).
+For the engine-specific details of each plugin (how the engine loads what it generates, vertex data, uniforms), see [MonoGame](../engines/monogame-reference.md), [KNI](../engines/kni-reference.md), [FNA](../engines/fna-reference.md), [Godot](../engines/godot-reference.md) and [Unity](../engines/unity-reference.md).
 
 The commands that use plugins are [`compile`](compile.md) and [`add`](add.md).

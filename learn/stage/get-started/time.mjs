@@ -107,7 +107,7 @@ export default [
   /* Step 3: the triangle wave: up for half a second and down for the other half; slower and faster */
   {
     id: 'breathe',
-    beats: { half: L('the halfway point', 'al pasar de la mitad'), behaves: L('how t behaves', 'cómo se comporta'), breathes: L('The light breathes', 'La luz respira'), triangle: L('triangle wave', 'onda triangular'), slower: L('breathe slower', 'respirará más lento'), faster: L('four times faster', 'cuatro veces más') },
+    beats: { half: L('the halfway point', 'al pasar de la mitad'), behaves: L('how t behaves', 'cómo se comporta'), breathes: L('The brightness goes up and down', 'El brillo sube y baja'), triangle: L('triangle wave', 'onda triangular'), slower: L('cycle will be slower', 'el ciclo será más lento'), faster: L('four times faster', 'cuatro veces más') },
     items: [
       { k: 'kicker', text: L('Step 3 · up and down', 'Paso 3 · subir y bajar') },
       { k: 'code', at: 'half-4', type: 'half-3', cps: 45, code: TRI, hl: [{ at: 'half', lines: [1] }] },

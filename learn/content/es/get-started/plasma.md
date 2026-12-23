@@ -63,7 +63,7 @@ public Reloj Tiempo;
 ```
 
 - `uniform` dice que ese campo es un dato que viene de tu programa.
-- `layout(0, 0)` es su dirección. Es la misma idea de los casilleros de `[location]`, pero para este tipo de datos la dirección tiene dos números: el grupo y el casillero dentro del grupo. Aquí es el grupo 0, casillero 0. Tu programa tendrá que dejar el reloj justo en esa dirección.
+- `layout(0, 0)` es su dirección. Cumple la misma función que el número de `[location]`, pero para este tipo de datos la dirección tiene dos números: el grupo y el número dentro del grupo (*binding*). Aquí es el grupo 0, número 0. Tu programa tendrá que dejar el reloj justo en esa dirección.
 
 Estos dos atributos están en `YotsubaShader.GlslSyntax.Resources`, así que hay que añadir ese `using`.
 
@@ -79,7 +79,7 @@ Una cosa a tener en cuenta: el shader puede **leer** un uniform, pero no cambiar
 
 ## Una onda: la función `sin`
 
-`sin` es el seno. No hace falta recordar trigonometría. Para lo que nos interesa, `sin` es una función que, le des el número que le des, devuelve algo entre `-1` y `1`, subiendo y bajando sin parar como una ola.
+`sin` es el seno. No hace falta recordar trigonometría. Para lo que nos interesa, `sin` es una función que, le des el número que le des, devuelve un valor entre `-1` y `1` que sube y baja sin parar de forma periódica.
 
 Mira lo que pasa si pintamos cada píxel según `sin(x * 6f)`, con negro para `-1` y blanco para `1`:
 
@@ -99,7 +99,7 @@ a medida que `t` crece, todas las franjas se deslizan hacia un lado. Con esa sum
 
 ## Cuatro ondas juntas
 
-Unas franjas que se deslizan son aburridas. El plasma sale de sumar varias ondas, cada una en una dirección y a una velocidad distinta:
+Con una sola onda solo obtienes franjas que se desplazan. El plasma sale de sumar varias ondas, cada una en una dirección y a una velocidad distinta:
 
 ```csharp
 float olas = sin(x * 6f + t)
@@ -115,7 +115,7 @@ Una por una:
 | `sin(x * 6f + t)` | Franjas verticales. | De lado. |
 | `sin(y * 6f + t * 1.3f)` | Franjas horizontales. | De arriba abajo, un poco más rápido. |
 | `sin((x + y) * 6f + t * 0.7f)` | Franjas en diagonal. | En diagonal, más lento. |
-| `sin(sqrt(x * x + y * y) * 9f - t * 2f)` | Círculos, como las ondas de una piedra en el agua. Reconocerás la distancia al centro del capítulo anterior. | Hacia fuera. |
+| `sin(sqrt(x * x + y * y) * 9f - t * 2f)` | Círculos concéntricos, calculados con la distancia al centro del capítulo anterior. | Hacia fuera. |
 
 Al sumarlas, donde coinciden varias crestas el valor es alto, y donde coinciden varios valles es bajo. Como cada una va a su ritmo, el dibujo nunca se repite igual:
 
@@ -427,7 +427,7 @@ layout(binding = 0, std140) uniform Reloj
 } Tiempo;
 ```
 
-Ahí están tu `Reloj`, tu `Segundos`, tu campo `Tiempo` y el casillero de `layout(0, 0)`: `binding = 0` es el casillero. El otro número, el grupo, no aparece en el GLSL: este GLSL es para OpenGL, que no tiene grupos. El grupo viaja en el SPIR-V, el formato para Vulkan.
+Ahí están tu `Reloj`, tu `Segundos`, tu campo `Tiempo` y el número de `layout(0, 0)`: aparece como `binding = 0`. El otro número, el grupo, no aparece en el GLSL: este GLSL es para OpenGL, que no tiene grupos. El grupo se conserva en el SPIR-V, el formato para Vulkan.
 
 > [!SCENE] program
 
@@ -437,7 +437,7 @@ Esta parte ocurre fuera del shader, en tu programa, y es lo que hace que la imag
 
 1. Miras cuántos segundos han pasado desde que arrancó el programa.
 2. Guardas ese número en un `Reloj`.
-3. Le entregas ese `Reloj` a la GPU, en el grupo 0, casillero 0.
+3. Le entregas ese `Reloj` a la GPU, en el grupo 0, número 0.
 4. Dibujas.
 
 El paso 3 es distinto en cada engine y en cada API gráfica. Pero los pasos 1 y 2 son C# normal, y tienen una ventaja que solo tienes por escribir el shader en C#: **el `struct Reloj` que usa el shader es el mismo que usa tu programa.** No hay dos definiciones que mantener iguales a mano.
@@ -476,6 +476,25 @@ Si cambias el nombre del campo (por ejemplo, un campo `Pared`), el uniform pasa 
 ![Godot al pulsar Play: la ventana del juego muestra el plasma de colores moviéndose](../../assets/get-started/godot/es/plasma.gif)
 :::
 
+:::unity
+## En Unity el visor envía el tiempo
+
+El `.shader` generado declara tu uniform como una propiedad con el nombre del campo y del miembro:
+
+```shaderlab
+Properties
+{
+    Tiempo_Segundos ("Segundos", Float) = 0
+}
+```
+
+El script del [capítulo del visor](visor.md) recorre las propiedades del shader en cada fotograma y asigna los segundos transcurridos a las que terminan en `_Segundos`. Por eso `Plasma` se anima sin escribir código adicional: compila, escribe `Plasma` en **Nombre Shader** y pulsa **Play**.
+
+Si cambias el nombre del campo (por ejemplo, a `Pared`), la propiedad pasa a llamarse `Pared_Segundos` y el visor la sigue encontrando, porque solo comprueba cómo termina el nombre.
+
+![Unity en Play: manchas de colores que cambian con el tiempo](../../assets/get-started/unity/plasma.gif)
+:::
+
 > [!SCENE] play
 
 ## Juega con él
@@ -489,7 +508,7 @@ Si cambias el nombre del campo (por ejemplo, un campo `Pared`), el uniform pasa 
 ## Lo que aprendiste
 
 - Un uniform es un dato que tu programa le manda al shader. Vale lo mismo para todos los píxeles.
-- Se declara con un `struct` y un campo marcado con `[uniform, layout(grupo, casillero)]`.
+- Se declara con un `struct` y un campo marcado con `[uniform, layout(grupo, binding)]`.
 - El shader lo lee, pero no lo puede cambiar.
 - El mismo `struct` sirve en el shader y en tu programa.
 - `sin` hace ondas. Si le sumas el tiempo, las ondas se mueven.

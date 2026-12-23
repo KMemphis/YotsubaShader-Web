@@ -61,6 +61,7 @@ Los cinco primeros vienen con la CLI. Los métodos de los motores vienen de **pl
 | `ToKNIWebGL_FX()` | `byte[]` | KNI | `--target kni` |
 | `ToFNA_FX()` | `byte[]` | FNA | `--target fna` |
 | `ToGodotShader(GodotShaderType)` | `string` | Godot | `--target godot` |
+| `ToUnity(UnityShader)` | `string` | Unity | `--target unity` |
 
 :::raylib silknet
 raylib-cs y Silk.NET no están en esta tabla: no necesitan plugin. Leen los archivos que escribe `compile`, en formatos que la CLI ya incluye (`glsl:330`, `gles:300`, `spirv` y `wgsl`), como verás en el [capítulo del visor](visor.md).
@@ -148,6 +149,7 @@ Dos detalles de `--output`:
 | `kni` (o `kni-webgl`) | Efecto de KNI. Necesita el plugin `kni`. | `.knifx` |
 | `fna` | Efecto de FNA. Necesita el plugin `fna`. | `.fxb` |
 | `godot` (o `gdshader`) | Shaders de Godot, uno por tipo (`spatial`, `canvas_item`). Necesita el plugin `godot`. | `.gdshader` |
+| `unity` | Shaders de Unity (`.shader` o `.compute`). Necesita el plugin `unity`. | `.shader`, `.compute` |
 
 Cada formato usa su versión de lenguaje por defecto. Para pedir otra, escríbela después del nombre: `--target glsl:430`, `--target gles:300` o `--target spirv:1.3`. Las versiones que acepta cada formato están en [la referencia de compile](../reference/compile.md#versiones-del-lenguaje).
 
@@ -163,7 +165,7 @@ Abre `MisShaders/MisShaders.csproj` y añade el bloque `<Target>`. El archivo co
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <PackageReference Include="YotsubaShader.GlslSyntax" Version="0.8.1" />
+    <PackageReference Include="YotsubaShader.GlslSyntax" Version="1.1.0" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -202,17 +204,16 @@ Cambia un número en `Degradado.cs`, ejecuta ese comando, y el cambio ya sale en
 
 ## Cuando algo sale mal
 
-Estos son los mensajes que más vas a ver, y lo que significan:
+La CLI imprime sus mensajes en inglés. Estos son los que más vas a ver, y lo que significan:
 
 | Mensaje | Qué pasó | Cómo se arregla |
 | --- | --- | --- |
-| `Debes indicar al menos un --target.` | Faltó el formato. | Añade `--target spirv`. |
-| `Falta el proyecto .csproj.` | No le dijiste qué proyecto compilar. | Pon la ruta del `.csproj` después del comando. |
-| `Target desconocido 'x'.` | Ese formato no existe. | Usa uno de la tabla de formatos. |
-| `Comando desconocido 'x'.` | Solo existen `add`, `compile` y `plugin`. | Revisa cómo lo escribiste. |
+| `You must specify at least one --target.` | Faltó el formato. | Añade `--target spirv`. |
+| `Missing .csproj project.` | No le dijiste qué proyecto compilar. | Pon la ruta del `.csproj` después del comando. |
+| `Plugin 'x' does not exist.` | Ese formato no existe: la CLI lo buscó como plugin. | Usa uno de la tabla de formatos. |
+| `Unknown command 'x'.` | No es un comando de la CLI. | Revisa cómo lo escribiste; `yotsuba --help` muestra los comandos. |
 | Un error que empieza por `CS`, como `error CS0103` | Es un error de C# normal: tu proyecto no compila. | Arréglalo como cualquier error de C#. La CLI no sigue hasta que el proyecto compile. |
 | `error CS0234` justo después de borrar o renombrar una clase de shader | `YotsubaShader.g.cs` todavía nombra la clase vieja, y `add` compila el proyecto antes de reescribirlo. | Borra `YotsubaShader.g.cs` y ejecuta `add` otra vez. |
-| `... no hay código disponible para compilarlo en GPU.` | Llamaste a una función que no es tuya y que la GPU no conoce, por ejemplo `System.Math.Sqrt`. | Usa las funciones de `YotsubaShader.GlslSyntax.Methods.Math` o escribe la tuya. |
 
 Si el error aparece nada más abrir el proyecto, antes de compilar ningún shader, ejecuta primero `dotnet build MisShaders`. La CLI necesita que el proyecto ya haya descargado sus dependencias.
 
@@ -222,7 +223,7 @@ Si el error aparece nada más abrir el proyecto, antes de compilar ningún shade
 
 - `add` deja el resultado dentro de tu proyecto, como métodos de tus clases. `compile` lo deja en archivos.
 - `--target` elige el formato y se puede repetir. `--output` elige la carpeta.
-- MonoGame, KNI, FNA y Godot son plugins: los pides con `--target monogame`, `kni`, `fna` o `godot`, y la CLI los descarga la primera vez.
+- MonoGame, KNI, FNA, Godot y Unity son plugins: los pides con `--target monogame`, `kni`, `fna`, `godot` o `unity`, y la CLI los descarga la primera vez.
 
 :::raylib silknet
 - raylib-cs y Silk.NET no son plugins: leen los archivos que escribe `yotsuba compile` con `--target glsl:330`, `gles:300`, `spirv` o `wgsl`.

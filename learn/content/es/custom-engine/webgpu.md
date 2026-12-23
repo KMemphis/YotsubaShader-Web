@@ -239,7 +239,7 @@ yotsuba add MisShaders/MisShaders.csproj --target wgsl
 ```
 
 ```text
-Archivo generado: /home/tu/Tutorial/MisShaders/YotsubaShader.g.cs
+Generated file: /home/tu/Tutorial/MisShaders/YotsubaShader.g.cs
 ```
 
 En el proyecto web, que referencia a `MisShaders`, sirve el texto:

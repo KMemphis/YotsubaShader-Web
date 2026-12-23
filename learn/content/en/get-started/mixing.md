@@ -6,9 +6,9 @@ order: 10
 
 > [!SCENE] intro
 
-If you ask someone who makes shaders which function they use the most, they will probably tell you **`mix`**. It is used to go from one value to another little by little. With it you make gradients, changes from one color to another, soft edges, lights that fade out.
+One of the most used functions when writing shaders is **`mix`**. It goes from one value to another little by little. With it you make gradients, changes from one color to another, soft edges and lights that fade out.
 
-The GPU already comes with that function made, just like two sibling functions: `clamp` and `smoothstep`. But in Yotsuba Shader they cannot be called from C# yet (you will see it flagged in the neon ring chapter). And for learning, that is a stroke of luck: **you are going to write them yourself**. Once you have made them with your own hands, there will be no mystery left in them.
+The GPU already comes with that function, as well as `clamp` and `smoothstep`, and you can call them from C# with `using static` (you will see it in the neon ring chapter). Here **you are going to write them yourself**, so you know exactly what each one does.
 
 > [!SCENE] mix
 
@@ -16,13 +16,13 @@ The GPU already comes with that function made, just like two sibling functions: 
 
 Copy `Template.cs` as `Mixing.cs` and change the class name to `Mixing`.
 
-The idea of mixing is this: you have a starting value `a`, an end value `b`, and a number `t` between `0` and `1` that says **how much of the way** you have gone.
+Mixing is this: you have a start value `a`, an end value `b`, and a number `t` between `0` and `1` that says **what proportion** of the change from `a` to `b` you want.
 
-- With `t = 0`, you are at `a`.
-- With `t = 1`, you are at `b`.
-- With `t = 0.5`, you are exactly in the middle.
+- With `t = 0`, the result is `a`.
+- With `t = 1`, the result is `b`.
+- With `t = 0.5`, the result is exactly in the middle.
 
-The formula is `a + (b - a) * t`. Try it with paper: if `a = 10`, `b = 20` and `t = 0.3`, then `b - a` is `10`, times `0.3` gives `3`, plus `10` gives `13`. 30% of the way between 10 and 20.
+The formula is `a + (b - a) * t`. Try it with paper: if `a = 10`, `b = 20` and `t = 0.3`, then `b - a` is `10`, times `0.3` gives `3`, plus `10` gives `13`: you have advanced 30% from 10 to 20.
 
 Write the function inside the `Mixing` class, after `Fragment`:
 
@@ -105,7 +105,7 @@ Add it below `Clamp`:
 It has two lines, and each one does something different:
 
 1. `(value - start) / (end - start)` turns the value into a `t`: `0` when value is `start`, `1` when value is `end`. And `Clamp` cuts it so it never leaves `0` to `1`. Up to here it is a straight ramp.
-2. `t * t * (3f - 2f * t)` smooths the ramp. At the beginning it rises slowly, in the middle faster, and at the end it slows down again, like an S-shaped letter.
+2. `t * t * (3f - 2f * t)` smooths the ramp: the value rises slowly at the beginning, faster in the middle and slowly again at the end.
 
 See how the path changes:
 
@@ -262,6 +262,10 @@ Run the work cycle.
 
 :::godot
 ![Godot after pressing Play: the game window shows the sunset with a sun and a dark ground](../../assets/get-started/godot/en/mixing.gif)
+:::
+
+:::unity
+![Unity in Play mode: a sunset with a sun, its glow and a dark ground](../../assets/get-started/unity/mezclas.jpg)
 :::
 
 Three functions written by you, and you have a sunset. Play with it: raise the sun by changing the `0.62`, enlarge the halo by changing the `0.25`, or change the sky colors.

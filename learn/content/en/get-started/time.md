@@ -18,7 +18,7 @@ In a normal game, to move a ball, you save its position in a variable and change
 
 A shader remembers nothing. On every frame it starts from zero: it runs, returns the color, and forgets everything. It cannot say "the ball was here and now I move it a little".
 
-So how does something move? With a very simple trick: **the program tells it what time it is**. The shader receives a number, the seconds that have passed since it started, and computes the ball's position **from that number**. At 2 seconds, the ball is here. At 3, it is there. On every frame, the clock reads something different, and that is why the image changes.
+So how does something move? In a very simple way: **the program tells it what time it is**. The shader receives a number, the seconds that have passed since it started, and computes the ball's position **from that number**. At 2 seconds, the ball is here. At 3, it is there. On every frame, the clock reads something different, and that is why the image changes.
 
 That number is a uniform, just like the window's width and height. And you already know how it is declared.
 
@@ -141,9 +141,9 @@ See how `t` behaves as time passes:
 | 0.75 | 0.25 (because `1 - 0.75`) | 0.5 |
 | 1.0 → goes back to 0 | 0.0 | 0.0 |
 
-It rises from `0` to `1` in half a second and falls from `1` to `0` in the other half. The light **breathes**, without jumps. This up and down is called a triangle wave, because drawn on paper it looks like a row of triangles.
+It rises from `0` to `1` in half a second and falls from `1` to `0` in the other half. The brightness goes up and down without jumps. This up and down is called a triangle wave, because drawn on paper it looks like a row of triangles.
 
-Change the `1f` of the `%` to `3f`, and it will breathe slower: three seconds per full turn. Change `Data.Seconds` to `Data.Seconds * 4f` and it will go four times faster. Multiplying the time is how you control the speed.
+Change the `1f` of the `%` to `3f`, and the cycle will be slower: three seconds per full turn. Change `Data.Seconds` to `Data.Seconds * 4f` and it will go four times faster. Multiplying the time is how you control the speed.
 
 > [!SCENE] ball
 
@@ -217,7 +217,7 @@ It makes sense for the color to depend on `progress`: `progress` is the only thi
 
 With what you have you can already do a lot: lights that flicker, a sun that rises, bars that grow, colors that pass from one to another. And triangle waves are a good tool.
 
-But there is a wave smoother than the triangle one, the sine (`sin`). It is the one almost all shaders use for natural movements: waves, pulses, breathing. In Yotsuba Shader you cannot use `sin` from C# yet, but it is marked as pending and you will see it in the plasma chapter. Meanwhile, the triangle wave does the same job with a little less grace.
+But there is a wave smoother than the triangle one, the sine (`sin`). It is the one almost all shaders use for natural movements: waves, pulses, breathing. `sin` is one of the functions the GPU already has, and you will use it in the plasma chapter. Meanwhile, the triangle wave serves the same purpose, with less smooth changes.
 
 ## All together
 
@@ -497,6 +497,10 @@ public class Time
 
 :::godot
 ![Godot after pressing Play: the game window shows a bouncing sun that changes color](../../assets/get-started/godot/en/time.gif)
+:::
+
+:::unity
+![Unity in Play mode: a circle that moves from side to side and changes color](../../assets/get-started/unity/tiempo.gif)
 :::
 
 ## What you learned

@@ -17,7 +17,7 @@ Yotsuba Shader trae cinco "estilos". Cada uno es una librería con los mismos at
 Esto es lo más importante de esta página: el estilo con el que escribes **no** decide para qué API gráfica sale el shader. Puedes escribir con nombres de HLSL y compilar a Metal, o escribir con nombres de GLSL y compilar a DirectX. El destino lo eliges al compilar, como viste en [la CLI](cli.md).
 
 ```text
-C# con el estilo que prefieras  →  compilador  →  SPIR-V · HLSL · GLSL · GLSL ES · Metal · C++
+C# con el estilo que prefieras  →  compilador  →  SPIR-V · HLSL · GLSL · GLSL ES · Metal · WGSL · C++
 ```
 
 | Estilo | Librería | La posición del vértice se marca con | ¿Destino obligado? |
@@ -27,9 +27,6 @@ C# con el estilo que prefieras  →  compilador  →  SPIR-V · HLSL · GLSL · 
 | Metal | `YotsubaShader.MslSyntax` | `[position]` | No, cualquiera |
 | Vulkan | `YotsubaShader.SpirvSyntax` | `[BuiltIn_Position]` | No, cualquiera |
 | WGSL | `YotsubaShader.WgslSyntax` | `[@builtin_position]` | No, cualquiera |
-
-> [!NOTE]
-> La *escritura* con estilo WGSL está disponible. La *salida* WGSL está planificada y todavía no está implementada.
 
 > [!SCENE] five
 

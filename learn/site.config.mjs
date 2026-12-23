@@ -16,6 +16,8 @@ export const SECTIONS = [
   { id: 'get-started', icon: 'spark', routes: true },
   { id: 'reference', icon: 'book' },
   { id: 'api', icon: 'code' },
+  // reached from the Get Started banner: not in the top bar nor in the home cards
+  { id: 'quick-setup', icon: 'spark', hidden: true },
 ];
 
 // Engines are listed by name only (no logos). Graphics APIs may use their official logos.
@@ -23,9 +25,9 @@ export const ENGINES = [
   { id: 'monogame', name: 'MonoGame' },
   { id: 'kni', name: 'KNI' },
   { id: 'stride', name: 'Stride' },
-  { id: 'unity', name: 'Unity' },
   { id: 'fna', name: 'FNA' },
   { id: 'godot', name: 'Godot' },
+  { id: 'unity', name: 'Unity' },
   { id: 'raylib', name: 'raylib-cs' },
   { id: 'silknet', name: 'Silk.NET' },
 ];
@@ -38,6 +40,7 @@ export const ROUTES = [
   { id: 'kni', prefix: 'kni/', groups: ['xna'], name: { en: 'KNI', es: 'KNI' }, hint: { en: 'KNI with SDL2 and OpenGL', es: 'KNI con SDL2 y OpenGL' } },
   { id: 'fna', prefix: 'fna/', groups: ['xna'], name: { en: 'FNA', es: 'FNA' }, hint: { en: 'FNA with SDL3', es: 'FNA con SDL3' } },
   { id: 'godot', prefix: 'godot/', groups: [], name: { en: 'Godot', es: 'Godot' }, hint: { en: 'Godot 4, GDScript and C#', es: 'Godot 4, GDScript y C#' } },
+  { id: 'unity', prefix: 'unity/', groups: [], name: { en: 'Unity', es: 'Unity' }, hint: { en: 'Unity 6, Built-In Render Pipeline', es: 'Unity 6, Built-In Render Pipeline' } },
   { id: 'raylib', prefix: 'raylib/', groups: [], name: { en: 'raylib-cs', es: 'raylib-cs' }, hint: { en: 'raylib-cs with OpenGL 3.3', es: 'raylib-cs con OpenGL 3.3' } },
   { id: 'silknet', prefix: 'silknet/', groups: [], name: { en: 'Silk.NET', es: 'Silk.NET' }, hint: { en: 'Silk.NET with OpenGL, OpenGL ES, Vulkan or WebGPU', es: 'Silk.NET con OpenGL, OpenGL ES, Vulkan o WebGPU' } },
 ];
@@ -94,6 +97,24 @@ function fileText(name, targets) {
   return { en: mk('en'), es: mk('es') };
 }
 
+// Unity reads the `.shader` files that `yotsuba compile` writes inside `Assets/`, and a `Viewer` component loads them by name.
+function unityText() {
+  const mk = (lang) => {
+    const es = lang === 'es';
+    const shaders = es ? 'MisShaders' : 'MyShaders';
+    const compile = `yotsuba compile ${shaders}/${shaders}.csproj --target unity --output ../UnityGame/Assets/Shaders`;
+    const register = (c) => es
+      ? `Ahora ejecútalo. Desde la carpeta \`Tutorial\`, compila:\n\n\`\`\`bash\n${compile}\n\`\`\`\n\nVuelve a Unity, que importa los archivos nuevos al recibir el foco. Selecciona el objeto \`Visor\`, escribe \`${c}\` en el campo **Nombre Shader** del Inspector y pulsa **Play**.`
+      : `Now run it. From the \`Tutorial\` folder, compile:\n\n\`\`\`bash\n${compile}\n\`\`\`\n\nGo back to Unity, which imports the new files when it gets the focus. Select the \`Viewer\` object, write \`${c}\` in the **Shader Name** field of the Inspector and press **Play**.`;
+    const pos = es ? 'Posicion' : 'Position';
+    return {
+      vars: { engine: 'Unity', plugin: 'unity', enginePackage: '', toMethod: 'ToUnity', loadPrefix: '', vertexType: es ? 'Vertice' : 'Corner', pos, uv: 'Uv', color: 'Color', cornerType: 'Corner', cornerPos: 'Position', cornerColor: 'Color' },
+      macros: { vertexFields: xnaFields(pos), vertexFieldsColor: xnaFieldsColor(pos), cornerFieldsColor: xnaFieldsColor('Position'), register },
+    };
+  };
+  return { en: mk('en'), es: mk('es') };
+}
+
 export const ROUTE_TEXT = {
   monogame: xnaText('MonoGame', 'monogame', (c) => `new ${c}().ToMGFX(gl)`, { method: 'ToMGFX', pkg: 'MonoGame.Framework.DesktopGL --version 3.8.6.1', pre: '        MonoGamePlatform gl = MonoGamePlatform.DesktopGL;\n' }),
   kni: xnaText('KNI', 'kni', (c) => `new ${c}().ToKNIWebGL_FX()`, { method: 'ToKNIWebGL_FX', pkg: 'nkast.Kni.Platform.SDL2.GL', pre: '' }),
@@ -118,6 +139,7 @@ export const ROUTE_TEXT = {
       },
     },
   },
+  unity: unityText(),
   raylib: fileText('raylib-cs', [{ label: 'raylib-cs', target: 'glsl:330' }]),
   silknet: fileText('Silk.NET', [
     { label: 'OpenGL', target: 'glsl:330' },
@@ -134,6 +156,7 @@ const SHADER_ATTRS = {
   kni: '[ShaderTargets(Target.DirectX_90c | Target.OpenGL_20 | Target.OpenGLES_20)]',
   fna: '[ShaderTargets(Target.DirectX_90c)]',
   godot: '[ShaderTargets(Target.Vulkan_13 | Target.OpenGL_33)]\n[ShaderEngines(GameEngine.Godot)]',
+  unity: '[ShaderTargets(Target.DirectX_11 | Target.Metal_2 | Target.Vulkan_13)]',
   raylib: '[ShaderTargets(Target.OpenGL_33)]',
   silknet: '[ShaderTargets(Target.OpenGL_33 | Target.OpenGLES_30 | Target.Vulkan_13 | Target.WebGpu)]',
 };
@@ -146,6 +169,8 @@ for (const [id, attrs] of Object.entries(SHADER_ATTRS)) for (const lang of ['en'
 export const SOURCE_LANGUAGES = [
   {
     id: 'csharp', name: 'C#', c1: '#b98cff', c2: '#6b3fc4', c3: '#1e0f47', links: {},
+    // button inside the card, under the text: the guide that does not depend on an engine
+    quick: ['quick-setup'],
     example: `public class BasicColorShader
 {
     [ShaderStage(Stage.Vertex)]
@@ -194,6 +219,7 @@ export const UI = {
     bannerLabel: 'Source languages',
     bannerKicker: 'Tutorial',
     bannerDots: 'Choose a source language',
+    quickSetup: 'Quick setup',
     bannerStart: (n) => `Start with ${n}`,
     examplesLabel: (n) => `${n}: what to show`,
     paneLogo: 'Language',
@@ -201,13 +227,14 @@ export const UI = {
     bannerSlide: (i, n) => `${i} of ${n}`,
     banners: {
       custom: { title: 'Implement in your own engine', text: 'Compile the shaders in your build and load them in your renderer. The same C# shader comes out as SPIR-V, GLSL, HLSL, Metal, WGSL and CUDA, with the locations and bindings you write. Pick your graphics API:' },
-      csharp: { title: 'Get Started', text: 'Learn from scratch how to write shaders in C# and see them run. The tutorial has one guide for each engine: MonoGame, KNI, FNA, Godot, raylib-cs and Silk.NET. The chapters and the shaders are the same; only the window, the project and the commands change. Pick your engine:' },
+      csharp: { title: 'Get Started', text: 'Learn from scratch how to write shaders in C# and see them run. The tutorial has one guide for each engine: MonoGame, KNI, FNA, Godot, Unity, raylib-cs and Silk.NET. The chapters and the shaders are the same; only the window, the project and the commands change. Pick your engine:' },
     },
     sections: {
       'custom-engine': { title: 'Implement in your own engine', short: 'Custom engine', blurb: 'Embed the compiler and the runtime contract in an engine you control.' },
       engines: { title: 'Use it in existing engines', short: 'Engines', blurb: 'Step-by-step integration for the engines your team already uses.' },
       'get-started': { title: 'Get Started', short: 'Get Started', blurb: 'Learn from scratch how to create shaders with Yotsuba Shader.' },
       reference: { title: 'Documentation', short: 'Documentation', blurb: 'Language, attributes, compiler and backends, in detail.' },
+      'quick-setup': { title: 'Quick setup', short: 'Quick setup', blurb: 'Install the compiler and compile a test shader.' },
       api: { title: 'API Reference', short: 'API', blurb: 'Every attribute of the five syntaxes, the CLI commands and the compiler library.' },
     },
     route: 'Route',
@@ -260,6 +287,7 @@ export const UI = {
     bannerLabel: 'Lenguajes de origen',
     bannerKicker: 'Tutorial',
     bannerDots: 'Elige un lenguaje de origen',
+    quickSetup: 'Configuración rápida',
     bannerStart: (n) => `Empezar con ${n}`,
     examplesLabel: (n) => `${n}: qué mostrar`,
     paneLogo: 'Lenguaje',
@@ -267,13 +295,14 @@ export const UI = {
     bannerSlide: (i, n) => `${i} de ${n}`,
     banners: {
       custom: { title: 'Implementar en tu propio motor', text: 'Compila los shaders en tu build y cárgalos en tu renderer. El mismo shader de C# sale como SPIR-V, GLSL, HLSL, Metal, WGSL y CUDA, con las ubicaciones y los bindings que escribes. Elige tu API gráfica:' },
-      csharp: { title: 'Get Started', text: 'Aprende desde cero a escribir shaders en C# y verlos funcionar. El tutorial tiene una guía para cada engine: MonoGame, KNI, FNA, Godot, raylib-cs y Silk.NET. Los capítulos y los shaders son los mismos; solo cambian la ventana, el proyecto y los comandos. Elige tu engine:' },
+      csharp: { title: 'Get Started', text: 'Aprende desde cero a escribir shaders en C# y verlos funcionar. El tutorial tiene una guía para cada engine: MonoGame, KNI, FNA, Godot, Unity, raylib-cs y Silk.NET. Los capítulos y los shaders son los mismos; solo cambian la ventana, el proyecto y los comandos. Elige tu engine:' },
     },
     sections: {
       'custom-engine': { title: 'Implementar en tu propio motor', short: 'Motor propio', blurb: 'Integra el compilador y el contrato de ejecución en un motor que controlas.' },
       engines: { title: 'Usar en engines existentes', short: 'Engines', blurb: 'Integración paso a paso para los engines que tu equipo ya usa.' },
       'get-started': { title: 'Get Started', short: 'Get Started', blurb: 'Aprende desde cero a crear shaders con Yotsuba Shader.' },
       reference: { title: 'Documentación', short: 'Documentación', blurb: 'Lenguaje, atributos, compilador y backends, en detalle.' },
+      'quick-setup': { title: 'Configuración rápida', short: 'Configuración rápida', blurb: 'Instala el compilador y compila un shader de prueba.' },
       api: { title: 'Referencia de la API', short: 'API', blurb: 'Cada atributo de las cinco sintaxis, los comandos de la CLI y la librería del compilador.' },
     },
     route: 'Ruta',

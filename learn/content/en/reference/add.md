@@ -19,14 +19,14 @@ yotsuba add <project.csproj> --target <target>[:<version>] [--target <target>[:<
 | Argument | Required | Meaning |
 | --- | --- | --- |
 | `<project.csproj>` | Yes | The project that contains the shader classes. The file is written next to it. |
-| `--target <target>[:<version>]` | Yes, at least one | Plugin targets (`monogame`, `kni`, `fna`, `godot`) add their own methods, and `wgsl` adds `ToWgsl()`. The built-in ones (`spirv`, `glsl`, `gles`, `hlsl`, `msl`) are accepted, and the methods of the first table below are always generated; with a version (`gles:300`), that method returns that version. One version per target. |
+| `--target <target>[:<version>]` | Yes, at least one | Plugin targets (`monogame`, `kni`, `fna`, `godot`, `unity`) add their own methods, and `wgsl` adds `ToWgsl()`. The built-in ones (`spirv`, `glsl`, `gles`, `hlsl`, `msl`) are accepted, and the methods of the first table below are always generated; with a version (`gles:300`), that method returns that version. One version per target. |
 
 ## What it does
 
 1. Opens the `.csproj` and compiles its C#. With a C# error it prints the errors and stops with exit code `1`. If the project was never restored, it runs `dotnet restore` once first. The previous `YotsubaShader.g.cs` is left out of this compilation (see [Known behavior](#known-behavior)).
 2. Finds every class with `[ShaderStage]` methods and compiles it.
 3. Loads the plugins named in `--target` (installing or updating them if needed).
-4. Writes `YotsubaShader.g.cs` next to the `.csproj` and prints `Archivo generado: <path>`. If the content is the same as the file already there, it does not touch it and prints `Sin cambios: <path>`, so an unchanged project is not compiled again. If a plugin you asked for could not be loaded, it keeps the previous file.
+4. Writes `YotsubaShader.g.cs` next to the `.csproj` and prints `Generated file: <path>`. If the content is the same as the file already there, it does not touch it and prints `Unchanged: <path>`, so an unchanged project is not compiled again. If a plugin you asked for could not be loaded, it keeps the previous file.
 
 ## What is generated
 
@@ -48,7 +48,7 @@ Without a version in `--target`, each method returns the default version of its 
 A stage that a language cannot express (for example `double` in GLSL ES) does not stop the command. That case of the method throws `NotSupportedException` with the reason, and `add` prints it:
 
 ```text
-Aviso: MyShaders.Plasma.ToGlslEs(Fragment): FP64 not supported in ES profile.
+Warning: MyShaders.Plasma.ToGlslEs(Fragment): FP64 not supported in ES profile.
 ```
 
 It is only a warning, unless you asked for that target with `--target`: then it is an error and the exit code is `1`.
@@ -61,6 +61,7 @@ Each plugin you ask for adds one more method, and the options of the plugin beco
 | `kni` | `ToKNIWebGL_FX()` | `byte[]` | none |
 | `fna` | `ToFNA_FX()` | `byte[]` | none |
 | `godot` | `ToGodotShader(GodotShaderType type)` | `string` | `Spatial`, `CanvasItem` |
+| `unity` | `ToUnity(UnityShader type)` | `string` | `ShaderLab`, `Compute` |
 
 The shaders are embedded in the file: SPIR-V as a Base64 string and the text formats as raw string literals. Nothing is read from disk at run time.
 

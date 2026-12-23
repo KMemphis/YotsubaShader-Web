@@ -77,7 +77,7 @@ return new vec4(1f, 1f, 0f, 1f);
 
 Rojo más verde da **amarillo**. Si alguna vez mezclaste pinturas, esto te sorprende: rojo con verde en pintura da marrón. Pero aquí no mezclas pintura, mezclas **luz**, y la luz se suma. Por eso con las tres encendidas sale blanco, y con las tres apagadas, negro.
 
-Prueba estas recetas, una por una:
+Prueba estos colores, uno por uno:
 
 | Color | Escríbelo así |
 |---|---|
@@ -90,7 +90,7 @@ Prueba estas recetas, una por una:
 
 > [!SCENE] grays
 
-Hay un truco con los grises. Cuando las tres luces valen lo mismo, el color no tira ni a rojo, ni a verde, ni a azul: sale gris. Cuanto mayor el número, más claro. Pruébalo:
+Con los grises ocurre lo siguiente: cuando las tres luces valen lo mismo, ningún color predomina y el resultado es gris. Cuanto mayor el número, más claro. Pruébalo:
 
 ```csharp
 return new vec4(0.5f, 0.5f, 0.5f, 1f);
@@ -122,7 +122,7 @@ Y por eso el naranja de la tabla es `(1, 0.5, 0)`: el `128` es casi la mitad de 
 
 ## Paso 4: ¿qué pasa si me paso?
 
-Ya que sabes que el límite es `1`, hagamos algo prohibido. Escribe un color imposible:
+Ya que sabes que el límite es `1`, prueba a superarlo. Escribe un color imposible:
 
 ```csharp
 return new vec4(2f, 0.5f, -3f, 1f);
@@ -134,6 +134,10 @@ Rojo en `2` (el doble del máximo) y azul en `-3` (menos que nada). Ejecuta el c
 
 :::godot
 ![Godot al pulsar Play: la ventana del juego muestra un naranja liso con el color imposible (2, 0.5, -3)](../../assets/get-started/godot/es/colores.gif)
+:::
+
+:::unity
+![Unity en Play: la vista Game muestra un naranja uniforme con el color (2, 0.5, -3)](../../assets/get-started/unity/colores.jpg)
 :::
 
 Sale el mismo naranja de antes, `(1, 0.5, 0)`. No hay error ni nada raro: la GPU **recorta** los valores. Lo que pasa de `1` se queda en `1`, y lo que baja de `0` se queda en `0`.

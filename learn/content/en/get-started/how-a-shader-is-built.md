@@ -10,11 +10,11 @@ You already know what a shader is: a function the GPU runs a huge number of time
 
 > [!SCENE] journey
 
-In this chapter you will not write code or install anything. You will follow the complete journey of a drawing, from your game to the screen, one step after another. Take your time with it, because everything you write later in C# is one of these steps. If you understand the journey, the code explains itself.
+In this chapter you will not write code or install anything. You will see, step by step, what happens to the data from the moment your game sends it until the drawing appears on the screen. Everything you write later in C# corresponds to one of these steps, so understanding them lets you understand the code.
 
 > [!SCENE] triangle
 
-The drawing we are going to follow is this triangle:
+The drawing we are going to study is this triangle:
 
 ![A triangle with one red corner, one green and one blue; inside, the three colors blend little by little](../../assets/get-started/triangulo.png)
 
@@ -78,7 +78,7 @@ Position and color are what this triangle needs, but a vertex can carry any data
 
 > [!SAY] Here is a table with the kinds of data a vertex can carry. Position, as a vec2, vec3 or vec4. Color, as a vec3 or vec4. UV coordinates, which say what point of a texture belongs to the vertex. Normal and tangent, used for lighting and relief. Bone indices and weights, to animate a character. And finally your own data: a temperature, an age, a flag.
 
-Each piece of data is a `float`, an `int` or a `uint`, alone or in groups of two, three or four (`vec2`, `vec3`, `vec4` and their `int` and `uint` versions). A matrix is bigger than four numbers, so it takes several slots.
+Each piece of data is a `float`, an `int` or a `uint`, alone or in groups of two, three or four (`vec2`, `vec3`, `vec4` and their `int` and `uint` versions). A matrix has more than four numbers, so it takes several `location` numbers.
 
 The GPU does not know what any of this means. A `vec4` is four numbers, whether you put a color in it or a position. The meaning only exists in how you use it inside the shader.
 
@@ -163,15 +163,15 @@ With the three final positions it now knows where the triangle is on the screen.
 
 The bigger the shape, the more pixels it covers. A small triangle may cover a few hundred. A rectangle that covers a whole Full HD screen covers the two million.
 
-## 5. The spreading: from three values to thousands
+## 5. Interpolation: from three values to thousands
 
 > [!SCENE] spread
 
-Something happens here that is almost never explained, and it is the key to understanding everything else.
+This step is almost never explained, and you need it to understand everything else.
 
 The Vertex function returned three colors, one per vertex. But the triangle has thousands of pixels. Which color reaches each one?
 
-The GPU **spreads** them. It gives each pixel a mix of the three values, depending on how close it is to each vertex:
+The GPU calculates a value for each pixel from the three values of the vertices. This calculation is called **interpolation**: the closer a pixel is to a vertex, the more that vertex's value weighs in the result.
 
 ![On the left, three colored dots: what Vertex returned. On the right, the triangle filled with the blended colors: what Fragment receives](../../assets/get-started/en/reparto.svg)
 
@@ -183,16 +183,16 @@ The GPU **spreads** them. It gives each pixel a mix of the three values, dependi
 
 > [!SCENE] heat
 
-This is not something special about colors. The GPU does not know they are colors, remember? For it they are numbers, and it spreads **any** number the Vertex function lets through. If you let a temperature through, each pixel receives its own blended temperature.
+Interpolation is not exclusive to colors. The GPU does not know they are colors: for it they are numbers, and it interpolates **any** number the Vertex function returns. If you return a temperature, each pixel receives a temperature calculated from the three.
 
 > [!SCENE] important
 
 From here comes an idea you have to take away from this chapter:
 
 > [!IMPORTANT]
-> What the Vertex function returns **is not** what the Fragment function receives. Vertex returns three exact values, one per vertex. Fragment receives thousands, one per pixel, and each one is a different mix. The data has the same name on both sides, but on the way the GPU spread it.
+> What the Vertex function returns **is not** what the Fragment function receives. Vertex returns three values, one per vertex. Fragment receives thousands, one per pixel, each calculated from those three. The data has the same name in both functions, but the GPU interpolates it between one and the other.
 
-The technical name for this spreading is *interpolation*. You will read it elsewhere. Here we keep calling it spreading.
+In other sources you will see exactly this word, *interpolation*, used for this step.
 
 ## 6. The Fragment stage: once for each pixel
 
@@ -200,7 +200,7 @@ The technical name for this spreading is *interpolation*. You will read it elsew
 
 This is the second function you write.
 
-The GPU calls it once for each pixel that fell inside the triangle, and in each call it hands over the data already spread for **that** pixel.
+The GPU calls it once for each pixel that fell inside the triangle, and in each call it hands over the data already interpolated for **that** pixel.
 
 It has a single job: **return the color of that pixel**.
 
@@ -220,7 +220,7 @@ The fourth number is the opacity: `1` is a solid color and `0` is fully transpar
 
 > [!SCENE] freedom
 
-In our triangle, the Fragment function does the simplest thing there is: it receives the already blended color and returns it as is. The whole gradient was made by the spreading.
+In our triangle, the Fragment function does the simplest thing there is: it receives the interpolated color and returns it unchanged. The gradient you see is the result of the interpolation.
 
 But it could do whatever it wanted with it: darken it, ignore it and return red, or calculate another color with a formula. That is what writing shaders consists of, and it is what you will do in the five that come next.
 
@@ -228,75 +228,75 @@ But it could do whatever it wanted with it: darken it, ignore it and return red,
 
 > [!SCENE] isolated
 
-Since the GPU runs the function for thousands of pixels at the same time, each call lives isolated from the others:
+Since the GPU runs the function for thousands of pixels at the same time, each call is independent of the others:
 
 - **It knows nothing about the other pixels.** It cannot ask what color the one next to it ended up.
 - **It remembers nothing.** A variable you create inside the function disappears when it ends. It is of no use for the next pixel or for the next frame.
-- **There is no loop going through the pixels.** The loop is the GPU. You write what happens with one.
+- **There is no loop going through the pixels.** The GPU calls your function once per pixel. You write what is done with a single one.
 
-The only thing a pixel knows is what reaches it through the spreading. If it needs something else, like the time that has passed or a photo, your game has to send it. You will see that in shaders 4 and 5.
+A pixel only knows the interpolated data it receives. If it needs something else, like the time that has passed or a photo, your game has to send it. You will see that in shaders 4 and 5.
 
-## 7. The slots: how each stage knows which data is which
+## 7. The `location` numbers: how each stage knows which data is which
 
 > [!SCENE] slots
 
-So far we talked about "the position" and "the color", by name. But the GPU does not understand names. For it the data travels in **numbered slots**.
+So far we talked about "the position" and "the color" by name. The GPU does not use names: it identifies each piece of data with a **number**.
 
-Your game says: "I put the position in slot 0 and the color in slot 1". And the Vertex function says: "I read the position from slot 0 and the color from slot 1". They understand each other by the number.
+Your game declares: "the position is data 0 and the color is data 1". The Vertex function declares: "I read the position from data 0 and the color from data 1". They match because they use the same number.
 
 That number is called a *location*.
 
-Which number goes with which data is up to you. Slot 0 is not the position by rule: you could put the color in slot 0 and the position in slot 1, as long as your game does the same. The GPU only sees the number and the type: slot 0, two floats; slot 1, four floats. Each slot holds up to four numbers, and every GPU offers at least 16 of them for the vertex data. If you get a number wrong no error appears: the shader reads the wrong data and the drawing comes out wrong.
+Which number goes with which data is up to you. The position does not have to be 0: you could use 0 for the color and 1 for the position, as long as your game does the same. The GPU only sees the number and the type: 0 is two floats; 1 is four floats. Each number holds up to four values, and every GPU offers at least 16 of them for the vertex data. If you get a number wrong no error appears: the shader reads other data and the drawing comes out wrong.
 
-In HLSL the slot is written as a semantic, `TEXCOORD0` and `TEXCOORD1` in our triangle. It is the same idea with another name.
+In HLSL the number is written as a semantic, `TEXCOORD0` and `TEXCOORD1` in our triangle. It means the same with another name.
 
 > [!SCENE] doors
 
-Up to there it is easy. What confuses almost everyone is this: **there is not a single row of slots. There are three.**
+What usually causes confusion is that **there is not a single numbering. There are three, independent of each other.**
 
-On the triangle's journey the data crosses three doors, and each door has its own row:
+Data goes from one part to another at three points, and at each one the numbering starts again:
 
-![The complete path: your game, door A, Vertex, door B, Fragment, door C and the screen. Each door has its slots numbered from 0](../../assets/get-started/en/puertas.svg)
+![The whole path: your game, the input, Vertex, the hand-off, Fragment, the output and the screen. Each connection numbers its data from 0](../../assets/get-started/en/puertas.svg)
 
-> [!SAY] In this image we follow the whole path from left to right. Your game sends data through door A to Vertex. Vertex passes data through door B to Fragment. Fragment sends the color through door C to the screen. Each door has its slots numbered from zero.
+> [!SAY] In this image we follow the whole path from left to right. Your game sends data to Vertex: that is the input. Vertex passes data to Fragment: that is the hand-off. Fragment sends the color to the screen: that is the output. Each of the three connections numbers its data from zero.
 
-| Door | What crosses it | Slot 0 | Slot 1 |
+| Connection | What data goes through | Number 0 | Number 1 |
 | --- | --- | --- | --- |
-| **A** | What your game sends to Vertex | the position | the color |
-| **B** | What Vertex lets through to Fragment | the color | nothing |
-| **C** | What Fragment returns | the pixel color | nothing |
+| **Input** | What your game sends to Vertex | the position | the color |
+| **Hand-off** | What Vertex passes to Fragment | the color | nothing |
+| **Output** | What Fragment returns | the pixel color | nothing |
 
-> [!SAY] This table lists the three doors. Door A is what your game sends to Vertex: the position in slot zero and the color in slot one. Door B is what Vertex lets through to Fragment: the color in slot zero, and nothing in slot one. And door C is what Fragment returns: the pixel color in slot zero, and nothing in slot one.
+> [!SAY] This table lists the three connections. The input is what your game sends to Vertex: the position in number zero and the color in number one. The hand-off is what Vertex passes to Fragment: the color in number zero, and nothing in number one. And the output is what Fragment returns: the pixel color in number zero, and nothing in number one.
 
-Each door starts counting from 0 on its own. That is why "slot 0" appears three times, and all three times it carries a different thing: at door A it is the position, at B it is the color, and at C it is the final color of the pixel.
+Each connection starts counting from 0. That is why number 0 appears three times with a different piece of data each time: in the input it is the position, in the hand-off it is the color, and in the output it is the final color of the pixel.
 
-Think of three buildings on the same street. All three have an apartment number 1, and none has anything to do with the other two. To find someone you need the building **and** the number.
+To identify a piece of data you need to know both things: which connection it belongs to **and** which number it has.
 
 > [!IMPORTANT]
-> This is the point where almost everyone gets lost the first time. You are going to see a `0` next to the position in the Vertex stage, and another `0` next to the color in the Fragment stage, and you are going to think there is a mistake or that both mean the same thing. Neither: they are slots of different doors.
+> This is where questions usually come up the first time. You are going to see a `0` next to the position in the Vertex stage, and another `0` next to the color in the Fragment stage. It is not a mistake and they do not mean the same: they belong to different connections.
 
 > [!SCENE] rules
 
 There are three rules:
 
-1. **Within the same door a number is not repeated.** There cannot be two pieces of data in slot 0 of door A.
-2. **Both sides of a door have to agree.** If Vertex leaves the color in slot 0 of door B, Fragment has to read the color from slot 0 of door B. The number and the type of data have to match. The name does not matter.
-3. **Between different doors, the numbers have no relation at all.**
+1. **Within one connection a number is not repeated.** There cannot be two pieces of data with number 0 in the input.
+2. **Both ends of a connection have to agree.** If Vertex returns the color with number 0, Fragment has to read the color from number 0. The number and the type of data have to match; the name does not matter.
+3. **The numbers of different connections have no relation at all.**
 
 ### And the final position? Why does it not have a number?
 
 > [!SCENE] special
 
-Look at door B in the drawing. Besides the color there is something else, marked with a star instead of a number: the final position.
+In the diagram, besides the color, the hand-off carries another piece of data marked with a star instead of a number: the final position.
 
-It has no slot because it is not data for your Fragment function. It is data for **the GPU itself**, which needs it in step 4 to assemble the triangle. Since it is always needed and always for the same thing, it does not get a number: it is marked with a special name that the GPU recognizes.
+It has no number because it is not data for your Fragment function. It is data for **the GPU itself**, which needs it in step 4 to form the triangle. Since it is always required and always used for the same thing, it is marked with a special name that the GPU recognizes.
 
 So there are two kinds of data leaving Vertex:
 
-- **The special one**, the final position. The GPU keeps it.
-- **Yours**, the ones with a slot number. Those are the ones that are spread and reach Fragment.
+- **The final position**, which the GPU uses.
+- **Your data**, which carries a `location` number. It is interpolated and Fragment receives it.
 
-### Why does door C have a number, if only one color comes out?
+### Why does the output have a number, if only one color comes out?
 
 Because a shader can paint on several images at once, and the number says which one. It is something advanced that you will not need in this tutorial. Almost always you paint on a single one, and that is number `0`.
 
@@ -304,13 +304,18 @@ Because a shader can paint on several images at once, and the number says which 
 
 > [!SCENE] styles
 
-The number between brackets, `location`, is how GLSL names a slot. GLSL is the language of OpenGL and Vulkan. HLSL, the language of DirectX, names the same thing with a word and an index, such as `TEXCOORD0`. Metal, WebGPU and SPIR-V have their own words too. So which one do you write? **The one you already know.** Yotsuba Shader has five styles: **GLSL, HLSL, MSL (Metal), WGSL (WebGPU) and SPIR-V**. Only the words of the interface change; the math and the C# stay exactly the same. Use the **Style** dropdown at the top right of this page to see every example in the style you prefer.
+The number between brackets, `location`, is the GLSL way. GLSL is the language of OpenGL and Vulkan. HLSL, the language of DirectX, expresses the same with a word and an index, such as `TEXCOORD0`. Metal, WebGPU and SPIR-V also use their own words. So which one do you write? **The one you already know.** Yotsuba Shader has five styles: **GLSL, HLSL, MSL (Metal), WGSL (WebGPU) and SPIR-V**. Only the words of the interface change; the operations and the C# are the same. Use the **Style** dropdown at the top right of this page to see every example in the style you prefer.
 
 :::godot
 > [!IMPORTANT]
-> **In the Godot route, door A works by name, not by number.** Godot hands every vertex its data with fixed names: `VERTEX` (the position), `NORMAL`, `UV`, `COLOR`... The plugin reads the **name of your field** to know which one you ask for. So in this route `{{vertexType}}` always has **all 14** attributes of Godot, written exactly as Godot writes them (capital letters included), and you will use that same struct from the first shader to the last one. The number between brackets is still written because the syntax asks for it, but for door A Godot ignores it. Doors B and C keep working with numbers, as explained here.
+> **In the Godot route, the Vertex input works by name, not by number.** Godot hands every vertex its data with fixed names: `VERTEX` (the position), `NORMAL`, `UV`, `COLOR`... The plugin reads the **name of your field** to know which one you ask for. So in this route `{{vertexType}}` always has **all 14** attributes of Godot, written exactly as Godot writes them (capital letters included), and you will use that same struct from the first shader to the last one. The number between brackets is still written because the syntax asks for it, but in the input Godot ignores it. The hand-off and the output do work with numbers, as explained here.
 >
 > You do not need to use the 14. A shader that only reads `VERTEX` and `UV` leaves the rest alone, and Godot fills them with default values.
+:::
+
+:::unity
+> [!NOTE]
+> **In the Unity route, the number in `[location]` picks a UV channel of the mesh.** The field with `[location(0)]` receives the data of UV channel 0, and the field with `[location(1)]` that of UV channel 1. The viewer writes the positions into the first one and the `Uv` coordinates into the second, so the vertex struct is the same as in the other routes.
 :::
 
 Our `Corner` in the five styles:
@@ -358,31 +363,31 @@ They look different, but each language has its own words for the same concepts, 
 
 | Concept | GLSL | HLSL | MSL | WGSL | SPIR-V |
 | --- | --- | --- | --- | --- | --- |
-| A channel of vertex data | `[location(0)]` | `[TEXCOORD(0)]` | `[attribute(0)]` | `[location(0)]` | `[Location(0)]` |
+| Number of a piece of vertex data | `[location(0)]` | `[TEXCOORD(0)]` | `[attribute(0)]` | `[location(0)]` | `[Location(0)]` |
 | The final position | `[gl_Position]` | `[SV_Position]` | `[position]` | `[builtin_position]` | `[BuiltIn_Position]` |
-| Where the color goes (door C) | `[return: location(0)]` | `[return: SV_Target]` | `[return: color(0)]` | `[return: location(0)]` | `[return: Location(0)]` |
+| Where the color goes (output) | `[return: location(0)]` | `[return: SV_Target]` | `[return: color(0)]` | `[return: location(0)]` | `[return: Location(0)]` |
 
-> [!SAY] This table works like a small dictionary between the five styles. Each row is one idea, and each column is how one style says it. A channel of vertex data is location in GLSL and WGSL, TEXCOORD in HLSL, attribute in Metal, and Location with a capital L in SPIR-V. The final position is gl_Position in GLSL, SV_Position in HLSL, position in Metal, and so on. And where the color goes is location zero in most of them, and SV_Target in HLSL. The words are different, but for the compiler they are the same idea.
+> [!SAY] This table shows the equivalence between the five styles. Each row is a concept, and each column is how it is written in one style. The number of a piece of vertex data is written location in GLSL and WGSL, TEXCOORD in HLSL, attribute in Metal, and Location with a capital L in SPIR-V. The final position is gl_Position in GLSL, SV_Position in HLSL, position in Metal, and so on. And where the color goes is location zero in most of them, and SV_Target in HLSL. The words are different, but for the compiler they mean the same.
 
-There is one difference worth knowing. With a number such as `location(0)` **you choose the number**. With a semantic such as `TEXCOORD`, **the compiler can choose the number** for you, and it connects the two stages by the name: the `TEXCOORD(0)` that leaves Vertex is the one Fragment receives. The final result is the same kind of slot.
+There is one difference worth knowing. With `location(0)` **you choose the number**. With a semantic such as `TEXCOORD`, **the compiler can choose the number** for you, and it connects the two stages by the name: the `TEXCOORD(0)` that leaves Vertex is the one Fragment receives. The final result is a numbered piece of data, the same as in the other styles.
 
-The rest of this chapter writes the number in the neutral way: "slot 0". Whatever your style is, that is the slot you write with its own words.
+The rest of this chapter says "number 0" without naming a style. Whatever yours is, that is the number you write with its words.
 
-## 8. The complete blueprint
+## 8. Summary of the decisions
 
 > [!SCENE] blueprint
 
-You have made the whole journey. To build **any** shader, not just this triangle, you have to decide five things:
+To build **any** shader, not just this triangle, you have to decide five things:
 
 | | What you decide | In the triangle |
 | --- | --- | --- |
-| 1 | What data each vertex carries (door A) | The position in slot 0 and the color in slot 1. |
-| 2 | What Vertex lets through to Fragment (door B) | The final position, which is the special one, and the color in slot 0. |
+| 1 | What data each vertex carries (input) | The position in number 0 and the color in 1. |
+| 2 | What Vertex passes to Fragment (hand-off) | The final position and the color in number 0. |
 | 3 | What the Vertex function does | It copies the position and the color. |
 | 4 | What the Fragment function does | It returns the color it receives. |
-| 5 | Where the color goes (door C) | To slot 0. |
+| 5 | Where the color goes (output) | To number 0. |
 
-> [!SAY] This table sums up the whole journey, one row per decision. In the first row, each vertex carries its position in slot zero and its color in slot one. In the second, what Vertex hands to Fragment is the final position, which is the special one, and the color in slot zero. The third says the Vertex function only copies the position and the color. The fourth, that Fragment returns the color it receives. And the fifth, that this color leaves through slot zero.
+> [!SAY] This table sums up the five decisions, one per row. In the first row, each vertex carries its position in number zero and its color in number one. In the second, what Vertex passes to Fragment is the final position and the color in number zero. The third says the Vertex function only copies the position and the color. The fourth, that Fragment returns the color it receives. And the fifth, that this color leaves through number zero.
 
 > [!SCENE] who
 
@@ -391,12 +396,12 @@ And this is how the work is split among the three that take part:
 | Who | What it does |
 | --- | --- |
 | Your game | Sends the list of vertices with their data. |
-| You, in the shader | You write the Vertex function and the Fragment function, and declare the three doors. |
-| The GPU | Calls your functions, assembles the triangles, finds the pixels and spreads the data. |
+| You, in the shader | You write the Vertex function and the Fragment function, and declare the three connections. |
+| The GPU | Calls your functions, forms the triangles, finds the pixels and interpolates the data. |
 
-> [!SAY] And this other table splits the work among the three that take part. Your game sends the list of vertices with their data. You, in the shader, write the two functions and declare the three doors. And the GPU does everything else: it calls your functions, assembles the triangles, finds the pixels and spreads the data.
+> [!SAY] And this other table divides the work among the three participants. Your game sends the list of vertices with their data. You, in the shader, write the two functions and declare the three connections. And the GPU does everything else: it calls your functions, forms the triangles, finds the pixels and interpolates the data.
 
-Notice what you do **not** have to write: not the loop over the vertices, not the loop over the pixels, not the spreading. The GPU already does all of that.
+Notice what you do **not** have to write: not the loop over the vertices, not the loop over the pixels, not the interpolation. The GPU does all of that.
 
 ## 9. The whole shader, and what the compiler generates
 
@@ -937,7 +942,7 @@ const struct spirv_cross_interface *spirv_cross_get_interface(void)
 We also compiled the same shader written in each of the five styles: the GLSL, GLSL ES, Metal and C++ files come out identical, character by character. HLSL and SPIR-V keep the names you wrote, so in those two the only differences are the names you chose, for example the `"TEXCOORD0"` that SPIR-V remembers in a `UserSemantic` line when you write in the HLSL style.
 
 > [!NOTE]
-> The compiler turns your C# into SPIR-V first, and from there it generates the other languages. That is why a name like `TEXCOORD` and a number like `location(0)` can mean the same thing for it: both end up as the same slot in SPIR-V.
+> The compiler turns your C# into SPIR-V first, and from there it generates the other languages. That is why a name like `TEXCOORD` and a number like `location(0)` can mean the same thing for it: in SPIR-V both end up being the same number.
 
 > [!SCENE] learned
 
@@ -947,9 +952,9 @@ We also compiled the same shader written in each of the five styles: the GLSL, G
 - Your game sends the vertices, each with the data you decide.
 - For the GPU the screen goes from `-1` to `1`, with `(0, 0)` in the center and Y pointing up.
 - The Vertex function runs once per vertex. It returns the final position and lets data through.
-- The GPU spreads that data among the pixels. That is why each pixel receives a different value.
+- The GPU interpolates that data between the pixels. That is why each pixel receives a different value.
 - The Fragment function runs once per pixel and returns its color: four numbers from `0` to `1`.
-- The data travels in numbered slots, and each of the three doors has its own, starting at 0.
+- The data is identified with `location` numbers, and each of the three connections has its own numbering, starting at 0.
 
 In the next chapter you get the project ready, and in the one after that you write these five things in C#. You will see that each one is very few lines.
 

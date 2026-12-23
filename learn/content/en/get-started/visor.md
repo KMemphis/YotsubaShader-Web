@@ -6,7 +6,7 @@ order: 5
 
 > [!SCENE] intro
 
-So far you have compiled a shader and read its code in the console. But a shader is made to be **seen**. A shader whose result you never see is like a recipe you never cook: you learn nothing from it.
+So far you have compiled a shader and read its code in the console. But the purpose of a shader is to produce an image, and to know whether yours does what you want you have to see it.
 
 That is why, from this chapter on, the way of working changes. Everything that follows works like this:
 
@@ -28,7 +28,7 @@ The viewer is a program of about 70 lines that does three things:
 - It draws a rectangle that covers the whole window (the same rectangle from [Shader 1](first-shader.md)).
 - It puts on it the shader you name.
 
-Notice one thing: the viewer is **not part of your shader**. Your shaders stay in `MyShaders`, knowing nothing about windows. The viewer is just a work tool, like a bench for testing parts. We use {{engine}} to open the window because it is short and works the same on Windows, Mac and Linux. When you want to take your shaders to your game, you will use the same library with the engine you prefer.
+Notice one thing: the viewer is **not part of your shader**. Your shaders stay in `MyShaders` and contain no window code. The viewer is a separate program that only serves to test them. We use {{engine}} to open the window because it is short and works the same on Windows, Mac and Linux. When you want to take your shaders to your game, you will use the same library with the engine you prefer.
 
 > [!NOTE]
 > You do not need to understand every line of the viewer to keep going. If you are curious, the [{{engine}}](../engines/{{plugin}}-reference.md) guide explains one by one the parts that we only mention here.
@@ -83,7 +83,7 @@ public readonly struct ScreenCorner(Vector2 posicion, Vector2 uv) : IVertexType
 }
 ```
 
-The only important thing here is that it matches your `Corner`: first two numbers for the position (slot 0), then two for the `Uv` (slot 1). If you ever change `Corner`, you will have to change `ScreenCorner` the same way.
+What matters here is that it matches your `Corner`: first two numbers for the position (`location` 0), then two for the `Uv` (`location` 1). If you ever change `Corner`, you will have to change `ScreenCorner` the same way.
 
 > [!SCENE] x_window
 
@@ -370,7 +370,7 @@ The viewer is a small **Godot scene** that does three things:
 - It puts on it the shader you name.
 - It hands it the window size and the time, in case the shader asks for them.
 
-Notice one thing: the viewer is **not part of your shader**. Your shaders stay in `MyShaders`, knowing nothing about Godot. The viewer is just a work tool, like a bench for testing parts. When you want to take your shaders to your game, you will use the same library in your own scenes.
+Notice one thing: the viewer is **not part of your shader**. Your shaders stay in `MyShaders` and contain nothing about Godot. The viewer is a separate scene that only serves to test them. When you want to take your shaders to your game, you will use the same library in your own scenes.
 
 > [!NOTE]
 > You do not need to understand every line of the viewer to keep going. It is about 30 lines of Godot.
@@ -404,7 +404,7 @@ Double-click the new node and rename it to `Screen`.
 
 ![The Inspector of the Screen node with Geometry open and Extra Cull Margin set to 16384 m; the scene tree shows Viewer and Screen](../../assets/get-started/godot/en/nodo-screen.jpg)
 
-Why: before drawing an object, Godot checks, using its position **in the 3D world**, if it is inside what the camera sees. Your shader moves the vertices somewhere else, but that happens later. The big margin tells Godot: "do not throw this object away".
+Why: before drawing an object, Godot checks, using its position **in the 3D world**, if it is inside what the camera sees. Your shader moves the vertices somewhere else, but that happens later. The big margin keeps Godot from discarding the object.
 
 **The script.** Right-click `Viewer` and choose **Attach Script…**. Leave the language on GDScript (or choose C# if you use .NET), leave the path as `res://viewer.gd` and press **Create**:
 
@@ -584,6 +584,167 @@ You have just done what you will do hundreds of times: change a number and see w
 > For every new shader you will only type its name in the **Shader Name** field. You do it once per shader.
 :::
 
+:::unity
+> [!SCENE] u_viewer
+
+## What the viewer is
+
+The viewer is a Unity scene with one script that does three things:
+
+- Draws a rectangle that covers the whole view (the same rectangle as in [Shader 1](first-shader.md)).
+- Applies to it the shader whose name you write in the Inspector.
+- Sends it the size of the view and the time, if the shader declares them.
+
+The viewer **is not part of your shader**. Your shaders stay in `MyShaders` and contain nothing about Unity. When you want to use them in your game, you compile the same library and assign the files to your own materials.
+
+> [!NOTE]
+> This route needs the `UnityGame` project from [Set up your project](setup.md), inside the `Tutorial` folder. If you have not created it, do it now.
+
+## Step 1: compile the first shader
+
+From the `Tutorial` folder:
+
+```bash
+yotsuba compile MyShaders/MyShaders.csproj --target unity --output ../UnityGame/Assets/Shaders
+```
+
+The Project window shows `Assets/Shaders/MyShaders/` with one `.shader` file per class. Unity imports them when it gets the focus.
+
+> [!SCENE] u_scene
+
+## Step 2: the script
+
+In Unity, in the Project window, right-click `Assets` and choose **Create → Scripting → MonoBehaviour Script**. Name it `Viewer`. Double-click it to open it in Rider and replace **all** of its contents with this:
+
+```csharp title="UnityGame/Assets/Viewer.cs"
+using UnityEngine;
+
+// Draws on the whole screen the shader whose name you write in the Inspector.
+public class Viewer : MonoBehaviour
+{
+    public string shaderName = "Gradient";
+    public Texture photo;
+
+    Material material;
+    RenderTexture flipped;
+
+    void Start()
+    {
+        Shader shader = Shader.Find("MyShaders/" + shaderName);
+        if (shader == null)
+        {
+            Debug.LogError($"There is no shader MyShaders/{shaderName}. Compile it with yotsuba.");
+            return;
+        }
+
+        material = new Material(shader);
+        // Unity numbers the rows of an image from the bottom and the tutorial counts Uv from the top,
+        // so the shader receives a vertically flipped copy of the photo.
+        if (photo != null)
+        {
+            flipped = new RenderTexture(photo.width, photo.height, 0);
+            material.SetTexture("Photo", flipped);
+        }
+
+        // The four corners. UV channel 0 carries [location(0)] (position) and UV 1 carries [location(1)] (Uv).
+        float top = SystemInfo.graphicsUVStartsAtTop ? -1f : 1f;
+        var positions = new Vector2[]
+        {
+            new(-1f, top), new(1f, top), new(-1f, -top), new(1f, -top),
+        };
+        var uvs = new Vector2[] { new(0f, 0f), new(1f, 0f), new(0f, 1f), new(1f, 1f) };
+
+        var mesh = new Mesh();
+        mesh.vertices = new Vector3[4];
+        mesh.SetUVs(0, positions);
+        mesh.SetUVs(1, uvs);
+        // Both windings of each triangle, so Unity does not discard any.
+        mesh.triangles = new[] { 0, 1, 2, 2, 1, 3, 0, 2, 1, 2, 3, 1 };
+        // The shader computes the position, so Unity must not cull the object by its position.
+        mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 100000f);
+
+        gameObject.AddComponent<MeshFilter>().mesh = mesh;
+        gameObject.AddComponent<MeshRenderer>().material = material;
+
+        Camera.main.clearFlags = CameraClearFlags.SolidColor;
+        Camera.main.backgroundColor = Color.black;
+    }
+
+    void Update()
+    {
+        if (material == null) return;
+
+        // Copied every frame because the image can change (the view of a camera, for example).
+        if (flipped != null) Graphics.Blit(photo, flipped, new Vector2(1f, -1f), new Vector2(0f, 1f));
+
+        Shader shader = material.shader;
+        for (int i = 0; i < shader.GetPropertyCount(); i++)
+        {
+            string name = shader.GetPropertyName(i);
+            if (name.EndsWith("_Seconds")) material.SetFloat(name, Time.time);
+            if (name.EndsWith("_Width")) material.SetFloat(name, Screen.width);
+            if (name.EndsWith("_Height")) material.SetFloat(name, Screen.height);
+        }
+    }
+}
+```
+
+![The viewer script open in Rider (capture taken with the Spanish names)](../../assets/get-started/unity/rider-visor.jpg)
+
+What each part does:
+
+- `Shader.Find("MyShaders/" + ...)` looks the shader up by its name, made of the namespace and the class.
+- The mesh has four vertices. The positions go into UV channel 0 and the `Uv` coordinates into UV channel 1, because the plugin turns `[location(0)]` and `[location(1)]` into those two channels. The regular mesh positions stay at zero: the shader does not read them.
+- `SystemInfo.graphicsUVStartsAtTop` tells in which direction the vertical axis of the graphics API grows. With it, the corner `Uv = (0, 0)` ends up at the top left, as in the other routes.
+- `Update` runs every frame and writes a value into the properties whose names end in `_Width`, `_Height` or `_Seconds`. If the shader declares none, it does nothing.
+- The public fields `shaderName` and `photo` appear in the Inspector, so you can change them without editing the code.
+
+## Step 3: the scene
+
+In the menu choose **GameObject → Create Empty** and name the object `Viewer`. With the object selected, press **Add Component** in the Inspector and choose **Viewer**. Save the scene with **File → Save** as `Viewer.unity`.
+
+![The Unity editor with the viewer object selected and the shader name in the Inspector (capture with the Spanish names)](../../assets/get-started/unity/escena-final.jpg)
+
+You do not need to place the object or the camera: the script draws the rectangle over the whole view.
+
+> [!SCENE] u_see
+
+## Step 4: see your first shader
+
+Press **Play**, the triangle at the top centre.
+
+![The Unity editor in Play mode: the Game view shows a gradient from pink at the top to yellow at the bottom](../../assets/get-started/unity/juego-degradado.jpg)
+
+That is your shader, run by the GPU. Press the button again to leave Play mode.
+
+> [!SCENE] u_cycle
+
+## The working cycle
+
+For the rest of the tutorial you follow these steps:
+
+1. **Edit** a file of `MyShaders` in Rider.
+2. **Compile** from the `Tutorial` folder with the command above.
+3. Go back to Unity and press **Play**.
+
+Try it. Open `MyShaders/Gradient.cs` and find this line in `Fragment`:
+
+```csharp
+float red = 1f;
+```
+
+Change it to this one:
+
+```csharp
+float red = pixel.Uv.X;
+```
+
+Save, compile and press **Play**. Red is no longer the same across the picture: it now increases from left to right, because `pixel.Uv.X` is `0` at the left edge and `1` at the right edge. Before going on, restore the line `float red = 1f;`.
+
+> [!NOTE]
+> For each new shader you only need to compile and write its name in the **Shader Name** field.
+:::
+
 :::raylib
 ## What the viewer is
 
@@ -593,7 +754,7 @@ The viewer is a program of about 50 lines that does three things:
 - It draws a rectangle that covers the whole window (the same rectangle from [Shader 1](first-shader.md)).
 - It puts on it the shader you name.
 
-Notice one thing: the viewer is **not part of your shader**. Your shaders stay in `MyShaders`, knowing nothing about windows. The viewer is just a work tool, like a bench for testing parts. We use {{engine}} to open the window because it is short and works the same on Windows, Mac and Linux. When you want to take your shaders to your game, you will use the same library with the engine you prefer.
+Notice one thing: the viewer is **not part of your shader**. Your shaders stay in `MyShaders` and contain no window code. The viewer is a separate program that only serves to test them. We use {{engine}} to open the window because it is short and works the same on Windows, Mac and Linux. When you want to take your shaders to your game, you will use the same library with the engine you prefer.
 
 > [!NOTE]
 > You do not need to understand every line of the viewer to keep going. If you are curious, the [{{engine}}](../engines/raylib-reference.md) guide explains one by one the parts that we only mention here.
@@ -682,7 +843,7 @@ A blue window should appear. Close it with **Esc**. If you see it, raylib works 
 
 ## Step 4: the OpenGL functions raylib does not wrap
 
-raylib draws with OpenGL and wraps almost everything it needs, but not **uniform blocks**: the way your shader receives the window size and the time. raylib has already created the OpenGL context, so all that is left is to ask it where those functions live, with `Rlgl.GetProcAddress`. Create `Viewer/Gl.cs`:
+raylib draws with OpenGL and offers almost everything you need in C#, except **uniform blocks**: the way your shader receives the window size and the time. raylib has already created the OpenGL context, so all that is left is to ask it for the address of those functions, with `Rlgl.GetProcAddress`. Create `Viewer/Gl.cs`:
 
 ```csharp title="Viewer/Gl.cs"
 using System.Runtime.InteropServices;
@@ -795,7 +956,7 @@ It has four parts:
 
 - **Loading.** `LoadShaderFromMemory` takes the text of both stages, as the compiler wrote them. raylib compiles and links them. Since the name comes from the command line, the viewer does not need to know in advance which shaders exist: **you do not register every new shader**, you just compile it.
 - **The address of the data.** Your shader declares its data as a *uniform block* (`[uniform, layout(0, 0)]`), and every block needs an address. GLSL 3.30 cannot write it in the text, so the viewer gives address `0` to every block of the program with `UniformBlockBinding`, and leaves the `data` buffer there with `BindBufferBase`.
-- **The rectangle.** Between `Rlgl.Begin` and `Rlgl.End` go the four corners, each with its `Uv`. The positions go from `-1` to `1`. raylib delivers the position in slot 0 and the `Uv` in slot 1, exactly the order of your `Corner` struct.
+- **The rectangle.** Between `Rlgl.Begin` and `Rlgl.End` go the four corners, each with its `Uv`. The positions go from `-1` to `1`. raylib delivers the position in `location` 0 and the `Uv` in `location` 1, exactly the order of your `Corner` struct.
 - **The data of each frame.** If your shader declares the window size or the time, the viewer hands them over: width, height and seconds. Shaders that declare only the clock (`Plasma` and `Underwater`) get the seconds first. We do not use that data yet; in a few chapters you will know what it is for. The photo lines are not used yet either: they are for the last shader, and if the file does not exist they are skipped.
 
 ## Step 6: see your first shader
@@ -859,7 +1020,7 @@ The viewer is a program that does three things:
 - It draws a rectangle that covers the whole window (the same rectangle from [Shader 1](first-shader.md)).
 - It puts on it the shader you name.
 
-Notice one thing: the viewer is **not part of your shader**. Your shaders stay in `MyShaders`, knowing nothing about windows. The viewer is just a work tool, like a bench for testing parts. We use {{engine}} to open the window, and unlike the other routes here **you choose the graphics API**: OpenGL, OpenGL ES, Vulkan or WebGPU. Every tab in this chapter is a complete viewer for one of them, and the shaders you write afterwards are the same for all four.
+Notice one thing: the viewer is **not part of your shader**. Your shaders stay in `MyShaders` and contain no window code. The viewer is a separate program that only serves to test them. We use {{engine}} to open the window, and unlike the other routes here **you choose the graphics API**: OpenGL, OpenGL ES, Vulkan or WebGPU. Every tab in this chapter is a complete viewer for one of them, and the shaders you write afterwards are the same for all four.
 
 > [!NOTE]
 > Choose one API and **keep the same tab in every step of the chapter**. The following chapters also have their commands in tabs: always use yours. If you are curious about the others, the [{{engine}}](../engines/silknet-reference.md) guide explains one by one the parts that we only mention here.
@@ -1692,7 +1853,7 @@ unsafe
 The four versions do the same, in the words of each API:
 
 - **Loading.** It reads the shader file that step 1 compiled. Since the name comes from the command line, **you do not register every new shader**: you just compile it.
-- **The rectangle.** Four corners, each with its position (slot 0) and its `Uv` (slot 1), exactly the order of your `Corner` struct. The positions go from `-1` to `1`.
+- **The rectangle.** Four corners, each with its position (`location` 0) and its `Uv` (`location` 1), exactly the order of your `Corner` struct. The positions go from `-1` to `1`.
 - **The data.** The shader declares its data as a uniform block at `layout(0, 0)`: the viewer creates a 16-byte buffer and writes it again on every frame with the width, the height and the seconds. Shaders that declare only the clock (`Plasma` and `Underwater`) get the seconds first. We do not use that data yet; in a few chapters you will know what it is for.
 - **The photo.** If `pez.jpg` exists, it is uploaded as a texture at address 1. It is for the last shader; if the file does not exist, a white texture is used.
 
@@ -1757,7 +1918,7 @@ You have just done what you will do hundreds of times: change a number and see w
 
 ## A starting file
 
-For each of the following chapters you will create a new shader. They all start the same way, with the same `Vertex` as always, so it is handy to have it as a mold. Create `MyShaders/Template.cs`:
+For each of the following chapters you will create a new shader. They all start the same way, with the same `Vertex`, so it is handy to have a file you can copy. Create `MyShaders/Template.cs`:
 
 ```csharp style=glsl title="MyShaders/Template.cs"
 using YotsubaShader.GlslSyntax;
@@ -1894,7 +2055,7 @@ public class Template
 }
 ```
 
-The `Fragment` of this template returns black (`0, 0, 0`). It is a shader that does nothing yet, ready for you to fill in.
+The `Fragment` of this template returns black (`0, 0, 0`). It is a shader that draws nothing yet, ready for you to write your code in it.
 
 When a chapter tells you "copy `Template.cs` as `Colors.cs`", do this:
 
@@ -1947,6 +2108,22 @@ Check that everything works by running the template. Select the `Viewer` node, w
 | The window is black or empty | Godot threw the rectangle away or the shader failed. | Check `extra_cull_margin` of `Screen` and the Output panel. |
 :::
 
+:::unity
+Check that everything works with the template. Compile, select `Viewer`, write `Template` in **Shader Name** and press **Play**. The Game view must be completely black.
+
+![Unity in Play mode with the template: a completely black Game view](../../assets/get-started/unity/plantilla.jpg)
+
+## If something fails
+
+| What you see | What it means | What to do |
+|---|---|---|
+| The Console says `There is no shader MyShaders/Colors` | The name is misspelled or you have not compiled. | Check the capital letters and run `yotsuba compile`. |
+| The view shows the previous shader | Unity has not imported the new file. | Click the Unity window or use **Assets → Refresh**. |
+| A `CS` error with a number and a line when compiling | It is a C# error in your shader. | Go to that line and fix it. |
+| `yotsuba: command not found` | The tool is not installed, or the terminal was opened before installing it. | Install it and open a new terminal. |
+| The view is black with a shader that should have color | The project is not Built-In, or the compilation failed. | Check the project template and the terminal output. |
+:::
+
 :::raylib silknet
 Check that everything works by running the template. Compile it and open it:
 
@@ -1972,6 +2149,6 @@ A completely black window should open. If you see it, you are ready.
 
 - To see a shader you need a window. The viewer is that window, and it is a separate tool: your shaders do not depend on it.
 - The work cycle is: edit, compile with `add`, and look with the viewer.
-- `Template.cs` is the mold for all the shaders to come: a `Vertex` already written and a `Fragment` that returns black.
+- `Template.cs` is the file you copy to start each shader: a `Vertex` already written and a `Fragment` that returns black.
 
 Next: [The colors](colors.md).

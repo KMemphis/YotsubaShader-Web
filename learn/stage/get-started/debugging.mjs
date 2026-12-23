@@ -34,31 +34,14 @@ return new vec4(b, b, b, 1f); // prueba aquí: ¿se ve bien b?
 
 float c = 1f - b;
 return new vec4(c, c, c, 1f);`));
-const ADD1 = L(cs('Fragment', 'vec3 sum = new vec3(a.X + b.X, a.Y + b.Y, a.Z + b.Z);'), cs('Fragment', 'vec3 suma = new vec3(a.X + b.X, a.Y + b.Y, a.Z + b.Z);'));
-const ADD2 = L(cs('MyShaders/Gradient.cs', `public static vec3 Add(vec3 a, vec3 b)
-{
-    return new vec3(a.X + b.X, a.Y + b.Y, a.Z + b.Z);
-}
-
-public static vec3 Scale(vec3 a, float k)
-{
-    return new vec3(a.X * k, a.Y * k, a.Z * k);
-}`), cs('MisShaders/Degradado.cs', `public static vec3 Sumar(vec3 a, vec3 b)
-{
-    return new vec3(a.X + b.X, a.Y + b.Y, a.Z + b.Z);
-}
-
-public static vec3 Escalar(vec3 a, float k)
-{
-    return new vec3(a.X * k, a.Y * k, a.Z * k);
-}`));
+const ADD1 = L(cs('Fragment', 'vec3 sum = a + b;\nvec3 twice = a * 2f;'), cs('Fragment', 'vec3 suma = a + b;\nvec3 doble = a * 2f;'));
 const ADD3 = L(cs('Fragment', `vec3 red = new vec3(1f, 0f, 0f);
 vec3 green = new vec3(0f, 1f, 0f);
-vec3 blend = Add(Scale(red, pixel.Uv.X), Scale(green, pixel.Uv.Y));
-return new vec4(blend.X, blend.Y, blend.Z, 1f);`), cs('Fragment', `vec3 rojo = new vec3(1f, 0f, 0f);
+vec3 blend = red * pixel.Uv.X + green * pixel.Uv.Y;
+return new vec4(blend, 1f);`), cs('Fragment', `vec3 rojo = new vec3(1f, 0f, 0f);
 vec3 verde = new vec3(0f, 1f, 0f);
-vec3 mezcla = Sumar(Escalar(rojo, pixel.Uv.X), Escalar(verde, pixel.Uv.Y));
-return new vec4(mezcla.X, mezcla.Y, mezcla.Z, 1f);`));
+vec3 mezcla = rojo * pixel.Uv.X + verde * pixel.Uv.Y;
+return new vec4(mezcla, 1f);`));
 const RATIO = L(cs('Fragment', `float ratio = 0f;
 if (width > 0f)
 {
@@ -165,7 +148,7 @@ export default [
   /* technique 3: a solid return halfway */
   {
     id: 't3',
-    beats: { many: L('has many lines', 'tiene muchas líneas'), half: L('halfway through', 'a la mitad'), good: L('If b looks right', 'Si b se ve bien'), bad: L('If it looks wrong', 'Si se ve mal'), dict: L('looking up a word in a dictionary', 'buscar una palabra en un diccionario'), warn: L('unreachable code', 'código inalcanzable'), want: L('exactly what we want', 'justo lo que queremos') },
+    beats: { many: L('has many lines', 'tiene muchas líneas'), half: L('halfway through', 'a la mitad'), good: L('If b looks right', 'Si b se ve bien'), bad: L('If it looks wrong', 'Si se ve mal'), dict: L('until you find the line', 'hasta encontrar la línea'), warn: L('unreachable code', 'código inalcanzable'), want: L('exactly what we want', 'justo lo que queremos') },
     items: [
       { k: 'kicker', text: L('Technique 3 · split and cut', 'Técnica 3 · parte y corta') },
       { k: 'code', at: 'half', out: 'dict+2', type: 'half+0.3', cps: 45, code: SPLIT, hl: [{ at: 'half', lines: [3] }, { at: 'good', until: 'bad', lines: [3] }, { at: 'bad', lines: [0, 1] }] },
@@ -202,7 +185,7 @@ export default [
       { k: 'kicker', text: L('Common compilation errors', 'Errores de compilación frecuentes') },
       { k: 'row', at: 'first', items: stagger([
         { k: 'box', cls: 's-bad s-mono', text: 'CS0664', sub: L('0.5 → 0.5f', '0.5 → 0.5f') },
-        { k: 'box', cls: 's-bad s-mono', text: 'CS0019', sub: L('no operators on vectors', 'sin operadores en vectores') },
+        { k: 'box', cls: 's-bad s-mono', text: 'CS0019', sub: L('different vector sizes', 'vectores de distinto tamaño') },
         { k: 'box', cls: 's-bad s-mono', text: 'CS0165', sub: L('fill every field', 'rellena cada campo') },
         { k: 'box', cls: 's-bad s-mono', text: 'CS1503', sub: L('wrong number of values in new vec4', 'valores de más o de menos en new vec4') },
         { k: 'box', cls: 's-bad s-mono', text: 'CS0234', sub: L('delete YotsubaShader.g.cs', 'borra YotsubaShader.g.cs') },
@@ -213,15 +196,14 @@ export default [
   /* can't add vectors with + */
   {
     id: 'q_plus',
-    beats: { glsl: L('In GLSL or HLSL you can', 'En GLSL o HLSL sí puedes'), struct: L('is a C# struct', 'es un struct de C#'), options: L('you have two options', 'tienes dos opciones'), field: L('field by field', 'campo por campo'), often: L('if you do it often', 'si lo haces seguido'), blend: L('mixing two lights', 'mezclar dos luces') },
+    beats: { yes: L('The types', 'Los tipos'), comp: L('component by component', 'componente por componente'), blend: L('mixing two lights', 'mezclar dos luces'), long: L('many operations written', 'muchas operaciones escritas') },
     items: [
-      { k: 'kicker', text: L('Why not a + b?', '¿Por qué no a + b?') },
-      { k: 'row', at: 'glsl', out: 'options', items: [
-        { k: 'box', cls: 's-mono', text: 'vec3 a + b', sub: 'GLSL · HLSL', at: 'glsl', mark: { at: 'glsl+1', kind: 'check' } },
-        { k: 'box', cls: 's-bad s-mono', text: 'vec3 a + b', sub: L('a C# struct', 'un struct de C#'), at: 'struct', mark: { at: 'struct+1', kind: 'x' } },
+      { k: 'kicker', text: L('Vectors have operators', 'Los vectores tienen operadores') },
+      { k: 'row', at: 'yes', out: 'blend', items: [
+        { k: 'box', cls: 's-mono', text: 'vec3 a + b', sub: 'GLSL · HLSL', at: 'yes', mark: { at: 'yes+1', kind: 'check' } },
+        { k: 'box', cls: 's-mono', text: 'vec3 a + b', sub: 'C#', at: 'yes+1', mark: { at: 'yes+2', kind: 'check' } },
       ] },
-      { k: 'code', at: 'field', out: 'often', type: 'field+0.3', cps: 50, code: ADD1 },
-      { k: 'code', at: 'often', out: 'blend', type: 'often+0.3', cps: 55, code: ADD2 },
+      { k: 'code', at: 'comp', out: 'blend', type: 'comp+0.3', cps: 50, code: ADD1 },
       { k: 'code', at: 'blend', type: 'blend+0.3', cps: 50, code: ADD3 },
       win([{ frag: SH.blend }], 'blend+3', { cls: 'window w40' }),
     ],
@@ -245,15 +227,15 @@ export default [
   /* vertex data vs uniform vs spread-out data */
   {
     id: 'q_kinds',
-    beats: { forums: L('most repeated question', 'más repetida'), three: L('data that enters the shader', 'datos que entran al shader'), rule: L('The rule for deciding', 'La regla para decidir'), vertex: L('from one vertex to another', 'de un vértice a otro'), uniform: L('It is a uniform', 'Es un uniform'), spread: L('smoothly spread out', 'suavemente repartido'), door: L('through a door', 'por una puerta') },
+    beats: { forums: L('most repeated question', 'más repetida'), three: L('data that enters the shader', 'datos que entran al shader'), rule: L('The rule for deciding', 'La regla para decidir'), vertex: L('from one vertex to another', 'de un vértice a otro'), uniform: L('It is a uniform', 'Es un uniform'), spread: L('receive it interpolated', 'reciba interpolado'), door: L('as you did with the', 'como hiciste con el') },
     items: [
       { k: 'kicker', text: L('Three kinds of data', 'Tres tipos de datos') },
       { k: 'row', at: 'three', items: [
         { k: 'box', cls: 's-mono', text: L('Vertex data', 'Datos del vértice'), sub: L('one per vertex', 'uno por vértice'), at: 'vertex' },
         { k: 'box', cls: 'accent s-mono', text: 'Uniform', sub: L('one for the whole draw', 'uno para todo el dibujo'), at: 'uniform' },
-        { k: 'box', cls: 's-mono', text: L('Spread out', 'Repartido'), sub: L('one per pixel · Uv', 'uno por píxel · Uv'), at: 'spread' },
+        { k: 'box', cls: 's-mono', text: L('Interpolated', 'Interpolado'), sub: L('one per pixel · Uv', 'uno por píxel · Uv'), at: 'spread' },
       ] },
-      { k: 'text', at: 'door', text: L('Vertex → <b>door</b> → Fragment', 'Vertex → <b>puerta</b> → Fragment') },
+      { k: 'text', at: 'door', text: L('Vertex → <b>interpolation</b> → Fragment', 'Vertex → <b>interpolación</b> → Fragment') },
     ],
   },
   /* a neighbouring pixel: no; two passes */
@@ -323,7 +305,7 @@ export default [
   {
     id: 'learned',
     dense: true,
-    beats: { a: L('you cannot print', 'no se puede imprimir'), b: L('A solid color at the start', 'Un color sólido al inicio'), c: L('Split and cut', 'Parte y corta'), d: L('To see values outside', 'Para ver valores fuera'), e: L('Most compilation errors', 'La mayoría de los errores de compilación') },
+    beats: { a: L('you cannot print', 'no se puede imprimir'), b: L('A solid color at the start', 'Un color sólido al inicio'), c: L('Split the shader', 'Divide el shader'), d: L('To see values outside', 'Para ver valores fuera'), e: L('Most compilation errors', 'La mayoría de los errores de compilación') },
     items: [
       { k: 'kicker', text: L('What you learned', 'Lo que aprendiste') },
       ...[['a', 'you cannot print · you paint the value', 'no se imprime · se pinta el valor'], ['b', 'a solid color first: is it your math?', 'un color sólido primero: ¿es tu cuenta?'], ['c', 'split and cut: a return halfway', 'parte y corta: un return a la mitad'], ['d', 'outside 0–1? scale it', '¿fuera de 0–1? escálalo'], ['e', 'known errors · quick fixes', 'errores conocidos · soluciones rápidas']]

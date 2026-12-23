@@ -141,9 +141,9 @@ Mira cómo se comporta `t` con el paso del tiempo:
 | 0.75 | 0.25 (porque `1 - 0.75`) | 0.5 |
 | 1.0 → vuelve a 0 | 0.0 | 0.0 |
 
-Sube de `0` a `1` en medio segundo y baja de `1` a `0` en el otro medio. La luz **respira**, sin saltos. A este sube y baja se le llama onda triangular, porque dibujado en un papel parece una fila de triángulos.
+Sube de `0` a `1` en medio segundo y baja de `1` a `0` en el otro medio. El brillo sube y baja sin saltos. A este sube y baja se le llama onda triangular, porque dibujado en un papel parece una fila de triángulos.
 
-Cambia el `1f` del `%` por `3f`, y respirará más lento: tres segundos por vuelta completa. Cambia `Datos.Segundos` por `Datos.Segundos * 4f` y irá cuatro veces más rápido. Multiplicar el tiempo es la forma de controlar la velocidad.
+Cambia el `1f` del `%` por `3f`, y el ciclo será más lento: tres segundos por vuelta completa. Cambia `Datos.Segundos` por `Datos.Segundos * 4f` y irá cuatro veces más rápido. Multiplicar el tiempo es la forma de controlar la velocidad.
 
 > [!SCENE] ball
 
@@ -217,7 +217,7 @@ Tiene sentido que el color dependa de `avance`: `avance` es lo único que el sha
 
 Con lo que tienes ya puedes hacer mucho: luces que parpadean, un sol que sube, barras que crecen, colores que pasan de uno a otro. Y las ondas triangulares son una buena herramienta.
 
-Pero hay una onda más suave que la triangular, la del seno (`sin`). Es la que usan casi todos los shaders para movimientos naturales: olas, pulsos, respiraciones. En Yotsuba Shader todavía no se puede usar `sin` desde C#, pero queda marcado como pendiente y lo verás en el capítulo del plasma. Mientras tanto, la triangular hace el mismo trabajo con un poco menos de gracia.
+Pero hay una onda más suave que la triangular, la del seno (`sin`). Es la que usan casi todos los shaders para movimientos naturales: olas, pulsos, respiraciones. `sin` es una de las funciones que la GPU ya trae, y la usarás en el capítulo del plasma. Mientras tanto, la triangular sirve para lo mismo, con cambios menos suaves.
 
 ## Todo junto
 
@@ -498,6 +498,10 @@ public class Tiempo
 
 :::godot
 ![Godot al pulsar Play: la ventana del juego muestra un sol que rebota y cambia de color](../../assets/get-started/godot/es/tiempo.gif)
+:::
+
+:::unity
+![Unity en Play: un círculo que se mueve de lado a lado y cambia de color](../../assets/get-started/unity/tiempo.gif)
 :::
 
 ## Lo que aprendiste

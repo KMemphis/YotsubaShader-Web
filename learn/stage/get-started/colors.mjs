@@ -97,7 +97,7 @@ export default [
   /* Step 3: light adds up (not paint): red + green = yellow, all three = white, none = black */
   {
     id: 'mix',
-    beats: { two: L('turn on two lights', 'enciende dos luces'), yellow: L('Red plus green gives', 'Rojo más verde da'), paint: L('red and green paint make brown', 'rojo con verde en pintura da marrón'), light: L('you are mixing light', 'mezclas luz'), white: L('you get white', 'sale blanco'), off: L('all three off', 'las tres apagadas'), recipes: L('Try these recipes', 'Prueba estas recetas') },
+    beats: { two: L('turn on two lights', 'enciende dos luces'), yellow: L('Red plus green gives', 'Rojo más verde da'), paint: L('red and green paint make brown', 'rojo con verde en pintura da marrón'), light: L('you are mixing light', 'mezclas luz'), white: L('you get white', 'sale blanco'), off: L('all three off', 'las tres apagadas'), recipes: L('Try these colors', 'Prueba estos colores') },
     items: [
       { k: 'kicker', text: L('Step 3 · mixing lights', 'Paso 3 · mezcla luces') },
       { k: 'slot', items: [
@@ -127,7 +127,7 @@ export default [
   /* the trick with grays: three equal lights, the bigger the lighter */
   {
     id: 'grays',
-    beats: { trick: L('There is a trick with grays', 'Hay un truco con los grises'), same: L('have the same value', 'valen lo mismo'), higher: L('The higher the number', 'Cuanto mayor el número'), medium: L('That is a medium gray', 'Ese es un gris medio'), almost: L('almost black', 'casi negro'), white: L('almost white', 'casi blanco') },
+    beats: { trick: L('With grays this is what happens', 'Con los grises ocurre lo siguiente'), same: L('have the same value', 'valen lo mismo'), higher: L('The higher the number', 'Cuanto mayor el número'), medium: L('That is a medium gray', 'Ese es un gris medio'), almost: L('almost black', 'casi negro'), white: L('almost white', 'casi blanco') },
     items: [
       { k: 'kicker', text: L('Grays', 'Grises') },
       { k: 'code', at: 'same', type: 'same+0.2', cps: 50, code: VEC('0.5f, 0.5f, 0.5f') },

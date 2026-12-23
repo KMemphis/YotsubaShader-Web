@@ -14,9 +14,9 @@ With `if` you will be able to draw shapes: rectangles, circles, boards. Everythi
 
 ## An idea worth having clear
 
-Before writing code, one thing about how the GPU works, because it will save you confusion: **each pixel runs your `Fragment` on its own**. It is as if you had 360,000 people with the same sheet of instructions, each one painting their little square, without talking to each other.
+Before writing code, one thing about how the GPU works, because it will save you confusion: **each pixel runs your `Fragment` on its own**. In an 800 by 450 window that is 360,000 runs of the same code, independent of each other.
 
-That means that inside the `if`, "I" is always a single pixel. The pixel on the left can decide "orange" and the one on the right "blue", and neither knows what the other decided. You cannot ask "what color is your neighbor?". You have to decide only with what you know about yourself: your position, the time, the data you were given.
+That means that each run of the `if` corresponds to a single pixel. The pixel on the left can return orange and the one on the right blue, and neither knows what the other returned. You cannot ask what color the neighbor is. You have to decide using only the data of that pixel: its position, the time and whatever the program sent it.
 
 > [!SCENE] split
 
@@ -38,7 +38,7 @@ Run the work cycle:
 
 ![The window split in two: orange on the left and dark blue on the right](../../assets/get-started/taller/de1.png)
 
-Read it like a sentence: *"if the X position is less than 0.5, return orange. If not, return blue"*.
+It means: *"if the X position is less than 0.5, return orange. If not, return blue"*.
 
 - Between parentheses goes the **condition**, something that can be true or false. Here, `pixel.Uv.X < 0.5f` is true for the pixels in the left half.
 - Between braces goes what is done **if it is true**. Since there is a `return`, the shader ends there for that pixel.
@@ -203,6 +203,10 @@ return new vec4(0.1f, 0.1f, 0.2f, 1f);
 ![Godot after pressing Play: the game window shows an orange circle on a dark blue background](../../assets/get-started/godot/en/decisions.gif)
 :::
 
+:::unity
+![Unity in Play mode: an orange circle centred on a dark blue background](../../assets/get-started/unity/decisiones.jpg)
+:::
+
 The condition `dx * dx + dy * dy < 0.3f * 0.3f` says: "I am closer to the center than the edge is". `0.3f * 0.3f` is the radius `0.3` multiplied by itself; we leave it written like that so you can see where it comes from.
 
 Change the `0.3f` (in both factors) to `0.1f` and the circle gets small. Change the `0.5f` in `dx` to `0.3f` and the circle moves to the left.
@@ -211,7 +215,7 @@ Change the `0.3f` (in both factors) to `0.1f` and the circle gets small. Change 
 
 ## Step 5: a chessboard
 
-A very common trick to decide "this square is light, this one is dark" is to count which square you are in and check whether that number is even or odd. Replace `Fragment` with this:
+To decide whether a square is light or dark, work out which square the pixel is in and check whether the sum of column and row is even or odd. Replace `Fragment` with this:
 
 ```csharp
 int column = (int)(pixel.Uv.X * 8f);

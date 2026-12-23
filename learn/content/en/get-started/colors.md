@@ -77,7 +77,7 @@ return new vec4(1f, 1f, 0f, 1f);
 
 Red plus green gives **yellow**. If you ever mixed paints, this surprises you: red and green paint make brown. But here you are not mixing paint, you are mixing **light**, and light adds up. That is why with all three on you get white, and with all three off, black.
 
-Try these recipes, one by one:
+Try these colors, one by one:
 
 | Color | Write it like this |
 |---|---|
@@ -90,7 +90,7 @@ Try these recipes, one by one:
 
 > [!SCENE] grays
 
-There is a trick with grays. When the three lights have the same value, the color leans toward neither red, green nor blue: you get gray. The higher the number, the lighter it is. Try it:
+With grays this is what happens: when the three lights have the same value, no color dominates and you get gray. The higher the number, the lighter it is. Try it:
 
 ```csharp
 return new vec4(0.5f, 0.5f, 0.5f, 1f);
@@ -122,7 +122,7 @@ And why from `0` to `1`? Because that way the math works out by itself. Multiply
 
 ## Step 4: what happens if I go over?
 
-Now that you know the limit is `1`, let us do something forbidden. Write an impossible color:
+Now that you know the limit is `1`, try going past it. Write an impossible color:
 
 ```csharp
 return new vec4(2f, 0.5f, -3f, 1f);
@@ -134,6 +134,10 @@ Red at `2` (double the maximum) and blue at `-3` (less than nothing). Run the wo
 
 :::godot
 ![Godot after pressing Play: the game window shows a flat orange with the impossible color (2, 0.5, -3)](../../assets/get-started/godot/en/colors.gif)
+:::
+
+:::unity
+![Unity in Play mode: the Game view shows a flat orange with the color (2, 0.5, -3)](../../assets/get-started/unity/colores.jpg)
 :::
 
 You get the same orange as before, `(1, 0.5, 0)`. There is no error or anything strange: the GPU **clips** the values. What goes above `1` stays at `1`, and what goes below `0` stays at `0`.

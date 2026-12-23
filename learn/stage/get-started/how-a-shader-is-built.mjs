@@ -63,7 +63,7 @@ export default [
   {
     id: 'journey',
     world: true,
-    beats: { trip: L('complete journey of a drawing', 'viaje completo de un dibujo'), steps: L('one step after another', 'un paso detrás de otro'), self: L('the code explains itself', 'el código se explica solo') },
+    beats: { trip: L('what happens to the data', 'qué ocurre con los datos'), steps: L('step by step', 'paso a paso'), self: L('understand the code', 'entender el código') },
     cam: [OVERVIEW],
     items: [
       trip({ show: 'trip-0.6', flow: ['steps', 'self+0.4'] }),
@@ -182,9 +182,9 @@ export default [
   },
   {
     id: 'spread',
-    beats: { three: L('returned three colors', 'devolvió tres colores'), which: L('Which color reaches each one', 'Qué color le llega a cada uno'), spreads: L('spreads', 'reparte'), near: L('right next to the red vertex', 'pegado al vértice rojo'), half: L('halfway between', 'a mitad de camino'), center: L('right in the center', 'justo en el centro') },
+    beats: { three: L('returned three colors', 'devolvió tres colores'), which: L('Which color reaches each one', 'Qué color le llega a cada uno'), spreads: L('interpolation', 'interpolación'), near: L('right next to the red vertex', 'pegado al vértice rojo'), half: L('halfway between', 'a mitad de camino'), center: L('right in the center', 'justo en el centro') },
     items: [
-      { k: 'kicker', text: L('The spreading', 'El reparto') },
+      { k: 'kicker', text: L('Interpolation', 'La interpolación') },
       { k: 'tri', width: 64, corners: ['three', 'three+0.2', 'three+0.4'], edges: 'which', fill: 'spreads',
         probes: [{ at: 'near', p: [0.9, 0.05, 0.05] }, { at: 'half', p: [0.5, 0.5, 0] }, { at: 'center', p: [1, 1, 1] }] },
       { k: 'slot', items: [
@@ -200,14 +200,14 @@ export default [
       { k: 'kicker', text: L('Not only colors', 'No solo colores') },
       { k: 'tri', width: 64, corners: ['temp', 'temp+0.15', 'temp+0.3'], edges: 'temp+0.4', fill: 'temp+0.6', values: [10, 40, 25], min: 10, max: 40, unit: '°', labels: ['10°', '40°', '25°'],
         probes: [{ at: 'temp+2.4', p: [1, 1, 1] }] },
-      { k: 'text', at: 'any', text: L('The GPU spreads <b>any number</b>', 'La GPU reparte <b>cualquier número</b>') },
+      { k: 'text', at: 'any', text: L('The GPU interpolates <b>any number</b>', 'La GPU interpola <b>cualquier número</b>') },
     ],
   },
   /* 7:15 — the key idea on the map: three exact values leave Vertex, and Fragment gets a whole triangle of mixes */
   {
     id: 'important',
     world: true,
-    beats: { ret: L('What the Vertex function returns', 'Lo que devuelve la función Vertex'), exact: L('three exact values', 'tres valores exactos'), thousands: L('Fragment receives thousands', 'Fragment recibe miles'), interp: L('interpolation', 'interpolación') },
+    beats: { ret: L('What the Vertex function returns', 'Lo que devuelve la función Vertex'), exact: L('returns three values', 'devuelve tres valores'), thousands: L('Fragment receives thousands', 'Fragment recibe miles'), interp: L('interpolation', 'interpolación') },
     cam: [{ x: -3, y: 2, s: 0.75 }],
     items: [
       trip({ show: 0, flow: ['exact-1.5', 'thousands-4.2'], focus: [{ at: 0, ids: ['vertex', 'B', 'gpu', 'fragment'] }] }),
@@ -230,7 +230,7 @@ export default [
   },
   {
     id: 'freedom',
-    beats: { simplest: L('does the simplest thing there is', 'hace lo más simple que existe'), dark: L('darken it', 'oscurecerlo'), red: L('ignore it and return red', 'ignorarlo y devolver rojo'), formula: L('with a formula', 'con una fórmula') },
+    beats: { simplest: L('does the simplest thing there is', 'hace lo más simple posible'), dark: L('darken it', 'oscurecerlo'), red: L('ignore it and return red', 'ignorarlo y devolver rojo'), formula: L('with a formula', 'con una fórmula') },
     items: [
       { k: 'shader', lib: TRI, modes: [
         { at: 0, frag: 'return vec4(inside(uv)?mixc(uv):BG,1.);' },
@@ -249,7 +249,7 @@ export default [
   {
     id: 'isolated',
     dense: true,
-    beats: { others: L('It knows nothing about the other pixels', 'No sabe nada de los otros píxeles'), mem: L('It remembers nothing', 'No recuerda nada'), loop: L('There is no loop', 'No hay un bucle'), game: L('your game has to send it', 'se lo tiene que mandar tu juego') },
+    beats: { others: L('It knows nothing about the other pixels', 'No sabe nada de los otros píxeles'), mem: L('It remembers nothing', 'No recuerda nada'), loop: L('There is no loop', 'No hay un bucle'), game: L('your game has to send it', 'tu juego se lo tiene que enviar') },
     items: [
       { k: 'kicker', text: L('Each pixel, on its own', 'Cada píxel, por su cuenta') },
       { k: 'text', at: 'others', fx: 'left', text: L('The pixel next to it', 'El píxel de al lado'), mark: { at: 'others+0.5', kind: 'x' } },
@@ -267,7 +267,7 @@ export default [
   {
     id: 'slots',
     world: true,
-    beats: { names: L('the GPU does not understand names', 'la GPU no entiende de nombres'), put: L('I put the position in slot 0', 'pongo la posición en el casillero 0'), loc: L('That number is called', 'A ese número se le llama'), wrong: L('If you get a number wrong', 'Si te equivocas de número'), hlsl: L('In HLSL the slot', 'En HLSL el casillero') },
+    beats: { names: L('The GPU does not use names', 'La GPU no usa los nombres'), put: L('the position is data 0', 'la posición es el dato 0'), loc: L('That number is called', 'Ese número se llama'), wrong: L('If you get a number wrong', 'Si te equivocas de número'), hlsl: L('In HLSL the number', 'En HLSL el número') },
     cam: [{ x: -63, y: 0, s: 0.7 }],
     items: [
       trip({ show: 0, slots: 'put', focus: [{ at: 0, ids: ['game', 'A', 'vertex'] }] }),
@@ -281,28 +281,28 @@ export default [
   {
     id: 'doors',
     world: true,
-    beats: { three: L('There are three', 'Hay tres'), cross: L('three doors', 'tres puertas'), each: L('Each door starts counting from 0', 'Cada puerta empieza a contar desde 0'), build: L('three buildings', 'tres edificios') },
+    beats: { three: L('There are three', 'Hay tres'), cross: L('three points', 'tres momentos'), each: L('Each connection starts counting from 0', 'Cada conexión empieza a contar desde 0'), build: L('you need to know both things', 'necesitas saber las dos cosas') },
     cam: [OVERVIEW],
     items: [
       trip({ show: 0, slots: 'three', zeros: 'each', flow: ['cross'], focus: [{ at: 'cross', ids: ['A', 'B', 'C'] }] }),
-      { k: 'text', at: 'build', text: L('Building <b>and</b> number', 'Edificio <b>y</b> número'), keys: [{ x: 0, y: 86, s: 2.5 }] },
+      { k: 'text', at: 'build', text: L('Connection <b>and</b> number', 'Conexión <b>y</b> número'), keys: [{ x: 0, y: 86, s: 2.5 }] },
     ],
   },
   {
     id: 'rules',
-    beats: { r1: L('Within the same door', 'Dentro de una misma puerta'), r2: L('Both sides of a door', 'Los dos lados de una puerta'), r3: L('Between different doors', 'Entre puertas distintas') },
+    beats: { r1: L('Within one connection', 'Dentro de una misma conexión'), r2: L('Both ends of a connection', 'Los dos extremos de una conexión'), r3: L('numbers of different connections', 'números de conexiones distintas') },
     items: [
       { k: 'kicker', text: L('Three rules', 'Tres reglas') },
-      { k: 'text', at: 'r1', fx: 'left', text: L('1 · No repeated number in a door', '1 · Sin números repetidos en una puerta') },
+      { k: 'text', at: 'r1', fx: 'left', text: L('1 · No repeated number in a connection', '1 · Sin números repetidos en una conexión') },
       { k: 'text', at: 'r2', fx: 'left', text: L('2 · Both sides agree: number <b>and</b> type', '2 · Los dos lados coinciden: número <b>y</b> tipo') },
-      { k: 'text', at: 'r3', fx: 'left', text: L('3 · Different doors: no relation', '3 · Puertas distintas: ninguna relación') },
+      { k: 'text', at: 'r3', fx: 'left', text: L('3 · Different connections: no relation', '3 · Conexiones distintas: ninguna relación') },
     ],
   },
   /* 12:19 — door B carries two kinds of data: the ★ position goes to the GPU, your colour goes on to Fragment */
   {
     id: 'special',
     world: true,
-    beats: { star: L('marked with a star', 'marcada con una estrella'), gpu: L('the GPU itself', 'la propia GPU'), kinds: L('two kinds of data', 'dos clases de datos') },
+    beats: { star: L('marked with a star', 'marcado con una estrella'), gpu: L('the GPU itself', 'la propia GPU'), kinds: L('two kinds of data', 'dos clases de datos') },
     cam: [{ x: -18, y: 6, s: 1.1 }, { at: 'gpu', x: 12, y: 8, s: 0.8, d: 1.4 }],
     items: [
       trip({ show: 0, slots: 0, star: 'gpu', focus: [{ at: 0, ids: ['B'] }, { at: 'gpu', ids: ['B', 'gpu', 'fragment'] }] }),
@@ -310,7 +310,7 @@ export default [
   },
   {
     id: 'styles',
-    beats: { glsl: L('is how GLSL names a slot', 'es como GLSL nombra un casillero'), hlsl: L('HLSL, the language of DirectX', 'HLSL, el lenguaje de DirectX'), five: L('Yotsuba Shader has five styles', 'Yotsuba Shader tiene cinco estilos'), same: L('stay exactly the same', 'quedan exactamente igual') },
+    beats: { glsl: L('is the GLSL way', 'es la forma de GLSL'), hlsl: L('HLSL, the language of DirectX', 'HLSL, el lenguaje de DirectX'), five: L('Yotsuba Shader has five styles', 'Yotsuba Shader tiene cinco estilos'), same: L('are the same', 'son iguales') },
     items: [
       { k: 'kicker', text: L('Five styles', 'Cinco estilos') },
       { k: 'code', at: 'glsl', type: 'glsl', cps: 60, code: { title: 'Corner', lang: 'csharp', code: '[location(0)]    // GLSL\n[TEXCOORD(0)]    // HLSL\n[attribute(0)]   // MSL\n[location(0)]    // WGSL\n[Location(0)]    // SPIR-V' },
@@ -323,7 +323,7 @@ export default [
     beats: { look: L('They look different', 'Se ven distintos'), choose: L('you choose the number', 'tú eliges el número'), compiler: L('the compiler can choose the number', 'el compilador puede elegir el número') },
     items: [
       { k: 'kicker', text: L('One idea, five words', 'Una idea, cinco palabras') },
-      { k: 'code', at: 'look', type: 'look+0.2', cps: 80, code: { title: L('dictionary', 'diccionario'), lang: '', code: L('vertex data:     location · TEXCOORD · attribute\nfinal position:  gl_Position · SV_Position · position\ncolor (door C):  location(0) · SV_Target · color(0)', 'dato de vértice: location · TEXCOORD · attribute\nposición final:  gl_Position · SV_Position · position\ncolor (puerta C): location(0) · SV_Target · color(0)') } },
+      { k: 'code', at: 'look', type: 'look+0.2', cps: 80, code: { title: L('equivalences', 'equivalencias'), lang: '', code: L('vertex data:     location · TEXCOORD · attribute\nfinal position:  gl_Position · SV_Position · position\ncolor (door C):  location(0) · SV_Target · color(0)', 'dato de vértice: location · TEXCOORD · attribute\nposición final:  gl_Position · SV_Position · position\ncolor (puerta C): location(0) · SV_Target · color(0)') } },
       { k: 'row', at: 'choose', items: [
         { k: 'box', cls: 's-mono', text: 'location(0)', sub: L('you choose', 'eliges tú'), at: 'choose' },
         { k: 'box', cls: 's-mono', text: 'TEXCOORD', sub: L('the compiler can choose', 'puede elegir el compilador'), at: 'compiler' },
@@ -353,7 +353,7 @@ export default [
       trip({ show: 0, owners: { game: 'game', you: 'you', gpu: 'gpu' }, flow: ['gpu'], focus: [{ at: 'game', ids: ['game'] }, { at: 'you', ids: ['game', 'A', 'vertex', 'B', 'fragment', 'C'] }, { at: 'gpu', ids: null }] }),
       { k: 'word', at: 'not', text: L('loop over vertices', 'bucle de vértices'), strike: 'not+0.5', keys: [{ x: 0, y: 64, s: 2 }] },
       { k: 'word', at: 'not+0.3', text: L('loop over pixels', 'bucle de píxeles'), strike: 'not+0.8', keys: [{ x: 0, y: 79, s: 2 }] },
-      { k: 'word', at: 'not+0.6', text: L('the spreading', 'el reparto'), strike: 'not+1.1', keys: [{ x: 0, y: 94, s: 2 }] },
+      { k: 'word', at: 'not+0.6', text: L('interpolation', 'la interpolación'), strike: 'not+1.1', keys: [{ x: 0, y: 94, s: 2 }] },
     ],
   },
   /* 17:10 — the whole shader types itself; then the compiler's six outputs fan out of it. SPIR-V comes first (the
@@ -383,7 +383,7 @@ export default [
   {
     id: 'learned',
     world: true,
-    beats: { a: L('Everything is drawn with triangles', 'Todo se dibuja con triángulos'), b: L('Your game sends the vertices', 'Tu juego manda los vértices'), c: L('For the GPU the screen goes', 'Para la GPU la pantalla va'), d: L('The Vertex function runs once per vertex', 'La función Vertex se ejecuta una vez por vértice'), e: L('The GPU spreads that data', 'La GPU reparte esos datos'), f: L('The Fragment function runs once per pixel', 'La función Fragment se ejecuta una vez por píxel'), g: L('The data travels in numbered slots', 'Los datos viajan en casilleros numerados') },
+    beats: { a: L('Everything is drawn with triangles', 'Todo se dibuja con triángulos'), b: L('Your game sends the vertices', 'Tu juego manda los vértices'), c: L('For the GPU the screen goes', 'Para la GPU la pantalla va'), d: L('The Vertex function runs once per vertex', 'La función Vertex se ejecuta una vez por vértice'), e: L('The GPU interpolates that data', 'La GPU interpola esos datos'), f: L('The Fragment function runs once per pixel', 'La función Fragment se ejecuta una vez por píxel'), g: L('The data is identified with', 'Los datos se identifican con números') },
     cam: [OVERVIEW],
     items: [
       trip({ show: 0, slots: 'g', zeros: 'g+0.6', flow: ['a', 'e-3'], focus: [{ at: 'b', ids: ['game', 'A'] }, { at: 'c', ids: ['screen'] }, { at: 'd', ids: ['vertex'] }, { at: 'e', ids: ['gpu'] }, { at: 'f', ids: ['fragment'] }, { at: 'g', ids: ['A', 'B', 'C'] }] }),

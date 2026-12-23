@@ -61,7 +61,7 @@ export default [
   /* the function everybody uses most: go from one value to another little by little (colour, position, light) */
   {
     id: 'intro',
-    beats: { most: L('use the most', 'más usa'), mix: L('mix', 'mix'), little: L('little by little', 'poco a poco'), other: L('the GPU already comes', 'La GPU ya trae') },
+    beats: { most: L('most used functions', 'más usa'), mix: L('mix', 'mix'), little: L('little by little', 'poco a poco'), other: L('the GPU already comes', 'La GPU ya trae') },
     items: [
       { k: 'kicker', text: L('The most used function', 'La función más usada') },
       { k: 'big', cls: 's-mono s-accent', at: 'mix', fx: 'pop', text: 'mix(a, b, t)' },
@@ -80,7 +80,7 @@ export default [
   /* Step 1: a + (b - a) * t, tried on paper with 10 and 20 and 0.3 */
   {
     id: 'mix',
-    beats: { idea: L('The idea of mixing is this', 'La idea de mezclar es esta'), middle: L('exactly in the middle', 'justo en el medio'), formula: L('The formula is', 'La fórmula es'), paper: L('Try it with paper', 'Pruébala con papel'), thirty: L('30% of the way', 'Un 30 % del camino'), sky: L('a sky gradient', 'degradado de cielo'), blue: L('Notice the blue', 'Fíjate en el azul'), sunset: L('A sunset sky', 'Un cielo de atardecer') },
+    beats: { idea: L('Mixing is this', 'Mezclar consiste en esto'), middle: L('exactly in the middle', 'justo en el medio'), formula: L('The formula is', 'La fórmula es'), paper: L('Try it with paper', 'Pruébala con papel'), thirty: L('you have advanced 30', 'has avanzado un 30'), sky: L('a sky gradient', 'degradado de cielo'), blue: L('Notice the blue', 'Fíjate en el azul'), sunset: L('A sunset sky', 'Un cielo de atardecer') },
     items: [
       { k: 'kicker', text: L('Step 1 · mixing two numbers', 'Paso 1 · mezclar dos números') },
       { k: 'slot', items: [
@@ -109,7 +109,7 @@ export default [
   /* Step 3: a hard edge vs a soft edge; smoothstep: ramp + S-curve; at a quarter of the way only 16% */
   {
     id: 'smooth',
-    beats: { hard: L('makes hard edges', 'hace bordes duros'), job: L('That is the job of', 'Esa es la tarea de'), three: L('You give it three things', 'Le das tres cosas'), ramp: L('Up to here it is a', 'Hasta aquí es una'), s: L('an S-shaped letter', 'una letra S'), quarter: L('at a quarter of the way', 'a un cuarto del camino'), slow: L('slow start', 'arranque lento') },
+    beats: { hard: L('makes hard edges', 'hace bordes duros'), job: L('That is the job of', 'Esa es la tarea de'), three: L('You give it three things', 'Le das tres cosas'), ramp: L('Up to here it is a', 'Hasta aquí es una'), s: L('slowly again at the end', 'otra vez despacio al final'), quarter: L('at a quarter of the way', 'a un cuarto del camino'), slow: L('slow start', 'arranque lento') },
     items: [
       { k: 'kicker', text: 'smoothstep' },
       tiles([

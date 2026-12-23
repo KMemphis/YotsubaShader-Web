@@ -30,7 +30,7 @@ public sampler2D Photo;
 ```
 
 - `sampler2D` is the type. It means "a 2D image I can read". It is in `YotsubaShader.GlslSyntax.Resources.Types`.
-- `layout(0, 1)` is its address: group 0, slot 1. Slot 0 is already taken by the clock, and two things cannot be at the same address.
+- `layout(0, 1)` is its address: group 0, number 1. Number 0 is already taken by the clock, and two pieces of data cannot have the same address.
 
 Your program is the one that loads the photo and leaves it at that address, just as it did with the clock.
 
@@ -44,7 +44,7 @@ To read the texture you use the `texture` function. You give it the texture and 
 vec4 photo = texture(Photo, new vec2(u, v));
 ```
 
-The point is given with two numbers from `0` to `1`. `(0, 0)` is the top left corner of the photo and `(1, 1)` the bottom right. Sound familiar? It is exactly the same as `Uv`.
+The point is given with two numbers from `0` to `1`. `(0, 0)` is the top left corner of the photo and `(1, 1)` the bottom right. They are the same coordinates `Uv` uses.
 
 That is why, if you give each pixel the color of the photo at its own `Uv`, the photo shows up on screen as is, unchanged:
 
@@ -60,9 +60,9 @@ using static YotsubaShader.GlslSyntax.Methods.Intrinsic;
 
 > [!SCENE] trick
 
-## The trick: reading from a slightly different place
+## Reading from a shifted point
 
-Here is the idea behind the whole effect. Nobody forces you to read the photo exactly at the pixel's `Uv`. You can read it **a little to the side**.
+The whole effect rests on the fact that you are not forced to read the photo exactly at the pixel's `Uv`. You can read it **a little to the side**.
 
 If every pixel read a little to the right, the whole photo would look shifted. But if each pixel drifts by a different amount, the photo deforms. And if that amount follows a wave, the photo ripples:
 
@@ -78,7 +78,7 @@ Look at the first line piece by piece:
 - `pixel.Uv.X` is the point where the pixel would normally read.
 - `sin(pixel.Uv.Y * 25f + t * 2f)` is a wave that depends on the height of the pixel. Each row of pixels gets a different value, between `-1` and `1`.
 - `* 0.012f` makes the wave very small. The largest drift is 1.2% of the width of the photo. With more, the image breaks apart; with less, you cannot notice it.
-- `+ t * 2f` is the trick from the previous chapter: adding the time makes the wave travel.
+- `+ t * 2f` is the same as in the previous chapter: adding the time makes the wave travel.
 
 The second line does the same for the height, with other numbers so the two waves do not move in step.
 
@@ -250,6 +250,111 @@ The wreck, the rocks and the sand are plain Godot models. Everything you see tin
 To go back to the standard chapter, open `viewer.tscn`: it still has `Underwater` and the clownfish in **Photo**.
 :::
 
+:::unity
+## In Unity the texture and the sampler are declared separately
+
+The Unity plugin does not accept `sampler2D`: if you compile the file as it is, it stops with `IR/HLSL texture mismatch`. Make three changes in `MyShaders/Underwater.cs`. Add these three `using` lines; install the `YotsubaShader.HlslSyntax` package with `dotnet add MyShaders package YotsubaShader.HlslSyntax`:
+
+```csharp
+using YotsubaShader.HlslSyntax.Resources.Types;
+using YotsubaShader.HlslSyntax.Types;
+using static YotsubaShader.HlslSyntax.Methods.Intrinsic;
+```
+
+Replace the declaration of `Photo` with a texture and a sampler:
+
+```csharp
+[layout(0, 1)]
+public Texture2D Photo;
+
+[layout(0, 2)]
+public SamplerState sampler_Photo;
+```
+
+And replace the line that read the texture with this one:
+
+```csharp
+float4 photo = Photo.Sample(sampler_Photo, new float2(u, v));
+```
+
+The name `sampler_Photo` is required: that is how Unity applies the image settings to that sampler.
+
+## Give the photo to Unity
+
+A shader cannot open files: the program hands it the image.
+
+1. Copy `pez.jpg` into `UnityGame/Assets/`.
+2. Compile with `yotsuba compile`.
+3. Select `Viewer`, write `Underwater` in **Shader Name** and drag `pez` from the Project window onto the **Photo** field.
+
+Press **Play**. The fish appears with ripples, a blue tint and dark edges:
+
+![Unity in Play mode: a clownfish with ripples, a blue tint and dark edges](../../assets/get-started/unity/pez.gif)
+
+## A Unity extra: a 3D scene with the water effect
+
+The image the shader receives can be **what a camera sees**. This script builds a sea bed with basic Unity shapes, draws it into a `RenderTexture` and gives that texture to the viewer as its photo.
+
+> [!NOTE]
+> This exercise is **optional**. When you finish, remove the component and `Underwater` uses the fish again.
+
+Create the script `Assets/SeaBed.cs` in Unity and write it in Rider:
+
+```csharp title="UnityGame/Assets/SeaBed.cs"
+using UnityEngine;
+
+// Draws a 3D scene into a texture and gives it to the Viewer as its photo.
+[RequireComponent(typeof(Viewer))]
+public class SeaBed : MonoBehaviour
+{
+    // The scene is built far away, so the main camera does not see it.
+    static readonly Vector3 Origin = new(1000f, 0f, 0f);
+
+    void Awake()
+    {
+        var texture = new RenderTexture(1280, 720, 24);
+
+        var mainCamera = new GameObject("SeaCamera").AddComponent<Camera>();
+        mainCamera.transform.position = Origin + new Vector3(0f, 6f, -13f);
+        mainCamera.transform.rotation = Quaternion.Euler(22f, 0f, 0f);
+        mainCamera.clearFlags = CameraClearFlags.SolidColor;
+        mainCamera.backgroundColor = new Color(0.05f, 0.3f, 0.4f);
+        mainCamera.targetTexture = texture;
+
+        var sand = new Color(0.85f, 0.72f, 0.45f);
+        var wood = new Color(0.45f, 0.26f, 0.12f);
+        var rock = new Color(0.4f, 0.42f, 0.45f);
+
+        Create(PrimitiveType.Plane, new Vector3(0f, 0f, 4f), new Vector3(5f, 1f, 4f), Vector3.zero, sand);
+        // The sunken ship: a tilted hull and two masts.
+        Create(PrimitiveType.Cube, new Vector3(0f, 1.2f, 3f), new Vector3(7f, 2f, 2.5f), new Vector3(0f, 25f, 12f), wood);
+        Create(PrimitiveType.Cylinder, new Vector3(-1.5f, 3.5f, 3.5f), new Vector3(0.3f, 2.5f, 0.3f), new Vector3(0f, 0f, 18f), wood);
+        Create(PrimitiveType.Cylinder, new Vector3(1.8f, 3f, 2.5f), new Vector3(0.25f, 2f, 0.25f), new Vector3(0f, 0f, -10f), wood);
+        // Rocks, a chest and a barrel.
+        Create(PrimitiveType.Sphere, new Vector3(-6f, 0.5f, 1f), new Vector3(3f, 2f, 2.5f), Vector3.zero, rock);
+        Create(PrimitiveType.Sphere, new Vector3(6.5f, 0.4f, 2f), new Vector3(2.5f, 1.6f, 2f), Vector3.zero, rock);
+        Create(PrimitiveType.Cube, new Vector3(2.8f, 0.45f, -1.5f), new Vector3(1.4f, 0.9f, 0.9f), new Vector3(0f, -20f, 0f), new Color(0.75f, 0.55f, 0.1f));
+        Create(PrimitiveType.Cylinder, new Vector3(-3f, 0.7f, -1f), new Vector3(1f, 0.7f, 1f), Vector3.zero, wood);
+
+        GetComponent<Viewer>().photo = texture;
+    }
+
+    static void Create(PrimitiveType type, Vector3 position, Vector3 scale, Vector3 turn, Color color)
+    {
+        GameObject item = GameObject.CreatePrimitive(type);
+        item.transform.position = Origin + position;
+        item.transform.localScale = scale;
+        item.transform.rotation = Quaternion.Euler(turn);
+        item.GetComponent<Renderer>().material.color = color;
+    }
+}
+```
+
+Select `Viewer`, press **Add Component**, choose **Sea Bed** and press **Play**:
+
+![A sea bed with a sunken ship, rocks, a chest and a barrel, with ripples and a blue tint](../../assets/get-started/unity/agua.gif)
+:::
+
 
 :::raylib
 ## Giving the photo to the viewer
@@ -290,7 +395,7 @@ The clownfish appears rippling, tinted blue and with dark edges, exactly as in t
 
 ### Where the photo lands
 
-The shader says `[layout(0, 1)]` for `Photo`: group 0, slot 1. Every API has its own way of putting the image there. This is the line of the viewer that does it:
+The shader says `[layout(0, 1)]` for `Photo`: group 0, number 1. Every API has its own way of putting the image there. This is the line of the viewer that does it:
 
 ```csharp tab="OpenGL"
 gl.ActiveTexture(TextureUnit.Texture0);
@@ -311,8 +416,8 @@ layoutEntries[2] = new BindGroupLayoutEntry { Binding = 2, /* sampler */ };
 ```
 
 - In **OpenGL** and **OpenGL ES** the sampler `Photo` reads texture unit 0, so the viewer binds the photo there.
-- In **Vulkan** slot 1 of set 0 is a `CombinedImageSampler`: the image and how to read it travel together. Slot 0 is the clock.
-- In **WebGPU** the image and how to read it are **two different resources**: the texture goes in slot 1 and the sampler in slot 2.
+- In **Vulkan** number 1 of set 0 is a `CombinedImageSampler`: the image and how to read it go together. Number 0 is the clock.
+- In **WebGPU** the image and how to read it are **two different resources**: the texture goes in number 1 and the sampler in 2.
 
 ### WebGPU: the texture and its sampler
 
@@ -411,7 +516,7 @@ Almost every effect you see in a game is made with these same pieces: reading an
 
 ## What you learned
 
-- A texture is an image the shader can read. It is declared as a `sampler2D` field with its `[layout(group, slot)]`.
+- A texture is an image the shader can read. It is declared as a `sampler2D` field with its `[layout(group, binding)]`.
 - `texture(image, point)` returns the color of the image at that point. The point goes from `0` to `1`, just like `Uv`.
 - Reading the image at a different point from the one that corresponds is the basis of almost every distortion effect.
 - Multiplying a color by a number darkens it. `smoothstep` makes the change from one value to another smooth.

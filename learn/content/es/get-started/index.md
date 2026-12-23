@@ -36,7 +36,7 @@ Aquí no se da por sentado nada. Está pensado para quien nunca ha visto un shad
 | Capítulo | Qué aprendes |
 | --- | --- |
 | [¿Qué es un Shader?](what-is-a-shader.md) | Para qué sirve, y por qué se ejecuta en la GPU. |
-| [Cómo se construye un shader](how-a-shader-is-built.md) | Vértices, píxeles y las tres puertas por las que viajan los datos. |
+| [Cómo se construye un shader](how-a-shader-is-built.md) | Vértices, píxeles y las tres conexiones por las que pasan los datos. |
 | [Prepara tu proyecto](setup.md) | Dejas todo instalado, en una librería de C# para tus shaders. |
 | [Shader 1: un atardecer](first-shader.md) | Tu primer shader completo, y cómo compilarlo con el comando `add`. |
 

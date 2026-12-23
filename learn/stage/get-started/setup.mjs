@@ -74,7 +74,7 @@ export default [
   },
   {
     id: 'project',
-    beats: { from: L('From the', 'Desde la carpeta'), template: L('The template creates', 'La plantilla crea'), del: L('Delete it', 'Bórralo'), single: L('It is a single reference', 'Es una sola referencia'), two: L('brings you two things', 'te llegan dos cosas'), both: L('brings you both', 'te trae los dos') },
+    beats: { from: L('From the', 'Desde la carpeta'), template: L('The template creates', 'La plantilla crea'), del: L('Delete it', 'Bórralo'), single: L('It is this reference', 'Es esta referencia'), two: L('brings you two things', 'te llegan dos cosas'), both: L('brings you both', 'te trae los dos') },
     items: [
       { k: 'slot', items: [
         { k: 'term', at: 'from', out: 'single', type: 'from+0.2', cps: 40, code: L(term('dotnet new classlib -n MyShaders -f net8.0'), term('dotnet new classlib -n MisShaders -f net8.0')) },
@@ -107,7 +107,7 @@ export default [
   },
   {
     id: 'tryit',
-    beats: { console: L('is an ordinary console program', 'es un programa de consola cualquiera'), role: L('plays the role of', 'Hace el papel de'), see: L('see with our own eyes', 'ver con nuestros propios ojos') },
+    beats: { console: L('is an ordinary console program', 'es un programa de consola cualquiera'), role: L('stands for', 'Representa a'), see: L('see what the compiler produces', 'ver lo que produce el compilador') },
     items: [
       { k: 'term', at: 0, type: 0.3, cps: 40, code: L(term('dotnet new console -n TryIt -f net8.0\ndotnet add TryIt reference MyShaders/MyShaders.csproj'), term('dotnet new console -n Probar -f net8.0\ndotnet add Probar reference MisShaders/MisShaders.csproj')) },
       { k: 'row', at: 'console', items: [
@@ -166,6 +166,35 @@ export default [
         { k: 'box', cls: 's-mono', text: '2', sub: L('reload the project', 'recarga el proyecto'), at: 'reload' },
         { k: 'box', cls: 's-mono', text: '3', sub: L('Plugins → Enabled', 'Plugins → Enabled'), at: 'enabled' },
         { k: 'box', cls: 'accent s-mono', text: '4', sub: L('project path', 'ruta project'), at: 'fill' },
+      ] },
+    ],
+  },
+  /* ——— Unity ——— */
+  {
+    id: 'u_project',
+    beats: { english: L('Use the Unity editor in', 'Usa el editor de Unity'), hub: L('Open Unity Hub', 'Abre Unity Hub'), name: L('Project name', 'Project name'), path: L('Location', 'Location'), matters: L('The template matters', 'La plantilla importa') },
+    items: [
+      { k: 'kicker', text: L('Step 5 · the Unity project', 'Paso 5 · el proyecto de Unity') },
+      { k: 'row', at: 'hub', out: 'matters', items: [
+        { k: 'box', cls: 's-mono', text: 'Project name', sub: 'UnityGame', at: 'name' },
+        { k: 'box', cls: 's-mono', text: 'Location', sub: 'Tutorial', at: 'path' },
+      ] },
+      { k: 'row', at: 'matters', items: [
+        { k: 'box', cls: 'accent s-mono', text: 'Built-In', sub: L('draws these shaders', 'dibuja estos shaders'), at: 'matters' },
+        { k: 'box', cls: 's-mono', text: 'URP · HDRP', sub: L('they do not', 'no los dibujan'), at: 'matters+1' },
+      ] },
+    ],
+  },
+  {
+    id: 'u_compile',
+    beats: { none: L('nothing is installed inside Unity', 'no se instala nada dentro de Unity'), path: L('path is relative', 'se cuenta desde la carpeta'), wait: L('Do not run it yet', 'No lo ejecutes todavía') },
+    items: [
+      { k: 'kicker', text: L('Step 7 · from C# to Unity', 'Paso 7 · de C# a Unity') },
+      { k: 'term', at: 'none', type: 'none+0.3', cps: 40, code: L(term('yotsuba compile MyShaders/MyShaders.csproj \\\n  --target unity \\\n  --output ../UnityGame/Assets/Shaders'), term('yotsuba compile MisShaders/MisShaders.csproj \\\n  --target unity \\\n  --output ../UnityGame/Assets/Shaders')), hl: [{ at: 'path', lines: [2] }] },
+      { k: 'row', at: 'path', items: [
+        { k: 'box', cls: 's-mono', text: '.cs', at: 'path' },
+        { k: 'arrow', at: 'path+0.6' },
+        { k: 'box', cls: 'accent s-mono', text: '.shader', sub: L('Unity imports it', 'Unity lo importa'), at: 'path+0.9' },
       ] },
     ],
   },

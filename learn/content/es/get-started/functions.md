@@ -6,7 +6,7 @@ order: 9
 
 > [!SCENE] intro
 
-A medida que un shader crece, empieza a repetirse. Vas a ver ese problema en acción dibujando una cara. Primero la dibujarás de la forma más directa, notarás que el código se vuelve pesado, y luego lo arreglarás con funciones. Ese es el orden correcto para aprender esto: sentir el problema antes de usar la herramienta.
+A medida que un shader crece, empieza a repetirse código. Vas a ver ese problema dibujando una cara. Primero la dibujarás de la forma más directa, verás que el código se vuelve largo y repetitivo, y luego lo arreglarás con funciones. Así entenderás para qué sirve la herramienta antes de usarla.
 
 > [!SCENE] sky
 
@@ -131,7 +131,7 @@ if (dx * dx + dy * dy < 0.06f * 0.06f)
 
 Fíjate en que reusamos `dx` y `dy` (sin volver a escribir `float`): solo les damos un valor nuevo. Un ojo está a `0.15` a la izquierda del centro y el otro a `0.15` a la derecha.
 
-Ejecuta el ciclo de trabajo. Ya tienes una cara con dos ojos. Y hay otra idea importante escondida aquí: **el orden en que pintas importa**. Los ojos están después de la cabeza, así que se pintan encima. Si pusieras los ojos primero y la cabeza después, la cabeza los taparía.
+Ejecuta el ciclo de trabajo. Ya tienes una cara con dos ojos. Fíjate además en que **el orden en que pintas importa**. Los ojos están después de la cabeza, así que se pintan encima. Si pusieras los ojos primero y la cabeza después, la cabeza los taparía.
 
 > [!SCENE] mouth
 
@@ -152,6 +152,10 @@ Ejecuta el ciclo de trabajo.
 
 :::godot
 ![Godot al pulsar Play: la ventana del juego muestra la cara amarilla sobre el cielo azul](../../assets/get-started/godot/es/carita.gif)
+:::
+
+:::unity
+![Unity en Play: una cara amarilla sobre fondo azul claro](../../assets/get-started/unity/carita.jpg)
 :::
 
 Funciona. Ahora mira con calma lo que escribiste.
@@ -265,7 +269,7 @@ Ahora, si quieres que la cara sea verde, cambias **una sola línea**.
 
 Todavía hay algo que se puede mejorar. Cada círculo se describe con tres números sueltos (`x`, `y` y radio), y a la función tenemos que pasárselos siempre en el orden correcto. Es fácil confundir el centro con el radio.
 
-En C# puedes guardar en un mismo sitio los datos que van juntos. Eso es un `struct`: una caja con nombre. De hecho, ya usas uno todo el tiempo: `vec4` es un struct que guarda cuatro números. Ahora vas a hacer el tuyo.
+En C# puedes agrupar en un solo tipo los datos que van juntos. Eso es un `struct`. Ya usas uno todo el tiempo: `vec4` es un struct que guarda cuatro números. Ahora vas a declarar el tuyo.
 
 Agrega esto dentro de la clase `Carita`, debajo de las funciones:
 

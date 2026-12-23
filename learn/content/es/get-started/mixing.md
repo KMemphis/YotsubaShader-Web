@@ -6,9 +6,9 @@ order: 10
 
 > [!SCENE] intro
 
-Si le preguntas a alguien que hace shaders cuál es la función que más usa, probablemente te diga **`mix`**. Sirve para pasar de un valor a otro poco a poco. Con ella haces degradados, cambios de un color a otro, bordes suaves, luces que se apagan.
+Una de las funciones que más se usan al escribir shaders es **`mix`**. Sirve para pasar de un valor a otro poco a poco. Con ella haces degradados, cambios de un color a otro, bordes suaves y luces que se apagan.
 
-La GPU ya trae esa función hecha, igual que otras dos hermanas suyas: `clamp` y `smoothstep`. Pero en Yotsuba Shader todavía no se pueden llamar desde C# (lo verás avisado en el capítulo del anillo de neón). Y eso, para aprender, es una suerte: **vas a escribirlas tú**. Cuando las hayas hecho con tus manos, no habrá ningún misterio en ellas.
+La GPU ya trae esa función, igual que `clamp` y `smoothstep`, y puedes llamarlas desde C# con `using static` (lo verás en el capítulo del anillo de neón). Aquí **vas a escribirlas tú**, para saber exactamente qué hace cada una.
 
 > [!SCENE] mix
 
@@ -16,13 +16,13 @@ La GPU ya trae esa función hecha, igual que otras dos hermanas suyas: `clamp` y
 
 Copia `Plantilla.cs` como `Mezclas.cs` y cambia el nombre de la clase por `Mezclas`.
 
-La idea de mezclar es esta: tienes un valor de partida `a`, un valor final `b`, y un número `t` entre `0` y `1` que dice **cuánto del camino** has recorrido.
+Mezclar consiste en esto: tienes un valor inicial `a`, un valor final `b` y un número `t` entre `0` y `1` que indica **qué proporción** del cambio de `a` a `b` quieres.
 
-- Con `t = 0`, estás en `a`.
-- Con `t = 1`, estás en `b`.
-- Con `t = 0.5`, estás justo en el medio.
+- Con `t = 0`, el resultado es `a`.
+- Con `t = 1`, el resultado es `b`.
+- Con `t = 0.5`, el resultado está justo en el medio.
 
-La fórmula es `a + (b - a) * t`. Pruébala con papel: si `a = 10`, `b = 20` y `t = 0.3`, entonces `b - a` es `10`, por `0.3` da `3`, más `10` da `13`. Un 30 % del camino entre 10 y 20.
+La fórmula es `a + (b - a) * t`. Pruébala con papel: si `a = 10`, `b = 20` y `t = 0.3`, entonces `b - a` es `10`, por `0.3` da `3`, más `10` da `13`: has avanzado un 30 % de 10 a 20.
 
 Escribe la función dentro de la clase `Mezclas`, después de `Fragment`:
 
@@ -105,7 +105,7 @@ Agrégala debajo de `Limitar`:
 Tiene dos líneas, y cada una hace algo distinto:
 
 1. `(valor - desde) / (hasta - desde)` convierte el valor en un `t`: `0` cuando valor es `desde`, `1` cuando valor es `hasta`. Y `Limitar` lo corta para que nunca se salga de `0` a `1`. Hasta aquí es una rampa recta.
-2. `t * t * (3f - 2f * t)` suaviza la rampa. Al principio sube despacio, en el medio más rápido, y al final vuelve a ir despacio, como una letra S.
+2. `t * t * (3f - 2f * t)` suaviza la rampa: el valor sube despacio al principio, más rápido en el medio y otra vez despacio al final.
 
 Mira cómo cambia el recorrido:
 
@@ -262,6 +262,10 @@ Ejecuta el ciclo de trabajo.
 
 :::godot
 ![Godot al pulsar Play: la ventana del juego muestra el atardecer con sol y suelo oscuro](../../assets/get-started/godot/es/mezclas.gif)
+:::
+
+:::unity
+![Unity en Play: un atardecer con sol, halo y suelo oscuro](../../assets/get-started/unity/mezclas.jpg)
 :::
 
 Tres funciones escritas por ti, y tienes un atardecer. Juega con él: sube el sol cambiando el `0.62`, agranda el halo cambiando el `0.25`, o cambia los colores del cielo.

@@ -6,10 +6,10 @@ order: 20
 
 > [!SCENE] intro
 
-Terminaste el tutorial. Dibujaste colores, formas, una cara, un atardecer y una bola que rebota. Hiciste cinco shaders, y por el camino aprendiste:
+Terminaste el tutorial. Dibujaste colores, formas, una cara, un atardecer y una bola que rebota. Hiciste cinco shaders y aprendiste:
 
 - Qué es un shader y qué hace cada etapa.
-- Cómo se declaran los datos que entran y salen, con `[location]` y `[gl_Position]`, y por qué cada puerta (del juego al Vertex, del Vertex al Fragment, del Fragment a la pantalla) cuenta sus ranuras desde 0.
+- Cómo se declaran los datos que entran y salen, con `[location]` y `[gl_Position]`, y por qué cada conexión (del juego a Vertex, de Vertex a Fragment, de Fragment a la pantalla) numera sus datos desde 0.
 - A mirar dentro de un shader pintando los valores como color, y a encontrar un error con un método.
 - Que dentro de un shader puedes usar `if`, bucles, arrays y tus propias funciones.
 - Cómo se mueve algo que no tiene memoria: calculando todo a partir del tiempo que le da el programa.
@@ -32,7 +32,7 @@ La buena noticia es que el punto de partida es siempre el mismo y ya lo tienes: 
 [FNA](../engines/fna-reference.md)
 [Godot](../engines/godot-reference.md)
 [Stride](../engines/stride.md)
-[Unity](../engines/unity.md)
+[Unity](../engines/unity-reference.md)
 [Silk.NET](../engines/silknet.md)
 ```
 :::
@@ -43,6 +43,14 @@ La buena noticia es que el punto de partida es siempre el mismo y ya lo tienes: 
 Ya dibujaste en pantalla: la escena del visor, tus shaders corriendo en Godot e incluso una escena 3D vista a través de ellos. Lo que no viste es todo lo que Godot puede hacer alrededor, y está reunido en la [referencia de Godot](../engines/godot-reference.md): los nombres de los 14 atributos del vértice y lo que soporta el traductor.
 
 A partir de aquí, la mejor forma de aprender es tomar uno de tus shaders y usarlo en un objeto real, con el `VERTEX` y el `NORMAL` de un `MeshInstance3D`.
+:::
+
+:::unity
+> [!SCENE] u_next
+
+Ya has dibujado en pantalla: el visor, tus shaders ejecutándose en Unity y una escena 3D procesada por uno de ellos. La [referencia de Unity](../engines/unity-reference.md) describe lo demás: cómo se llaman las propiedades, qué tipos se admiten, cómo se declaran las texturas y cómo se genera un compute shader.
+
+El siguiente paso es usar uno de tus shaders en un objeto de tu juego: crea un material con el archivo `.shader` y asígnalo a ese objeto. Recuerda que el shader recibe los datos de vértice por los canales UV y que no aplica las matrices de la cámara si tú no se las pasas.
 :::
 
 :::raylib

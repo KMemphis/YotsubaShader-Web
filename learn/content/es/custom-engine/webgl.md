@@ -103,7 +103,7 @@ yotsuba compile MisShaders/MisShaders.csproj --target webgl
 ```
 
 ```text
-El plugin 'webgl' no existe. Disponibles: monogame, kni, fna, godot.
+Plugin 'webgl' does not exist. Available: monogame, kni, fna, godot, cuda, unity.
 ```
 
 El target para WebGL es `gles`. WebGL 2 es OpenGL ES 3.0, así que pide esa versión añadiendo `:300` al target:
@@ -255,7 +255,7 @@ yotsuba add MisShaders/MisShaders.csproj --target gles:300
 ```
 
 ```text
-Archivo generado: /home/tu/Tutorial/MisShaders/YotsubaShader.g.cs
+Generated file: /home/tu/Tutorial/MisShaders/YotsubaShader.g.cs
 ```
 
 En el proyecto web, que referencia a `MisShaders`, sirve cada stage como texto:

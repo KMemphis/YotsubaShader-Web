@@ -20,13 +20,13 @@ Es sencillo a propósito. Lo importante aquí no es el dibujo, sino que escribas
 
 | | Lo que decides | Cómo se escribe en C# |
 | --- | --- | --- |
-| 1 | Qué datos lleva cada vértice (puerta A) | Un `struct`, con `[location]` en cada campo. |
-| 2 | Qué le deja pasar Vertex a Fragment (puerta B) | Otro `struct`. |
+| 1 | Qué datos lleva cada vértice (entrada) | Un `struct`, con `[location]` en cada campo. |
+| 2 | Qué le pasa Vertex a Fragment (paso) | Otro `struct`. |
 | 3 | Qué hace la función Vertex | Un método marcado con `[ShaderStage(Stage.Vertex)]`. |
 | 4 | Qué hace la función Fragment | Un método marcado con `[ShaderStage(Stage.Fragment)]`. |
-| 5 | A dónde va el color (puerta C) | `[return: location(0)]` encima del método Fragment. |
+| 5 | A dónde va el color (salida) | `[return: location(0)]` encima del método Fragment. |
 
-> [!SAY] Vamos a leer esta tabla de izquierda a derecha. En la primera columna está cada una de las cinco decisiones que ya conoces, y en la segunda, cómo se escribe en C#. Los datos que lleva cada vértice, la puerta A, se escriben con un struct, y cada campo lleva su location. Lo que Vertex le deja pasar a Fragment, la puerta B, es otro struct. Las dos funciones, Vertex y Fragment, son simplemente dos métodos, cada uno marcado con su ShaderStage. Y a dónde va el color, la puerta C, se escribe con return location cero justo encima del método Fragment. Fíjate que no hay nada más: son cinco decisiones y cinco piezas de C# normal.
+> [!SAY] Vamos a leer esta tabla de izquierda a derecha. En la primera columna está cada una de las cinco decisiones que ya conoces, y en la segunda, cómo se escribe en C#. Los datos que lleva cada vértice, la entrada, se escriben con un struct, y cada campo lleva su location. Lo que Vertex le pasa a Fragment, el paso, es otro struct. Las dos funciones, Vertex y Fragment, son dos métodos, cada uno marcado con su ShaderStage. Y a dónde va el color, la salida, se escribe con return location cero justo encima del método Fragment. No hay nada más: son cinco decisiones y cinco fragmentos de C# normal.
 
 No hay nada más. Un shader en C# son unos `struct` y una clase con dos métodos.
 
@@ -45,34 +45,34 @@ Allí seguimos un triángulo. Ahora queremos pintar la pantalla entera, así que
 
 ### ¿Qué es `Uv` y para qué lo quiero?
 
-Para hacer un degradado, cada píxel necesita saber si está arriba o abajo. Pero ya viste que un píxel no sabe nada por sí mismo: solo conoce lo que le llega por el reparto.
+Para hacer un degradado, cada píxel necesita saber si está arriba o abajo. Como viste, un píxel solo conoce los datos interpolados que recibe.
 
-Así que le vamos a mandar justo eso. A cada vértice le ponemos un par de números que dice en qué esquina del rectángulo está:
+Así que le enviamos exactamente ese dato. A cada vértice le asignamos un par de números que indica en qué esquina del rectángulo está:
 
 ![Un cuadrado con sus cuatro esquinas marcadas: (0,0) arriba a la izquierda, (1,0) arriba a la derecha, (0,1) abajo a la izquierda y (1,1) abajo a la derecha](../../assets/get-started/uv.svg)
 
 > [!SAY] En esta imagen podemos ver el concepto de forma visual. Hay un cuadrado con cuatro esquinas. La de arriba a la izquierda vale cero, cero. La de arriba a la derecha, uno, cero. La de abajo a la izquierda, cero, uno, y la de abajo a la derecha, uno, uno. En el centro hay un punto naranja que vale cero coma cinco, cero coma cinco: justo la mitad en las dos direcciones. Mira también las flechas: la X crece hacia la derecha, como esperarías, pero la Y crece hacia abajo, al revés de lo que se ve en las matemáticas del colegio.
 
-Y el reparto hace el resto. Un píxel a mitad de camino entre la esquina `(0, 0)` y la esquina `(1, 0)` recibe `(0.5, 0)`. Uno justo en el centro recibe `(0.5, 0.5)`. Cada píxel termina sabiendo dónde está dentro del rectángulo, con dos números de `0` a `1`.
+La interpolación hace el resto. Un píxel a mitad de camino entre la esquina `(0, 0)` y la esquina `(1, 0)` recibe `(0.5, 0)`. Uno justo en el centro recibe `(0.5, 0.5)`. Cada píxel recibe su posición dentro del rectángulo, expresada con dos números de `0` a `1`.
 
 El nombre `Uv` es una costumbre: en gráficos se usan las letras "U" y "V" para no confundirlas con la X y la Y de la posición. No significa nada más.
 
 > [!NOTE]
-> "¿Y por qué no uso directamente la posición, si ya dice dónde está cada cosa?" Por dos razones. La posición final se la queda la GPU: es el dato especial, el de la estrella. Y además va de `-1` a `1` con la Y hacia arriba, mientras que para hacer cuentas es mucho más cómodo algo que vaya de `0` a `1` empezando por arriba a la izquierda.
+> "¿Y por qué no uso directamente la posición, si ya indica dónde está cada cosa?" Por dos razones. La posición final la usa la GPU y Fragment no la recibe. Además, va de `-1` a `1` con la Y hacia arriba, y para hacer cálculos es más cómodo un dato que vaya de `0` a `1` empezando arriba a la izquierda.
 
 > [!SCENE] doors
 
-Con eso, las tres puertas de este shader quedan así:
+Con eso, las tres conexiones de este shader quedan así:
 
-![Las tres puertas del shader del atardecer. Puerta A: Posicion en el casillero 0 y Uv en el 1. Puerta B: Posicion marcada con una estrella y Uv en el casillero 0. Puerta C: el color en el casillero 0](../../assets/get-started/puertas-atardecer.svg)
+![Las tres conexiones de datos del shader del atardecer. Entrada: Posicion es el número 0 y Uv el 1. Paso: Posicion marcada con una estrella y Uv con el número 0. Salida: el color con el número 0](../../assets/get-started/puertas-atardecer.svg)
 
-Es el mismo dibujo de las tres puertas que ya conoces, cambiando "color" por `Uv`. Tenlo a mano, porque cada casillero de ese dibujo va a ser una línea de C#.
+Es el mismo diagrama que ya conoces, con `Uv` en lugar de "color". Tenlo a mano, porque cada dato del diagrama va a ser una línea de C#.
 
 > [!SCENE] vectors
 
 ## Los vectores: números que van juntos
 
-Antes de escribir las puertas te falta una herramienta. Una posición son dos números. Un color son cuatro. En un shader casi nunca trabajas con un número suelto, y por eso existen tres tipos que agrupan números `float`:
+Antes de declarar los datos necesitas una herramienta. Una posición son dos números. Un color son cuatro. En un shader casi nunca trabajas con un número suelto, y por eso existen tres tipos que agrupan números `float`:
 
 | Tipo | Cuántos `float` tiene | Sus campos | Para qué se usa casi siempre |
 | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ Antes de escribir las puertas te falta una herramienta. Una posición son dos n�
 | `vec3` | 3 | `X`, `Y`, `Z` | Una posición en 3D, o un color sin opacidad. |
 | `vec4` | 4 | `X`, `Y`, `Z`, `W` | Un color con opacidad, o la posición final. |
 
-A estos tipos se les llama vectores. No hace falta saber matemáticas para usarlos: piensa en ellos como un `struct` con dos, tres o cuatro `float`.
+A estos tipos se les llama vectores. No hace falta saber matemáticas para usarlos: cada uno es un `struct` con dos, tres o cuatro `float`.
 
 Cuando un `vec4` guarda un color, sus campos se siguen llamando `X`, `Y`, `Z` y `W`, así que tienes que acordarte del orden:
 
@@ -125,16 +125,20 @@ No hace falta nada más: el compilador sabe qué significa el constructor de un 
 
 > [!SCENE] doorA
 
-## Primer archivo: las puertas A y B
+## Primer archivo: la entrada y el paso
 
-Ahora sí, las puertas. Van las dos en un archivo que se llama `Pantalla.cs`. Lo vas a escribir en dos partes.
+Ahora sí, los datos. La entrada y el paso van en un archivo que se llama `Pantalla.cs`. Lo vas a escribir en dos partes.
 
-### La puerta A: lo que lleva cada vértice
+### La entrada: lo que lleva cada vértice
 
 Crea `Pantalla.cs` con esto:
 
 :::godot
 En Godot: abre la pestaña **Yotsuba**, selecciona `MisShaders` en el panel **Project**, pulsa **New file** y escribe `Pantalla.cs`. Pega el código en el editor vacío y guárdalo con `Cmd/Ctrl+S`.
+:::
+
+:::unity
+En Unity: abre `MisShaders/MisShaders.csproj` con **Rider**, haz clic derecho en el proyecto, elige **Add → Class/Interface**, escribe `Pantalla`, sustituye el contenido del archivo por el código y guarda.
 :::
 
 ```csharp style=glsl title="MisShaders/Pantalla.cs"
@@ -197,52 +201,52 @@ public struct {{vertexType}}
 }
 ```
 
-:::xna
-Esto es la puerta A, escrita en C#. Línea por línea:
+:::xna unity
+Esta es la entrada de Vertex, escrita en C#. Línea por línea:
 
 - **`public struct Vertice`**: un vértice es un paquete de datos, y en C# un paquete de datos es un `struct`. El nombre `Vertice` lo elegí yo. Puedes ponerle el que quieras.
-- **`[location(0)] public vec2 Posicion;`**: "en el casillero 0 de esta puerta viajan dos `float`, y yo los voy a llamar `Posicion`".
-- **`[location(1)] public vec2 Uv;`**: "en el casillero 1 viajan otros dos `float`, y los voy a llamar `Uv`".
+- **`[location(0)] public vec2 Posicion;`**: "el dato número 0 de la entrada son dos `float`, y yo los voy a llamar `Posicion`".
+- **`[location(1)] public vec2 Uv;`**: "el dato número 1 son otros dos `float`, y los voy a llamar `Uv`".
 
 `[location]` sale de `using YotsubaShader.GlslSyntax;`, por eso está ese `using` arriba.
 
-Compáralo con el dibujo de las puertas: en la puerta A hay un casillero 0 con `Posicion` y un casillero 1 con `Uv`. Es exactamente lo que acabas de escribir.
+Compáralo con el diagrama: en la entrada, el número 0 es `Posicion` y el número 1 es `Uv`. Es exactamente lo que acabas de escribir.
 
 Tres preguntas que es normal hacerse aquí:
 
-**¿Quién llena esos casilleros?** Tu juego. Cuando llegues a tu Game Engine vas a escribir las cuatro esquinas con su posición y su `Uv`, y vas a decirle que la posición va en el casillero 0 y el `Uv` en el 1. Aquí, en el shader, solo declaras qué esperas recibir.
+**¿Quién envía esos datos?** Tu juego. Cuando llegues a tu Game Engine vas a escribir las cuatro esquinas con su posición y su `Uv`, y vas a indicar que la posición es el número 0 y el `Uv` el número 1. Aquí, en el shader, solo declaras qué esperas recibir.
 
-**¿Importan los nombres `Posicion` y `Uv`?** A la GPU no. Ella solo ve el número del casillero y el tipo. Los nombres son para ti, para que el código se pueda leer.
+**¿Importan los nombres `Posicion` y `Uv`?** A la GPU no. Ella solo usa el número y el tipo. Los nombres sirven para que tú puedas leer el código.
 
-**¿Qué pasa si me equivoco de número?** Que el shader lee el dato que no es. Si aquí pusieras `Uv` en el casillero 0, recibirías la posición creyendo que es el `Uv`. No sale ningún error: simplemente el dibujo sale mal. Por eso conviene tener claro qué va en cada casillero.
+**¿Qué pasa si me equivoco de número?** El shader lee otro dato. Si aquí pusieras `Uv` en el número 0, recibirías la posición y la tratarías como si fuera el `Uv`. No sale ningún error: el dibujo sale mal. Por eso conviene tener claro qué número corresponde a cada dato.
 :::
 
 :::raylib silknet
-Esto es la puerta A, escrita en C#. Línea por línea:
+Esta es la entrada de Vertex, escrita en C#. Línea por línea:
 
 - **`public struct Vertice`**: un vértice es un paquete de datos, y en C# un paquete de datos es un `struct`. El nombre `Vertice` lo elegí yo. Puedes ponerle el que quieras.
-- **`[location(0)] public vec2 Posicion;`**: "en el casillero 0 de esta puerta viajan dos `float`, y yo los voy a llamar `Posicion`".
-- **`[location(1)] public vec2 Uv;`**: "en el casillero 1 viajan otros dos `float`, y los voy a llamar `Uv`".
+- **`[location(0)] public vec2 Posicion;`**: "el dato número 0 de la entrada son dos `float`, y yo los voy a llamar `Posicion`".
+- **`[location(1)] public vec2 Uv;`**: "el dato número 1 son otros dos `float`, y los voy a llamar `Uv`".
 
 `[location]` sale de `using YotsubaShader.GlslSyntax;`, por eso está ese `using` arriba.
 
-Compáralo con el dibujo de las puertas: en la puerta A hay un casillero 0 con `Posicion` y un casillero 1 con `Uv`. Es exactamente lo que acabas de escribir.
+Compáralo con el diagrama: en la entrada, el número 0 es `Posicion` y el número 1 es `Uv`. Es exactamente lo que acabas de escribir.
 
 Tres preguntas que es normal hacerse aquí:
 
-**¿Quién llena esos casilleros?** Tu juego. Cuando llegues a tu Game Engine vas a escribir las cuatro esquinas con su posición y su `Uv`, y vas a decirle que la posición va en el casillero 0 y el `Uv` en el 1. Aquí, en el shader, solo declaras qué esperas recibir.
+**¿Quién envía esos datos?** Tu juego. Cuando llegues a tu Game Engine vas a escribir las cuatro esquinas con su posición y su `Uv`, y vas a indicar que la posición es el número 0 y el `Uv` el número 1. Aquí, en el shader, solo declaras qué esperas recibir.
 
-**¿Importan los nombres `Posicion` y `Uv`?** A la GPU no. Ella solo ve el número del casillero y el tipo. Los nombres son para ti, para que el código se pueda leer.
+**¿Importan los nombres `Posicion` y `Uv`?** A la GPU no. Ella solo usa el número y el tipo. Los nombres sirven para que tú puedas leer el código.
 
-**¿Qué pasa si me equivoco de número?** Que el shader lee el dato que no es. Si aquí pusieras `Uv` en el casillero 0, recibirías la posición creyendo que es el `Uv`. No sale ningún error: simplemente el dibujo sale mal. Por eso conviene tener claro qué va en cada casillero.
+**¿Qué pasa si me equivoco de número?** El shader lee otro dato. Si aquí pusieras `Uv` en el número 0, recibirías la posición y la tratarías como si fuera el `Uv`. No sale ningún error: el dibujo sale mal. Por eso conviene tener claro qué número corresponde a cada dato.
 :::
 
 :::godot
-Esto es la puerta A, escrita en C#. Son los datos de vértice de Godot, todos. Línea por línea:
+Esta es la entrada de Vertex, escrita en C#. Son todos los datos de vértice de Godot. Línea por línea:
 
 - **`public struct {{vertexType}}`**: un vértice es un paquete de datos, y en C# un paquete de datos es un `struct`. Este se llama `{{vertexType}}` y **es el mismo durante todo el tutorial**: lo escribes una vez y no lo vuelves a tocar.
 - **`public vec3 VERTEX;`**: la posición del vértice. Godot la llama `VERTEX`, así que tu campo se llama `VERTEX`. Igual con `NORMAL`, `TANGENT`, `BINORMAL`, `UV`, `UV2`, `COLOR`, `CUSTOM0` a `CUSTOM3`, `BONE_INDICES`, `BONE_WEIGHTS` y `POINT_SIZE`: los nombres de Godot, con las mayúsculas de Godot.
-- **`[location(0)]`, `[location(1)]`...**: la sintaxis pide un número en cada campo, así que el número está. Pero en la puerta A el plugin no lo usa: lee el **nombre**.
+- **`[location(0)]`, `[location(1)]`...**: la sintaxis exige un número en cada campo, por eso está. En la entrada de Vertex el plugin no lo usa: identifica cada dato por su **nombre**.
 
 Así se ve el archivo en la pestaña Yotsuba de Godot:
 
@@ -254,16 +258,24 @@ En los shaders del tutorial solo vas a usar `VERTEX` (la posición) y `UV`. Los 
 
 Tres preguntas que es normal hacerse aquí:
 
-**¿Quién llena esos campos?** Godot. Cada malla lleva sus datos de vértice, y el motor le entrega cada vértice a tu shader con esos nombres. Lo único que hay que tener presente es que la malla debe llevar lo que pides: el visor del capítulo siguiente le da al rectángulo normales y tangentes porque tu struct las pide.
+**¿Quién envía esos datos?** Godot. Cada malla lleva sus datos de vértice, y el motor le entrega cada vértice a tu shader con esos nombres. Solo hay que tener presente que la malla debe tener lo que pides: el visor del capítulo siguiente le da al rectángulo normales y tangentes porque tu struct las declara.
 
 **¿Importan los nombres?** Aquí sí, y mucho. Son la forma en que Godot y tu shader se entienden. Si escribes `Position` en lugar de `VERTEX`, el compilador no sabe qué dato quieres y te lo dice.
 
 **¿Tengo que declarar los 14?** No, pero el tutorial lo hace, para que el struct sea siempre el mismo y nadie se pierda.
 :::
 
+:::unity
+Así se ve el archivo en Rider:
+
+![Pantalla.cs abierto en Rider con los structs Vertice, Pixel y PixelIn](../../assets/get-started/unity/rider-pantalla.jpg)
+
+El plugin de Unity convierte cada `[location(n)]` en el canal UV número `n` de la malla. El visor del [capítulo del visor](visor.md) escribe la posición en el canal 0 y la `Uv` en el canal 1.
+:::
+
 > [!SCENE] doorB
 
-### La puerta B: lo que Vertex le deja pasar a Fragment
+### El paso: lo que Vertex le pasa a Fragment
 
 Añade el segundo `struct` debajo del primero. El archivo completo queda así:
 
@@ -382,10 +394,10 @@ public struct PixelIn
 }
 ```
 
-`Pixel` es la puerta B vista desde Vertex. Tiene los dos tipos de datos que salen de Vertex, el especial y los tuyos:
+`Pixel` contiene lo que sale de Vertex. Tiene dos clases de datos, la posición final y los tuyos:
 
-- **`[gl_Position] public vec4 Posicion;`** es el dato especial, el de la estrella. `[gl_Position]` le dice a la GPU: "esta es la posición final del vértice, quédatela". Por eso no lleva número. Y es un `vec4` porque la posición final tiene cuatro números.
-- **`[location(0)] public vec2 Uv;`** es un dato tuyo: "en el casillero 0 de esta puerta viaja el `Uv`".
+- **`[gl_Position] public vec4 Posicion;`** es la posición final del vértice. `[gl_Position]` le indica a la GPU que use este dato para colocar el vértice, por eso no lleva número. Es un `vec4` porque la posición final tiene cuatro números.
+- **`[location(0)] public vec2 Uv;`** es un dato tuyo: "el dato número 0 del paso es el `Uv`".
 
 > [!NOTE]
 > El nombre `gl_Position` puede parecer raro. Viene de GLSL, el lenguaje de shaders de OpenGL, donde ese dato especial se llama exactamente así. Como en este tutorial usamos el estilo GLSL, los nombres son los mismos.
@@ -394,51 +406,51 @@ public struct PixelIn
 
 ### "Un momento: ¿otra vez `location(0)`?"
 
-Sí. Y es el momento de mirarlo bien, porque es justo la confusión de la que te avisé.
+Sí. Conviene verlo con calma, porque es la confusión mencionada antes.
 
-:::xna
-En `{{vertexType}}`, el casillero 0 es la posición. En `Pixel`, el casillero 0 es el `Uv`. No chocan, porque son dos puertas distintas, y cada puerta cuenta desde 0 por su cuenta:
+:::xna unity
+En `{{vertexType}}`, el número 0 es la posición. En `Pixel`, el número 0 es el `Uv`. No hay conflicto, porque son dos conexiones distintas y cada una numera desde 0:
 
-| | Casillero 0 | Casillero 1 |
+| | Número 0 | Número 1 |
 | --- | --- | --- |
-| `{{vertexType}}` (puerta A) | `{{pos}}` | `{{uv}}` |
-| `Pixel` (puerta B) | `Uv` | no hay |
+| `{{vertexType}}` (entrada) | `{{pos}}` | `{{uv}}` |
+| `Pixel` (paso) | `Uv` | no hay |
 
-El `Uv` entró por el casillero 1 de la puerta A y sale por el casillero 0 de la puerta B. No pasa nada: el número solo vale dentro de su puerta.
+El `Uv` llega como número 1 en la entrada y sale como número 0 en el paso. Es correcto: cada número solo vale dentro de su conexión.
 :::
 
 :::raylib silknet
-En `{{vertexType}}`, el casillero 0 es la posición. En `Pixel`, el casillero 0 es el `Uv`. No chocan, porque son dos puertas distintas, y cada puerta cuenta desde 0 por su cuenta:
+En `{{vertexType}}`, el número 0 es la posición. En `Pixel`, el número 0 es el `Uv`. No hay conflicto, porque son dos conexiones distintas y cada una numera desde 0:
 
-| | Casillero 0 | Casillero 1 |
+| | Número 0 | Número 1 |
 | --- | --- | --- |
-| `{{vertexType}}` (puerta A) | `{{pos}}` | `{{uv}}` |
-| `Pixel` (puerta B) | `Uv` | no hay |
+| `{{vertexType}}` (entrada) | `{{pos}}` | `{{uv}}` |
+| `Pixel` (paso) | `Uv` | no hay |
 
-El `Uv` entró por el casillero 1 de la puerta A y sale por el casillero 0 de la puerta B. No pasa nada: el número solo vale dentro de su puerta.
+El `Uv` llega como número 1 en la entrada y sale como número 0 en el paso. Es correcto: cada número solo vale dentro de su conexión.
 :::
 
 :::godot
-En la ruta Godot la puerta A no la numeras tú: sus campos se encuentran por **nombre** (`VERTEX`, `UV`...), como acabas de ver. La puerta B (`Pixel`) es la que sí usa números de casillero: su `Uv` viaja por el casillero 0, y ese es el número que `PixelIn` tiene que repetir.
+En la ruta Godot la entrada no la numeras tú: sus campos se identifican por **nombre** (`VERTEX`, `UV`...), como acabas de ver. El paso (`Pixel`) sí usa números: su `Uv` es el número 0, y ese es el número que `PixelIn` tiene que repetir.
 :::
 
-¿Y por qué en `Pixel` el `Uv` no es el casillero 1, para que quede igual? Podrías ponerlo en el 1 y funcionaría. Pero en la puerta B la posición no ocupa casillero, así que el primero que queda libre es el 0. Lo normal es numerar desde 0 sin dejar huecos.
+¿Y por qué en `Pixel` el `Uv` no es el número 1, para que quede igual? Podrías usar el 1 y funcionaría. Pero en el paso la posición no lleva número, así que el primero libre es el 0. Lo habitual es numerar desde 0 sin saltar ninguno.
 
 > [!SCENE] pixel
 
 ### ¿Por qué se llama `Pixel`?
 
-Porque es lo que le llega a cada píxel. La función Vertex lo llena tres veces, una por vértice, la GPU lo reparte, y la función Fragment lo recibe una vez por píxel, ya mezclado.
+Porque es lo que recibe cada píxel. La función Vertex lo rellena tres veces, una por vértice, la GPU interpola esos valores, y la función Fragment lo recibe una vez por píxel.
 
 Fragment no recibe el `Pixel` completo. La posición final sirve para que la GPU coloque el triángulo, y una función Fragment no la necesita (en GLSL, `gl_Position` ni siquiera existe en esa etapa, y el compilador te avisa si lo intentas). Por eso el archivo tiene un segundo `struct`, `PixelIn`, con solo los datos tuyos: lo que recibe Fragment.
 
-Los dos lados de la puerta B tienen que coincidir: el mismo número de `location` y el mismo tipo. Aquí `Uv` es `location(0)` y `vec2` en los dos. Si un lado dijera `vec3`, o el casillero 1, el shader no compilaría.
+Los dos extremos del paso tienen que coincidir: el mismo número de `location` y el mismo tipo. Aquí `Uv` es `location(0)` y `vec2` en los dos. Si en uno dijera `vec3`, o `location(1)`, el shader no compilaría.
 
 > [!SCENE] vertexfn
 
 ## Segundo archivo: las dos funciones
 
-Quedan las decisiones 3, 4 y 5: las dos funciones y la puerta C. Van juntas en una clase. Primero te las enseño por separado, y después el archivo completo para que lo copies.
+Quedan las decisiones 3, 4 y 5: las dos funciones y la salida. Van juntas en una clase. Primero te las enseño por separado, y después el archivo completo para que lo copies.
 
 ### La función Vertex
 
@@ -456,9 +468,9 @@ public Pixel Vertex({{vertexType}} vertice)
 Empieza por la primera línea y la firma, que ya lo dicen casi todo:
 
 - **`[ShaderStage(Stage.Vertex)]`** es lo que convierte a este método en la etapa Vertex. Sin ese atributo sería un método cualquiera y la GPU no lo llamaría nunca.
-- **`({{vertexType}} vertice)`**: lo que recibe. Es la puerta A: un vértice, con su `{{pos}}` y su `{{uv}}`. Recuerda que es **uno solo**. La GPU llama al método cuatro veces, una por esquina.
-- **`public Pixel`**: lo que devuelve. Es la puerta B.
-- **El nombre `Vertex`** es libre. Podría llamarse `ColocarEsquina`. Lo que manda es el atributo.
+- **`({{vertexType}} vertice)`**: lo que recibe. Es la entrada: un vértice, con su `{{pos}}` y su `{{uv}}`. Recuerda que es **uno solo**. La GPU llama al método cuatro veces, una por esquina.
+- **`public Pixel`**: lo que devuelve. Es el paso.
+- **El nombre `Vertex`** es libre. Podría llamarse `ColocarEsquina`. Lo que determina la etapa es el atributo.
 
 Y el cuerpo hace los dos trabajos de la etapa Vertex:
 
@@ -470,19 +482,19 @@ pixel.Posicion = new vec4(vertice.{{pos}}.X, vertice.{{pos}}.Y, 0f, 1f);
 
 Aquí no queremos mover nada, así que la posición final es la misma que llegó. Lo único que cambia es que llegó con dos números y hay que entregarla con cuatro. Por eso tomamos la `X` y la `Y` que llegaron y rellenamos con `0f` y `1f`, que son la profundidad y la perspectiva de las que hablamos.
 
-**Trabajo 2, dejar pasar lo que Fragment va a necesitar:**
+**Trabajo 2, pasar los datos que Fragment va a necesitar:**
 
 ```csharp
 pixel.Uv = vertice.{{uv}};
 ```
 
-Copiamos el `Uv` tal cual. Si no lo hicieras, a la función Fragment no le llegaría nada con qué saber dónde está cada píxel.
+Copiamos el `Uv` sin cambios. Si no lo hicieras, la función Fragment no recibiría ningún dato para saber dónde está cada píxel.
 
-`Pixel pixel;` al principio y `return pixel;` al final funcionan como el `vec4 v;` vacío de la nota sobre vectores: declaras el `struct` vacío, le llenas los dos campos y lo devuelves. Aquí sí lo necesitas, porque no hay un constructor que arme un `struct` tuyo.
+`Pixel pixel;` al principio y `return pixel;` al final funcionan como el `vec4 v;` vacío de la nota sobre vectores: declaras el `struct` vacío, asignas sus dos campos y lo devuelves. Aquí es necesario, porque tu `struct` no tiene un constructor.
 
 > [!SCENE] fragfn
 
-### La función Fragment y la puerta C
+### La función Fragment y la salida
 
 ```csharp
 [ShaderStage(Stage.Fragment)]
@@ -494,27 +506,27 @@ public vec4 Fragment(PixelIn pixel)
 ```
 
 - **`[ShaderStage(Stage.Fragment)]`** convierte a este método en la etapa Fragment.
-- **`(PixelIn pixel)`**: lo que recibe. Es el otro lado de la puerta B: solo tus datos, sin la posición. Pero ojo con lo que aprendiste del reparto: este `pixel` no es ninguno de los cuatro que devolvió `Vertex`. Es una mezcla de ellos, distinta para cada píxel.
+- **`(PixelIn pixel)`**: lo que recibe. Es el otro extremo del paso: solo tus datos, sin la posición. Recuerda la interpolación: este `pixel` no es ninguno de los que devolvió `Vertex`, sino un valor calculado a partir de ellos, distinto para cada píxel.
 - **`public vec4`**: lo que devuelve. Un color, o sea, cuatro números.
-- **`[return: location(0)]`** es la puerta C: "el color que devuelvo va al casillero 0". Y el casillero 0 de la puerta C es la pantalla.
+- **`[return: location(0)]`** es la salida: "el color que devuelvo es el número 0". El número 0 de la salida es la pantalla.
 
-Si nunca habías visto `[return: ...]`, es C# normal. Los atributos se ponen encima de lo que describen: encima de un campo, de un método, de una clase. Pero lo que un método devuelve no tiene un sitio propio donde poner nada encima, así que C# te deja escribir `return:` delante para decir "este atributo no es para el método, es para lo que devuelve".
+Si nunca habías visto `[return: ...]`, es C# normal. Los atributos se escriben encima de lo que describen: un campo, un método, una clase. El valor que devuelve un método no tiene una línea propia, así que C# permite escribir `return:` para indicar que el atributo se aplica al valor devuelto y no al método.
 
 Por ahora el cuerpo hace lo más simple posible. Devuelve siempre `new vec4(1f, 0f, 0f, 1f)`, que es rojo: todo el rojo, nada de verde, nada de azul, y opacidad completa. Ni siquiera usa el `pixel` que recibe. Así que toda la pantalla va a quedar roja.
 
 > [!SCENE] zeros
 
-### Los tres ceros
+### Los tres `location(0)`
 
-Ya escribiste las tres puertas, y en las tres hay un `location(0)`. Ahora puedes leerlos sin confundirte:
+Ya escribiste las tres conexiones, y en las tres hay un `location(0)`. Cada uno se refiere a un dato distinto:
 
-| Dónde lo escribiste | Qué puerta es | Qué viaja en su casillero 0 |
+| Dónde lo escribiste | Qué conexión es | Qué dato es el número 0 |
 | --- | --- | --- |
-| `[location(0)]` en `{{vertexType}}` | A: del juego a Vertex | La posición del vértice. |
-| `[location(0)]` en `Pixel` y en `PixelIn` | B: de Vertex a Fragment | El `Uv`. |
-| `[return: location(0)]` en `Fragment` | C: de Fragment a la pantalla | El color del píxel. |
+| `[location(0)]` en `{{vertexType}}` | Entrada: del juego a Vertex | La posición del vértice. |
+| `[location(0)]` en `Pixel` y en `PixelIn` | Paso: de Vertex a Fragment | El `Uv`. |
+| `[return: location(0)]` en `Fragment` | Salida: de Fragment a la pantalla | El color del píxel. |
 
-Tres ceros, tres puertas, tres cosas distintas.
+Tres veces el 0, en tres conexiones, con tres datos distintos.
 
 > [!SCENE] file
 
@@ -524,6 +536,10 @@ Crea `Degradado.cs` con las dos funciones dentro de una clase:
 
 :::godot
 En la pestaña Yotsuba otra vez: **New file**, `Degradado.cs`, pega y guarda. Si escribiste algo mal, el error sale subrayado y en la lista de debajo del editor.
+:::
+
+:::unity
+En Rider, crea `Degradado.cs` de la misma forma, pega el código y guarda. Si hay un error, Rider lo subraya en la línea correspondiente.
 :::
 
 ```csharp style=glsl title="MisShaders/Degradado.cs"
@@ -755,6 +771,24 @@ Borra la línea antes de seguir.
 
 Aquí sale como **warning** y no como error, porque Vulkan y OpenGL 3.3 sí tienen `double` en algunas GPUs (es opcional): el analizador solo marca error cuando una API declarada **no puede** tener lo que usas.
 :::
+
+:::unity
+**Unity** compila tu shader para la API gráfica de cada plataforma, así que declaras las que vas a usar: `Target.DirectX_11` (Windows), `Target.Metal_2` (macOS e iOS) y `Target.Vulkan_13` (Linux y Android). Mira [Unity](../engines/unity-reference.md).
+
+Pruébalo. En `Fragment`, escribe esta línea antes del `return`:
+
+```csharp
+double verde = 0.25 + 0.6 * pixel.Uv.Y;
+```
+
+Al compilar con `yotsuba compile`, el análisis detiene el shader con este error (en la terminal es una sola línea):
+
+```text
+error YS0701: 'double' no está disponible en todas las APIs gráficas: Vulkan 1.3: opcional (shaderFloat64); Direct3D 11: opcional (D3D11_FEATURE_DOUBLES); Metal 2: MSL no tiene double. Afecta a: Vulkan 1.3, Direct3D 11, Metal 2.
+```
+
+Borra la línea antes de seguir.
+:::
 :::raylib
 **raylib-cs** dibuja con OpenGL 3.3, y el tutorial compila tu shader a GLSL 330 para que coincida. Así que la API gráfica a declarar es una: `Target.OpenGL_33`. Lo que OpenGL 3.3 no tenga, se te avisa antes de ejecutar. Mira [raylib-cs](../engines/raylib-reference.md).
 
@@ -809,7 +843,7 @@ yotsuba add MisShaders/MisShaders.csproj --target spirv
 La primera vez tarda un poco, porque también se compila el propio compilador. Al terminar verás algo así:
 
 ```text
-Archivo generado: /ruta/a/Tutorial/MisShaders/YotsubaShader.g.cs
+Generated file: /ruta/a/Tutorial/MisShaders/YotsubaShader.g.cs
 ```
 
 Abre la carpeta `MisShaders`. Hay un archivo nuevo que tú no escribiste: `YotsubaShader.g.cs`.
@@ -882,14 +916,14 @@ Míralo con calma, porque ahí está todo lo que escribiste, traducido a otro le
 - Tu `new vec4(...)` también está, escrito como `vec4(...)`, el constructor de GLSL. No tuviste que escribir un ayudante para eso: el compilador traduce el constructor del vector.
 - Tu método `Fragment` es el `main()` del final.
 
-Y tus puertas también están ahí. Mira estas dos líneas:
+Las conexiones también están. Mira estas dos líneas:
 
 ```glsl
 layout(location = 0) in vec2 pixel_Uv;
 layout(location = 0) out vec4 _return;
 ```
 
-La primera dice `in`, que es "entra": es el `Uv` que llega por el casillero 0 de la puerta B. La segunda dice `out`, que es "sale": es el color que se va por el casillero 0 de la puerta C. Dos ceros, uno de entrada y otro de salida, y GLSL los distingue igual que tú: por la puerta.
+La primera dice `in` (entrada): es el `Uv` que llega con el número 0. La segunda dice `out` (salida): es el color que sale con el número 0. Los dos tienen el número 0, y GLSL los distingue porque uno es de entrada y otro de salida.
 
 Ese texto es un shader de GLSL de verdad. Si se lo das a OpenGL, pinta la pantalla de rojo.
 
@@ -920,11 +954,11 @@ void main()
 }
 ```
 
-Aquí se ven las puertas A y B enteras:
+Aquí se ven completos la entrada y el paso:
 
-- Las dos líneas con `in` son la puerta A: la posición en el casillero 0 y el `Uv` en el 1.
-- La línea con `out` es la puerta B: el `Uv` saliendo por el casillero 0.
-- Y la posición final no tiene `layout` ni número. Aparece al final como `gl_Position = pixel.Posicion;`. Es el dato especial, el que se queda la GPU.
+- Las dos líneas con `in` son la entrada: la posición en el número 0 y el `Uv` en el 1.
+- La línea con `out` es el paso: el `Uv` sale con el número 0.
+- La posición final no tiene `layout` ni número. Aparece al final como `gl_Position = pixel.Posicion;`. Es el dato que usa la GPU.
 
 Vuelve a dejar `Stage.Fragment` antes de seguir.
 
@@ -932,9 +966,9 @@ Vuelve a dejar `Stage.Fragment` antes de seguir.
 
 ## Ahora sí, el degradado
 
-Una pantalla roja no es muy emocionante. Para hacer un degradado, el color tiene que ser distinto en cada píxel. ¿Y qué tiene de distinto un píxel respecto a otro? Su `Uv`.
+Para hacer un degradado, el color tiene que ser distinto en cada píxel. ¿Qué dato es distinto en cada píxel? Su `Uv`.
 
-Recuerda que el `Uv` solo existe en las cuatro esquinas, pero la función Fragment se ejecuta para todos los píxeles, también los del medio. Es el reparto otra vez: la GPU le da a cada píxel la mezcla que le toca.
+Recuerda que el `Uv` solo se define en las cuatro esquinas, pero la función Fragment se ejecuta para todos los píxeles, también los del interior. La GPU interpola el valor para cada uno.
 
 Así que dentro de `Fragment`, `pixel.Uv.Y` vale `0` en los píxeles de arriba, `1` en los de abajo, y va subiendo poco a poco entre medias. Eso es justo lo que necesita un degradado.
 
@@ -1195,12 +1229,12 @@ Por eso el siguiente capítulo te hace una ventana pequeña, un **visor**, que d
 ## Lo que aprendiste
 
 - Un shader en C# son unos `struct` y una clase con dos métodos.
-- La puerta A es un `struct` con `[location(n)]` en cada campo: lo que tu juego manda por cada vértice.
-- La puerta B es otro `struct`: la posición final marcada con `[gl_Position]`, y tus datos con `[location(n)]`.
-- La puerta C es `[return: location(0)]` encima del método Fragment.
-- Cada puerta cuenta sus casilleros desde 0. Por eso hay tres `location(0)` y no chocan.
-- Cada etapa es un método marcado con `[ShaderStage]`. Vertex devuelve la posición y deja pasar datos; Fragment devuelve el color, un `vec4` con valores de `0` a `1`.
-- Lo que devuelve Vertex le llega a Fragment repartido entre los píxeles. Por eso `Uv` es distinto en cada uno.
+- La entrada es un `struct` con `[location(n)]` en cada campo: lo que tu juego envía por cada vértice.
+- El paso es otro `struct`: la posición final marcada con `[gl_Position]`, y tus datos con `[location(n)]`.
+- La salida es `[return: location(0)]` encima del método Fragment.
+- Cada conexión numera sus datos desde 0. Por eso hay tres `location(0)` sin conflicto.
+- Cada etapa es un método marcado con `[ShaderStage]`. Vertex devuelve la posición y pasa datos; Fragment devuelve el color, un `vec4` con valores de `0` a `1`.
+- La GPU interpola lo que devuelve Vertex antes de entregarlo a Fragment. Por eso `Uv` es distinto en cada píxel.
 - El comando `add` compila tus shaders y añade `YotsubaShader.g.cs` a tu proyecto. Desde ahí, `new Degradado().ToGlsl(...)` y sus hermanos te dan el shader compilado.
 
 Siguiente: [Tu ventana para ver shaders](visor.md).

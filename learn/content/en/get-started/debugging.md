@@ -35,7 +35,7 @@ return new vec4(1f, 0f, 0f, 1f);
 
 If the window comes out red, your shader runs, the rectangle is drawn and the GPU works. The problem is in your math, which comes after that line. If it does **not** come out red, the problem is deeper: look at the table below.
 
-This trick works because it takes doubts away. When you do not know where the fault is, the first thing is to know where it is **not**.
+This technique serves to rule out causes. When you do not know where the fault is, the first thing is to know where it is **not**.
 
 > [!SCENE] t2
 
@@ -67,7 +67,7 @@ Two things to remember when you interpret what you see:
 
 > [!SCENE] t3
 
-## Technique 3: split and cut
+## Technique 3: split the shader in half
 
 If your shader has many lines, you do not know which one fails. Put a solid-color `return` **halfway through**, and see whether it looks right:
 
@@ -81,7 +81,7 @@ float c = 1f - b;
 return new vec4(c, c, c, 1f);
 ```
 
-If `b` looks right, the problem is after. If it looks wrong, it is before. Move the `return` up or down until you corner the problem, like looking up a word in a dictionary.
+If `b` looks right, the problem is after. If it looks wrong, it is before. Move the `return` up or down and repeat until you find the line that fails.
 
 C# will warn you that there is "unreachable code" below the `return`. It is only a warning, and in this case it is exactly what we want.
 
@@ -115,6 +115,18 @@ In Godot there are a few more cases:
 | A shader with a texture draws black | The viewer has no image in **Photo**. | Drag the image to the **Photo** property of the `Viewer` node. |
 :::
 
+:::unity
+In Unity there are a few more cases:
+
+| What you see | Likely cause | What to do |
+| --- | --- | --- |
+| The Game view is **black** and the Console says `There is no shader` | The shader was not compiled or the name is misspelled. | Run `yotsuba compile` and check the capital letters in **Shader Name**. |
+| Unity shows the previous version of the shader | You compiled and Unity has not imported the file yet. | Click the Unity window, or use **Assets → Refresh**. |
+| The rectangle is magenta | Unity could not compile the `.shader`. | Select the file in `Assets/Shaders` and read the error in the Inspector. |
+| Nothing is drawn and there are no errors | The project uses URP or HDRP. | Use a project made with the **3D (Built-In Render Pipeline)** template. |
+| A textured shader is black | The **Photo** field is empty. | Drag the image onto the **Photo** field of the `Viewer` object. |
+:::
+
 :::raylib silknet
 In {{engine}} there are a few more cases:
 
@@ -136,10 +148,9 @@ In {{engine}} there are a few more cases:
 | Error | What happened | Solution |
 |---|---|---|
 | `CS0664` (`Literal of type double...`) | You wrote `0.5` instead of `0.5f`. | Add the `f`. |
-| `CS0019` (`Operator '+' cannot be applied...`) | You added two `vec4` or multiplied a `vec2` by a number with `+` or `*`. | Vectors have no operators yet. Operate field by field, or write your own function (below). |
+| `CS0019` (`Operator '+' cannot be applied...`) | You combined two vectors of different sizes, such as a `vec2` and a `vec3`. | Use vectors of the same size, or build the one you need: `new vec3(uv, 0f)`. |
 | `CS0165` (`Use of unassigned local variable`) | You declared a `struct` and did not fill in all its fields. | Assign every field before using it. |
 | `CS1503` (`Argument 2: cannot convert from 'float' to 'vec3'`) | You gave a vector a number of values that none of its forms accepts, such as `new vec4(1f, 0f)`. | Give it all its values (`new vec4(1f, 0f, 0f, 1f)`), a single one (`new vec4(0.5f)`), or a smaller vector plus the rest (`new vec4(color, 1f)`). |
-| `... no hay código disponible para compilarlo en GPU` | You called `Math.Sqrt`, `Math.Sin` or similar. | They do not exist in Yotsuba Shader yet. Write them yourself or wait for the planned chapters. |
 | `CS0234` after renaming a class | `YotsubaShader.g.cs` names a class that no longer exists. | Delete it and run `add` again. |
 
 > [!SCENE] faq
@@ -148,26 +159,13 @@ In {{engine}} there are a few more cases:
 
 > [!SCENE] q_plus
 
-### Why can I not add two vectors with `+`?
+### Can I add two vectors with `+`?
 
-In GLSL or HLSL you can, because vectors are part of the language. Here `vec3` is a C# `struct`, and C# does not know what it means to add two structs, unless someone teaches it. Meanwhile, you have two options. The most direct is to operate field by field:
-
-```csharp
-vec3 sum = new vec3(a.X + b.X, a.Y + b.Y, a.Z + b.Z);
-```
-
-And if you do it often, write a function once and use it forever:
+Yes. The types `vec2`, `vec3` and `vec4` have the operators `+`, `-`, `*` and `/`, as in GLSL or HLSL. The operation is done component by component:
 
 ```csharp
-public static vec3 Add(vec3 a, vec3 b)
-{
-    return new vec3(a.X + b.X, a.Y + b.Y, a.Z + b.Z);
-}
-
-public static vec3 Scale(vec3 a, float k)
-{
-    return new vec3(a.X * k, a.Y * k, a.Z * k);
-}
+vec3 sum = a + b;             // (a.X + b.X, a.Y + b.Y, a.Z + b.Z)
+vec3 twice = a * 2f;          // every component times 2
 ```
 
 With them, mixing two lights looks like this:
@@ -175,9 +173,11 @@ With them, mixing two lights looks like this:
 ```csharp
 vec3 red = new vec3(1f, 0f, 0f);
 vec3 green = new vec3(0f, 1f, 0f);
-vec3 blend = Add(Scale(red, pixel.Uv.X), Scale(green, pixel.Uv.Y));
-return new vec4(blend.X, blend.Y, blend.Z, 1f);
+vec3 blend = red * pixel.Uv.X + green * pixel.Uv.Y;
+return new vec4(blend, 1f);
 ```
+
+In the tutorial you will see many operations written component by component. They are correct too: they do the same and show each calculation.
 
 > [!SCENE] q_f
 
@@ -195,9 +195,9 @@ It is the most repeated question in shader forums, and the confusion is logical:
 |---|---|---|---|
 | **Vertex data** | The list of vertices the game sends | One per vertex | `[location(0)] public vec2 Position;` in `Corner` |
 | **Uniform** | The program, before drawing | **Just one** for the whole draw | `[uniform, layout(0, 0)] public Context Data;` |
-| **Spread-out data** | The GPU, between `Vertex` and `Fragment` | A different one **per pixel** | `[location(0)] public vec2 Uv;` in `Pixel` |
+| **Interpolated data** | The GPU, between `Vertex` and `Fragment` | A different one **per pixel** | `[location(0)] public vec2 Uv;` in `Pixel` |
 
-The rule for deciding where to put a piece of data: does it change from one vertex to another? It goes in the vertex. Is it the same for the whole draw (the time, the size, a chosen color)? It is a uniform. Do you want `Fragment` to receive it smoothly spread out? It is passed from `Vertex` to `Fragment` through a door, as you did with the `Uv`.
+The rule for deciding where to put a piece of data: does it change from one vertex to another? It goes in the vertex. Is it the same for the whole draw (the time, the size, a chosen color)? It is a uniform. Do you want `Fragment` to receive it interpolated? Pass it from `Vertex` to `Fragment`, as you did with the `Uv`.
 
 > [!SCENE] q_neigh
 
@@ -227,7 +227,7 @@ First make sure it works. Speed is measured, not guessed. As a guide: loops with
 
 > [!SCENE] q_tool
 
-### I want a real tool for debugging
+### I want a real debugger
 
 There are graphics debuggers, like **RenderDoc**, that let you freeze a frame and look at what the GPU received and drew. They are useful when the problem is in the data, not in the math. For what you do in this tutorial you do not need them yet.
 
@@ -237,7 +237,7 @@ There are graphics debuggers, like **RenderDoc**, that let you freeze a frame an
 
 - In a shader you cannot print: **you paint the value** to see it.
 - A solid color at the start of `Fragment` tells you whether the problem is in your math or somewhere else.
-- Split and cut: a `return` halfway tells you whether the fault is before or after.
+- Split the shader: a `return` halfway tells you whether the fault is before or after.
 - To see values outside `0`-`1`, scale them.
 - Most compilation errors have a known cause and a quick solution.
 

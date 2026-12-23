@@ -81,7 +81,7 @@ const T = {
     indexTitle: 'Diagnostics',
     indexSummary: 'Every error and warning of the analyzer, by validation target: what each graphics API rejects and why.',
     indexIntro:
-      'The analyzer checks your shader **while you type**, in the editor and in the build, with the same rules the compiler uses: a shader without errors compiles. ' +
+      'The analyzer checks your shader **while you type**, in the editor and in the build, with the same rules the compiler uses: a shader without errors compiles. ' + 'The analyzer is the `YotsubaShader.IDE.Analyzer` package: add it with `dotnet add package`. ' +
       'Each diagnostic has an id (`YS` and four digits), a severity and a message.',
     indexSev:
       '- **Error**: the shader would not compile for the GPU, or a graphics API you declared with `[ShaderTargets]` does not have what the shader uses.\n' +
@@ -147,7 +147,7 @@ const T = {
     indexTitle: 'Diagnósticos',
     indexSummary: 'Todos los errores y avisos del analizador, por target de validación: qué rechaza cada API gráfica y por qué.',
     indexIntro:
-      'El analizador revisa tu shader **mientras escribes**, en el editor y en el build, con las mismas reglas que usa el compilador: un shader sin errores compila. ' +
+      'El analizador revisa tu shader **mientras escribes**, en el editor y en el build, con las mismas reglas que usa el compilador: un shader sin errores compila. ' + 'El analizador es el paquete `YotsubaShader.IDE.Analyzer`: añádelo con `dotnet add package`. ' +
       'Cada diagnóstico tiene un id (`YS` y cuatro dígitos), una severidad y un mensaje.',
     indexSev:
       '- **Error**: el shader no compilaría para la GPU, o una API gráfica que declaraste con `[ShaderTargets]` no tiene lo que el shader usa.\n' +

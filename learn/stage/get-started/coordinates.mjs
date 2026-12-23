@@ -74,7 +74,7 @@ export default [
   /* Step 1: Uv.X painted as red: black on the left, red on the right */
   {
     id: 'uvcolor',
-    beats: { using: L('Here we are using', 'Aquí estamos usando'), black: L('Black on the left', 'Negro a la izquierda'), zero: L('at the left edge', 'en el borde izquierdo'), one: L('at the right edge', 'en el derecho'), tool: L('the best tool', 'la mejor herramienta') },
+    beats: { using: L('Here we are using', 'Aquí estamos usando'), black: L('Black on the left', 'Negro a la izquierda'), zero: L('at the left edge', 'en el borde izquierdo'), one: L('at the right edge', 'en el derecho'), tool: L('the most useful technique', 'la técnica más útil') },
     items: [
       { k: 'kicker', text: L('Step 1 · Uv.X as red', 'Paso 1 · Uv.X como rojo') },
       { k: 'code', at: 'using', type: 'using+0.2', cps: 45, code: VEC('pixel.Uv.X, 0f, 0f') },
@@ -149,7 +149,7 @@ export default [
   /* Step 5: distance to the centre squared; a spot of light, but it comes out oval */
   {
     id: 'dist',
-    beats: { far: L('how far each pixel is', 'qué tan lejos está cada píxel'), read: L('Let us read the third line', 'Leamos la tercera línea'), grow: L('makes it grow faster', 'la hace crecer más rápido'), flip: L('flips it', 'le da la vuelta'), oval: L('an oval came out', 'salió un óvalo') },
+    beats: { far: L('how far each pixel is', 'qué tan lejos está cada píxel'), read: L('Let us read the third line', 'Leamos la tercera línea'), grow: L('makes it grow faster', 'la hace crecer más rápido'), flip: L('inverts the value', 'invierte el valor'), oval: L('an oval came out', 'salió un óvalo') },
     items: [
       { k: 'kicker', text: L('Step 5 · distance to the center', 'Paso 5 · distancia al centro') },
       win([{ modes: [{ at: 'far', frag: SH.ring }, { at: 'flip', frag: SH.oval }] }], 'far'),

@@ -105,7 +105,7 @@ export default [
   /* four waves in four directions, added: the plasma never repeats */
   {
     id: 'four',
-    beats: { boring: L('are boring', 'son aburridas'), sum: L('adding several waves', 'sumar varias ondas'), one: L('One by one', 'Una por una'), pace: L('at its own pace', 'a su ritmo') },
+    beats: { boring: L('stripes that move', 'franjas que se desplazan'), sum: L('adding several waves', 'sumar varias ondas'), one: L('One by one', 'Una por una'), pace: L('at its own pace', 'a su ritmo') },
     items: [
       { k: 'kicker', text: L('Four waves together', 'Cuatro ondas juntas') },
       tiles([
@@ -132,7 +132,7 @@ export default [
   /* what the compiler writes for a uniform: binding = slot; the group (set) only reaches the SPIR-V */
   {
     id: 'compile',
-    beats: { add: L('processes a shader with a uniform', 'procesa un shader con un uniform'), glsl: L('In GLSL they look like this', 'En GLSL quedan así'), binding: L('is the slot', 'es el casillero'), group: L('The other number, the group', 'El otro número, el grupo') },
+    beats: { add: L('processes a shader with a uniform', 'procesa un shader con un uniform'), glsl: L('In GLSL they look like this', 'En GLSL quedan así'), binding: L('it appears as', 'aparece como'), group: L('The other number, the group', 'El otro número, el grupo') },
     items: [
       { k: 'kicker', text: L('The uniform, compiled', 'El uniform, compilado') },
       { k: 'code', at: 'glsl', type: 'glsl+0.3', cps: 55, code: GLSL, hl: [{ at: 'binding', lines: [0] }], tags: [{ at: 'binding+0.3', line: 0, text: 'binding = 0' }, { at: 'group+0.3', line: 0, text: 'set → SPIR-V' }] },

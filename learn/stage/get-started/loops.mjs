@@ -137,7 +137,7 @@ export default [
   /* Step 5: an array: numbered slots; a bar chart with one lap per bar */
   {
     id: 'array',
-    beats: { arr: L('the array', 'el array'), five: L('five slots', 'cinco casilleros'), slot: L('slot number', 'el casillero número'), chart: L('a bar chart', 'un gráfico de barras'), change: L('Change the numbers in the list', 'Cambia los números de la lista') },
+    beats: { arr: L('the array', 'el array'), five: L('five', 'cinco'), slot: L('element number', 'el elemento número'), chart: L('a bar chart', 'un gráfico de barras'), change: L('Change the numbers in the list', 'Cambia los números de la lista') },
     items: [
       { k: 'kicker', text: 'array' },
       { k: 'code', at: 'arr', type: 'arr+0.3', cps: 45, code: ARRAY, hl: [{ at: 'five', until: 'slot', lines: [0] }, { at: 'slot', lines: [3] }] },

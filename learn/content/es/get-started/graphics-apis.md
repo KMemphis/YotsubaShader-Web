@@ -23,7 +23,7 @@ Tres palabras tienen aquí un significado fijo, porque suenan parecido:
 - **Formato de salida**: lo que le pides al compilador que escriba, con `--target` (`spirv`, `glsl`, `hlsl`...). **No** es lo mismo que las APIs gráficas de este capítulo: el formato de salida decide lo que se escribe, y las APIs gráficas deciden de qué avisa el analizador. El atributo que vas a usar se llama `[ShaderTargets]`, pero lista APIs gráficas, no formatos de salida.
 
 > [!NOTE]
-> Los atributos de este capítulo llegan con la versión 0.9.4 de los paquetes. `YotsubaShader.GlslSyntax` los trae consigo, así que no añades ningún paquete.
+> Los atributos de este capítulo llegan con la versión 0.9.4 de los paquetes, y `YotsubaShader.GlslSyntax` los trae consigo. El analizador es el paquete `YotsubaShader.IDE.Analyzer`, que añadiste al [preparar tu proyecto](setup.md).
 
 ## Paso 1: usa algo que no todas las APIs gráficas tienen
 
@@ -74,7 +74,7 @@ Dice cuatro cosas, en este orden:
 No le dijiste al analizador qué APIs gráficas te importan, así que comprobó contra **Vulkan 1.3**, la que se usa por defecto. Cuando no has dicho nada, un problema es solo una advertencia.
 
 > [!NOTE]
-> El mensaje sale en español porque tu editor o tu `dotnet` está en español. Con otro idioma sale en inglés; el código `YS0701` es el mismo.
+> El analizador muestra el mensaje en español cuando tu editor o tu `dotnet` está en español. Los comandos de `yotsuba` lo muestran en inglés. El código `YS0701` es el mismo.
 
 ## Paso 2: di en qué APIs gráficas debe funcionar el shader
 
@@ -192,15 +192,17 @@ yotsuba add MyShaders/MyShaders.csproj --target spirv
 el compilador imprime el error, se salta `Precise` y escribe los demás:
 
 ```text
-MyShaders.Precise: no se compiló.
+MyShaders.Precise: failed to compile.
 The shader has errors:
   Precise.cs(25,16): error YS0701: 'double' no está disponible en todas las
       APIs gráficas: Vulkan 1.3: opcional (shaderFloat64); WebGPU 1.0: no
       existe en WGSL. Afecta a: Vulkan 1.3, WebGPU 1.0.
-1 shader(s) con errores; se compilaron 5.
+1 shader(s) had errors; 5 compiled.
 ```
 
-Un shader que solo tiene advertencias se escribe. Con un `double` puede que veas también líneas como `Aviso: Precise.ToGlslEs(Fragment): FP64 not supported in ES profile.`: `add` siempre escribe los cinco formatos de [la CLI](cli.md), y OpenGL ES no tiene `double`, así que ese formato no se puede escribir para este shader. No detiene nada.
+Mientras `Precise` tenga errores, `dotnet build` y `dotnet run` también fallan, porque el analizador los informa. Corrígelo o borra `Precise.cs` antes de seguir con el tutorial.
+
+Un shader que solo tiene advertencias se escribe. Con un `double` puede que veas también líneas como `Warning: Precise.ToGlslEs(Fragment): FP64 not supported in ES profile.`: `add` siempre escribe los cinco formatos de [la CLI](cli.md), y OpenGL ES no tiene `double`, así que ese formato no se puede escribir para este shader. No detiene nada.
 
 :::godot
 ## Godot tiene sus propias reglas
@@ -218,6 +220,17 @@ Con `GameEngine.Godot` el analizador avisa de lo que Godot no puede hacer, como 
 ```text
 warning YS0710: 'Main' es un compute shader y Godot Shading Language no tiene
     compute (solo vertex y fragment). Afecta a: Godot.
+```
+:::
+
+:::unity
+## Unity y las APIs gráficas
+
+Unity compila el HLSL de tu `.shader` para la API gráfica de cada plataforma: Direct3D en Windows, Metal en macOS e iOS y Vulkan en Linux y Android. No hay un valor de `[ShaderEngines]` para Unity; basta con declarar en `[ShaderTargets]` las APIs de las plataformas en las que vas a publicar:
+
+```csharp
+[ShaderTargets(Target.DirectX_11 | Target.Metal_2 | Target.Vulkan_13)]
+public class Precise { /* ... */ }
 ```
 :::
 

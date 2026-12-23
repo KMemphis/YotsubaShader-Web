@@ -222,7 +222,7 @@ yotsuba add MisShaders/MisShaders.csproj --target msl
 ```
 
 ```text
-Archivo generado: /home/tu/Tutorial/MisShaders/YotsubaShader.g.cs
+Generated file: /home/tu/Tutorial/MisShaders/YotsubaShader.g.cs
 ```
 
 En el proyecto que dibuja, que referencia a `MisShaders`, pide cada stage por su nombre. El texto es el mismo que `compile` escribe en disco:

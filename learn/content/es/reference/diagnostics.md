@@ -4,7 +4,7 @@ summary: "Todos los errores y avisos del analizador, por target de validación: 
 order: 10
 ---
 
-El analizador revisa tu shader **mientras escribes**, en el editor y en el build, con las mismas reglas que usa el compilador: un shader sin errores compila. Cada diagnóstico tiene un id (`YS` y cuatro dígitos), una severidad y un mensaje.
+El analizador revisa tu shader **mientras escribes**, en el editor y en el build, con las mismas reglas que usa el compilador: un shader sin errores compila. Cada diagnóstico tiene un id (`YS` y cuatro dígitos), una severidad y un mensaje. El analizador es el paquete `YotsubaShader.IDE.Analyzer`: añádelo con `dotnet add package`.
 
 - **Error**: el shader no compilaría para la GPU, o una API gráfica que declaraste con `[ShaderTargets]` no tiene lo que el shader usa.
 - **Aviso**: compila, pero algo no está garantizado en todas partes (una característica opcional, un límite de hardware, un valor indefinido en algunas GPU).

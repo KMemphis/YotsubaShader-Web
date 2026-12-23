@@ -46,7 +46,7 @@ function shell({ lang, title, description, path, alt, body, bodyClass = '', sect
     .filter((l) => alt?.[l] !== undefined)
     .map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE.url}${alt[l]}">`)
     .join('');
-  const sectionLinks = SECTIONS.map(
+  const sectionLinks = SECTIONS.filter((s) => !s.hidden).map(
     (s) => `<a href="${url(lang, s.id)}"${section === s.id ? ' aria-current="page"' : ''}>${t.sections[s.id].short}</a>`,
   ).join('');
   const otherLangs = Object.keys(LANGS)
@@ -135,6 +135,7 @@ function banners(lang) {
         <p class="kicker">${t.bannerKicker} · ${esc(s.name)}</p>
         <h2>${esc(copy.title)}</h2>
         <p class="slide-text">${esc(copy.text)}</p>
+        ${s.quick ? `<a class="slide-link slide-quick" href="${url(lang, ...s.quick)}">${icon('spark', 'quick-ico')}<span>${t.quickSetup}</span><i>${icon('right')}</i></a>` : ''}
       </div>
       <nav class="slide-links" aria-label="${esc(s.name)}">${links}</nav>
     </article>`;
@@ -145,7 +146,7 @@ function banners(lang) {
 /* ------------------------------------------------------------------- home */
 export function homePage({ lang, sections, alt }) {
   const t = UI[lang];
-  const cards = SECTIONS.map((s, n) => {
+  const cards = SECTIONS.filter((s) => !s.hidden).map((s, n) => {
     const info = sections[s.id];
     const copy = t.sections[s.id];
     const engines =

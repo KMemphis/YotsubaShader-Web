@@ -218,8 +218,8 @@ heights[3] = 0.9f;
 heights[4] = 0.6f;
 ```
 
-- `new float[5]` creates a list with **five** slots.
-- `heights[2]` is slot number `2`. Counting starts at `0`: the slots are `0, 1, 2, 3, 4`.
+- `new float[5]` creates an array with **five** elements.
+- `heights[2]` is element number `2`. Counting starts at `0`: the elements are `0, 1, 2, 3, 4`.
 
 Now, a bar chart. Replace the entire `Fragment` with this:
 
@@ -252,9 +252,13 @@ Run the work cycle.
 ![Godot after pressing Play: the game window shows the chart of five bars](../../assets/get-started/godot/en/loops.gif)
 :::
 
+:::unity
+![Unity in Play mode: five bars of different heights on a dark background](../../assets/get-started/unity/bucles.jpg)
+:::
+
 Each lap draws one bar: its left and right edges come from `i`, and its height comes from the list `heights[i]`. Notice the height condition: `Uv.Y > 1f - heights[i]`. Remember that `Y` grows downward, so "being below the line" means having a **greater** `Y`.
 
-Change the numbers in the list and you will see the bars go up and down. That is the power of combining a loop with an array: adding one more bar is adding a slot and changing the `5` to a `6`.
+Change the numbers in the list and you will see the bars go up and down. When you combine a loop with an array, adding a bar only takes adding a number to the list and changing the `5` to a `6`.
 
 > [!NOTE]
 > A shader's arrays have a fixed size, which you must write when creating them: `new float[5]`. You cannot ask for a size that depends on a variable, because the GPU needs to know how much memory to reserve before starting.

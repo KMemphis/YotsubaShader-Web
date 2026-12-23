@@ -30,7 +30,7 @@ yotsuba compile <proyecto.csproj> --target <destino>[:<versión>] [--target <des
 2. Si el proyecto tiene un error de C#, imprime todos los errores y termina con código de salida `1`. No se escribe ningún shader.
 3. Encuentra las clases con métodos `[ShaderStage]` y compila cada una a la representación intermedia compartida.
 4. Para cada shader y cada `--target`, escribe los archivos que se describen abajo. Una etapa que el lenguaje de un destino no puede expresar (por ejemplo `double` en GLSL ES) se informa, y los demás archivos se escriben igual.
-5. Los destinos de plugin (`monogame`, `kni`, `fna`, `godot`) se cargan después de los incluidos, instalando antes el plugin si falta. Mira [Plugins](plugins.md).
+5. Los destinos de plugin (`monogame`, `kni`, `fna`, `godot`, `unity`) se cargan después de los incluidos, instalando antes el plugin si falta. Mira [Plugins](plugins.md).
 
 ## Destinos
 
@@ -47,6 +47,7 @@ yotsuba compile <proyecto.csproj> --target <destino>[:<versión>] [--target <des
 | `kni` | `kni-webgl` | Efecto de KNI (plugin) | `.knifx` | Uno |
 | `fna` | | Efecto de FNA (plugin) | `.fxb` | Uno |
 | `godot` | `gdshader` | Shader de Godot (plugin) | `.gdshader` | Uno por tipo |
+| `unity` | | Shader de Unity (plugin) | `.shader`, `.compute` | Uno por clase |
 
 Un nombre que no está en la tabla se toma como nombre de plugin. Si ningún plugin se llama así, la CLI avisa de que no existe y lista los que sí.
 
@@ -71,7 +72,7 @@ yotsuba compile MisShaders/MisShaders.csproj --target spirv:1.3 --target glsl:41
 - Una versión que no está en la tabla detiene el comando con código `2` y lista las que sí:
 
   ```text
-  SPIR-V '1.2' no está soportado. Versiones: 1.3 (Vulkan 1.1), 1.4, 1.5 (Vulkan 1.2) y 1.6 (Vulkan 1.3).
+  SPIR-V '1.2' is not supported. Supported versions: 1.3 (Vulkan 1.1), 1.4, 1.5 (Vulkan 1.2), and 1.6 (Vulkan 1.3).
   ```
 
 - SPIR-V siempre se compila como 1.6. Para `1.3` a `1.5` el módulo se reescribe para drivers más antiguos, y las copias de structs entre un buffer y una variable (una instrucción de 1.4) se escriben con instrucciones de 1.0. Si el shader usa otra cosa que no existe en la versión que pediste, ese archivo falla con el motivo.
@@ -125,7 +126,7 @@ MisShaders.Plasma.Vertex (gles): FP64 not supported in ES profile.
 
 Ese archivo no se escribe, y si una ejecución anterior lo había escrito, se borra: la carpeta de salida nunca guarda una versión vieja junto a las nuevas.
 
-La CLI imprime sus mensajes en español. La lista completa de mensajes está en el [capítulo de Get Started sobre la CLI](../get-started/cli.md).
+La CLI imprime sus mensajes en inglés. La lista completa de mensajes está en el [capítulo de Get Started sobre la CLI](../get-started/cli.md).
 
 ## Ejemplos
 

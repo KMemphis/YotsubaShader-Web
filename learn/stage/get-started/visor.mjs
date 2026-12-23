@@ -1,12 +1,12 @@
 // Stage of "Your window for seeing shaders" — motion graphics shown next to the text while the chapter is read aloud.
 // Each scene starts at its `> [!SCENE] id` cue in content/<lang>/get-started/visor.md. Scenes x_* are the MonoGame/KNI/FNA route,
-// g_* the Godot route (a cue exists only on the page of its route); intro, template and learned are common to all.
+// g_* the Godot route, u_* the Unity route (a cue exists only on the page of its route); intro, template and learned are common to all.
 // Every window is the live sunset gradient: blue while the window is empty, the shader once it is added, the red experiment.
 
 const L = (en, es) => ({ en, es });
 const term = (code) => ({ title: 'Terminal', code, lang: 'bash' });
 const cs = (title, code) => ({ title, code, lang: 'csharp' });
-const ENGINE_LOGO = { route: { kni: '/img/engines/kni.png', fna: '/img/engines/fna.png', godot: '/img/engines/godot.svg', raylib: '/img/engines/raylib.png', silknet: '/img/engines/silknet.svg', default: '/img/engines/monogame.png' } };
+const ENGINE_LOGO = { route: { kni: '/img/engines/kni.png', fna: '/img/engines/fna.png', godot: '/img/engines/godot.svg', unity: '/img/engines/unity.svg', raylib: '/img/engines/raylib.png', silknet: '/img/engines/silknet.svg', default: '/img/engines/monogame.png' } };
 const win = (modes, at, extra = {}) => ({ k: 'gl', cls: 'window w50', title: '{{engine}}', logo: ENGINE_LOGO, at, fx: 'pop', radius: 10, tiles: [{ modes, aspect: '16 / 9', at }], ...extra });
 const BLUE = 'return vec4(.39,.58,.93,1.);';
 const SUNSET = 'return vec4(1.,1.-uv.y,uv.y*.6,1.);';
@@ -29,7 +29,7 @@ export default [
   /* seeing is the point; the four-step loop; the window for step 3 */
   {
     id: 'intro',
-    beats: { seen: L('is made to be seen', 'se hace para verse'), recipe: L('a recipe you never cook', 'una receta que nunca cocinas'), way: L('the way of working changes', 'cambia la forma de trabajar'), s1: L('You write a little code', 'Escribes un poco de código'), s2: L('You compile it', 'Lo compilas'), s3: L('You look at it in a window', 'Lo miras en una ventana'), s4: L('You change one number', 'Cambias un número'), win: L('you need that window', 'necesitas esa ventana'), once: L('just once', 'una sola vez') },
+    beats: { seen: L('the purpose of a shader', 'el objetivo de un shader'), recipe: L('to produce an image', 'producir una imagen'), way: L('the way of working changes', 'cambia la forma de trabajar'), s1: L('You write a little code', 'Escribes un poco de código'), s2: L('You compile it', 'Lo compilas'), s3: L('You look at it in a window', 'Lo miras en una ventana'), s4: L('You change one number', 'Cambias un número'), win: L('you need that window', 'necesitas esa ventana'), once: L('just once', 'una sola vez') },
     items: [
       { k: 'kicker', text: L('Your window for seeing shaders', 'Tu ventana para ver shaders') },
       { k: 'text', at: 'seen', out: 'way', text: L('A shader is made to be <b>seen</b>', 'Un shader se hace para <b>verse</b>'), mark: { at: 'recipe', kind: 'x' } },
@@ -49,7 +49,7 @@ export default [
   /* ——— MonoGame / KNI / FNA ——— */
   {
     id: 'x_viewer',
-    beats: { prog: L('a program of about 70 lines', 'un programa de unas 70 líneas'), a: L('It opens a window', 'Abre una ventana'), b: L('It draws a rectangle', 'Dibuja un rectángulo'), c: L('It puts on it the shader', 'Le pone encima el shader'), not: L('not part of your shader', 'no forma parte de tu shader'), bench: L('a bench for testing parts', 'un banco para probar piezas'), same: L('works the same on', 'funciona igual en') },
+    beats: { prog: L('a program of about 70 lines', 'un programa de unas 70 líneas'), a: L('It opens a window', 'Abre una ventana'), b: L('It draws a rectangle', 'Dibuja un rectángulo'), c: L('It puts on it the shader', 'Le pone encima el shader'), not: L('not part of your shader', 'no forma parte de tu shader'), bench: L('only serves to test', 'solo sirve para probarlos'), same: L('works the same on', 'funciona igual en') },
     items: [
       { k: 'kicker', text: L('What the viewer is', 'Qué es el visor') },
       { k: 'row', at: 'prog', out: 'not', items: [
@@ -155,7 +155,7 @@ export default [
   /* ——— Godot ——— */
   {
     id: 'g_viewer',
-    beats: { small: L('a small Godot scene', 'pequeña escena de Godot'), a: L('It draws a rectangle', 'Dibuja un rectángulo'), b: L('It puts on it the shader you name', 'Le pone encima el shader que le nombres'), c: L('the window size and the time', 'el tamaño de la ventana y el tiempo'), not: L('not part of your shader', 'no forma parte de tu shader'), bench: L('a bench for testing parts', 'un banco para probar piezas') },
+    beats: { small: L('a small Godot scene', 'pequeña escena de Godot'), a: L('It draws a rectangle', 'Dibuja un rectángulo'), b: L('It puts on it the shader you name', 'Le pone encima el shader que le nombres'), c: L('the window size and the time', 'el tamaño de la ventana y el tiempo'), not: L('not part of your shader', 'no forma parte de tu shader'), bench: L('only serves to test', 'solo sirve para probarlos') },
     items: [
       { k: 'kicker', text: L('What the viewer is', 'Qué es el visor') },
       { k: 'row', at: 'small', out: 'not', items: [
@@ -172,13 +172,13 @@ export default [
   },
   {
     id: 'g_scene',
-    beats: { key: L('the key idea of this route', 'la idea clave de esta ruta'), meshes: L('meshes', 'mallas'), three: L('a scene with three nodes', 'una escena con tres nodos'), root: L('The root', 'La raíz'), screen: L('node', 'nodo'), cam: L('The camera', 'La cámara'), margin: L('The margin', 'El margen'), why: L('do not throw this object away', 'no tires este objeto'), script: L('The script', 'El script'), corners: L('The corners are the same table', 'Las esquinas son la misma tabla'), flip: L('goes the other way', 'va al revés'), ready: L('runs once', 'se ejecuta una vez') },
+    beats: { key: L('the key idea of this route', 'la idea clave de esta ruta'), meshes: L('meshes', 'mallas'), three: L('a scene with three nodes', 'una escena con tres nodos'), root: L('The root', 'La raíz'), screen: L('node', 'nodo'), cam: L('The camera', 'La cámara'), margin: L('The margin', 'El margen'), why: L('keeps Godot from discarding', 'no descarte el objeto'), script: L('The script', 'El script'), corners: L('The corners are the same table', 'Las esquinas son la misma tabla'), flip: L('goes the other way', 'va al revés'), ready: L('runs once', 'se ejecuta una vez') },
     items: [
       { k: 'kicker', text: L('Step 1 · the rectangle and the window', 'Paso 1 · el rectángulo y la ventana') },
       { k: 'row', at: 'three', out: 'margin', items: NODES(['root', 'screen', 'cam']) },
       { k: 'row', at: 'margin', out: 'script', items: [
         { k: 'box', cls: 's-mono', text: 'Extra Cull Margin', sub: '16384', at: 'margin' },
-        { k: 'text', at: 'why', text: L('"do not throw this object away"', '"no tires este objeto"') },
+        { k: 'text', at: 'why', text: L('not discarded', 'no se descarta') },
       ] },
       { k: 'row', at: 'script', items: [
         { k: 'box', cls: 's-mono', text: L('Viewer', 'Visor'), sub: L('+ script', '+ script'), at: 'script' },
@@ -220,14 +220,80 @@ export default [
     ],
   },
 
+  /* ——— Unity ——— */
+  {
+    id: 'u_viewer',
+    beats: { a: L('Draws a rectangle', 'Dibuja un rectángulo'), b: L('Applies to it the shader', 'Le aplica el shader'), c: L('the size of the view and the time', 'el tamaño de la vista y el tiempo'), not: L('not part of your shader', 'no forma parte de tu shader') },
+    items: [
+      { k: 'kicker', text: L('What the viewer is', 'Qué es el visor') },
+      { k: 'row', at: 'a', out: 'not', items: [
+        { k: 'box', cls: 's-mono', text: L('rectangle', 'rectángulo'), sub: L('covers the view', 'cubre la vista'), at: 'a' },
+        { k: 'box', cls: 'accent s-mono', text: 'shader', sub: L('the one you name', 'el que nombres'), at: 'b' },
+        { k: 'box', cls: 's-mono', text: L('size + time', 'tamaño + tiempo'), sub: L('if declared', 'si los declara'), at: 'c' },
+      ] },
+      { k: 'row', at: 'not', items: [
+        { k: 'box', cls: 's-mono', text: L('Viewer', 'Visor'), sub: 'Unity', at: 'not' },
+        { k: 'word', text: '≠', at: 'not+0.5', fx: 'pop' },
+        { k: 'box', cls: 'accent s-mono', text: L('MyShaders', 'MisShaders'), sub: L('no Unity code', 'sin código de Unity'), at: 'not+0.8' },
+      ] },
+    ],
+  },
+  {
+    id: 'u_scene',
+    beats: { create: L('MonoBehaviour Script', 'MonoBehaviour Script'), find: L('looks the shader up', 'busca el shader'), mesh: L('four vertices', 'cuatro vértices'), top: L('vertical axis', 'eje vertical'), update: L('runs every frame', 'se ejecuta en cada fotograma'), empty: L('Create Empty', 'Create Empty'), add: L('Add Component', 'Add Component') },
+    items: [
+      { k: 'kicker', text: L('Steps 2 and 3 · script and scene', 'Pasos 2 y 3 · script y escena') },
+      { k: 'row', at: 'create', out: 'empty', items: [
+        { k: 'box', cls: 's-mono', text: 'Shader.Find', sub: L('by name', 'por nombre'), at: 'find' },
+        { k: 'box', cls: 's-mono', text: 'Mesh', sub: L('4 vertices', '4 vértices'), at: 'mesh' },
+        { k: 'box', cls: 'accent s-mono', text: 'Update()', sub: L('size + time', 'tamaño + tiempo'), at: 'update' },
+      ] },
+      { k: 'row', at: 'mesh', out: 'empty', items: [
+        { k: 'box', cls: 's-mono', text: 'UV 0', sub: L('position', 'posición'), at: 'mesh+0.5' },
+        { k: 'box', cls: 's-mono', text: 'UV 1', sub: 'Uv', at: 'mesh+1' },
+      ] },
+      { k: 'row', at: 'empty', items: [
+        { k: 'box', cls: 's-mono', text: 'Create Empty', sub: L('Viewer', 'Visor'), at: 'empty' },
+        { k: 'arrow', at: 'add-0.4' },
+        { k: 'box', cls: 'accent s-mono', text: 'Add Component', sub: L('the script', 'el script'), at: 'add' },
+      ] },
+    ],
+  },
+  {
+    id: 'u_see',
+    beats: { play: L('Press', 'Pulsa'), yours: L('That is your shader', 'Ese es tu shader') },
+    items: [
+      { k: 'kicker', text: L('Step 4 · your first shader', 'Paso 4 · tu primer shader') },
+      { k: 'row', at: 'play', out: 'yours', items: [{ k: 'box', cls: 'accent s-mono', text: 'Play ▶', at: 'play' }] },
+      win([{ frag: SUNSET }], 'yours', { cls: 'window w60' }),
+    ],
+  },
+  {
+    id: 'u_cycle',
+    beats: { cycle: L('the rest of the tutorial', 'el resto del tutorial'), edit: L('a file of', 'un archivo de'), compile: L('from the', 'desde la carpeta'), look: L('Go back to Unity', 'Vuelves a Unity'), first: L('Try it', 'Pruébalo'), change: L('Change it to this', 'Cámbiala por esta'), grows: L('increases from left to right', 'aumenta de izquierda a derecha'), back: L('restore the line', 'restaura la línea') },
+    items: [
+      { k: 'kicker', text: L('The work cycle', 'El ciclo de trabajo') },
+      { k: 'row', at: 'cycle', out: 'first', items: [
+        { k: 'box', cls: 's-mono', text: L('edit', 'editar'), sub: 'Rider', at: 'edit' },
+        { k: 'arrow', at: 'edit+0.6' },
+        { k: 'box', cls: 'accent s-mono', text: L('compile', 'compilar'), sub: 'yotsuba', at: 'compile' },
+        { k: 'arrow', at: 'compile+0.8' },
+        { k: 'box', cls: 's-mono', text: 'Play ▶', sub: 'Unity', at: 'look' },
+      ] },
+      { k: 'code', at: 'first', out: 'change+1', type: 'first+0.5', cps: 30, code: RED_OLD },
+      { k: 'code', at: 'change', type: 'change+0.3', cps: 30, code: RED_NEW },
+      win([{ frag: SUNSET }, { at: 'change+3', frag: REDX }, { at: 'back', frag: SUNSET }], 'change+2', { cls: 'window w50' }),
+    ],
+  },
+
   /* ——— common ——— */
   {
     id: 'template',
-    beats: { every: L('create a new shader', 'vas a crear un shader nuevo'), mold: L('as a mold', 'como molde'), copy: L('Copy the file', 'Copia el archivo'), rename: L('change public class', 'cambia public class'), same: L('has to match', 'tiene que coincidir'), black: L('returns black', 'devuelve negro'), ready: L('ready for you', 'listo para que tú'), check: L('Check that everything works', 'Comprueba que todo funciona'), dark: L('completely black window', 'ventana completamente negra') },
+    beats: { every: L('create a new shader', 'vas a crear un shader nuevo'), mold: L('a file you can copy', 'un archivo que puedas copiar'), copy: L('Copy the file', 'Copia el archivo'), rename: L('change public class', 'cambia public class'), same: L('has to match', 'tiene que coincidir'), black: L('returns black', 'devuelve negro'), ready: L('ready for you', 'preparado para que escribas'), check: L('Check that everything works', 'Comprueba que todo funciona'), dark: L('completely black window', 'ventana completamente negra') },
     items: [
       { k: 'kicker', text: L('A starting file', 'Un archivo de partida') },
       { k: 'row', at: 'every', out: 'copy', items: [
-        { k: 'box', cls: 'accent s-mono', text: 'Template.cs', sub: L('the mold', 'el molde'), at: 'mold' },
+        { k: 'box', cls: 'accent s-mono', text: 'Template.cs', sub: L('to copy', 'para copiar'), at: 'mold' },
         { k: 'arrow', at: 'mold+0.6' },
         { k: 'box', cls: 's-mono', text: 'Colors.cs', at: 'mold+0.9' },
         { k: 'box', cls: 's-mono', text: 'Plasma.cs', at: 'mold+1.2' },
@@ -239,10 +305,10 @@ export default [
   {
     id: 'learned',
     dense: true,
-    beats: { a: L('To see a shader you need a window', 'Para ver un shader hace falta una ventana'), b: L('The work cycle', 'El ciclo de trabajo'), c: L('is the mold for all the shaders', 'es el molde de todos los shaders') },
+    beats: { a: L('To see a shader you need a window', 'Para ver un shader hace falta una ventana'), b: L('The work cycle', 'El ciclo de trabajo'), c: L('is the file you copy', 'es el archivo que copias') },
     items: [
       { k: 'kicker', text: L('What you learned', 'Lo que aprendiste') },
-      ...[['a', 'the viewer = a window, apart from your shaders', 'el visor = una ventana, aparte de tus shaders'], ['b', 'edit → add → look', 'editar → add → mirar'], ['c', 'Template.cs = the mold', 'Plantilla.cs = el molde']]
+      ...[['a', 'the viewer = a window, apart from your shaders', 'el visor = una ventana, aparte de tus shaders'], ['b', 'edit → add → look', 'editar → add → mirar'], ['c', 'Template.cs = the starting file', 'Plantilla.cs = el archivo de partida']]
         .map(([b, en, es]) => ({ k: 'word', cls: 's-mono', at: b, fx: 'left', text: L(en, es), mark: { at: `${b}+0.4`, kind: 'check' } })),
     ],
   },

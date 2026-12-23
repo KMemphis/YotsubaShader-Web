@@ -37,10 +37,10 @@ const home = {
     <div class="center">
       <p class="eyebrow">ENGINES AND FRAMEWORKS</p>
       <h2 class="h-lg" id="engines-home-title">Write the shader once. Use it in your engine.</h2>
-      <p class="lead">Guides and reference for MonoGame, KNI, FNA, Godot, raylib-cs and Silk.NET. Unity, Unreal and Stride are planned.</p>
+      <p class="lead">Guides and reference for MonoGame, KNI, FNA, Godot, Unity, raylib-cs and Silk.NET. Unreal and Stride are planned.</p>
     </div>
     <ul class="engine-strip">
-      ${[['monogame', 'MonoGame', 'png'], ['kni', 'KNI', 'png'], ['fna', 'FNA', 'png'], ['godot', 'Godot', 'svg'], ['raylib', 'raylib-cs', 'png'], ['silknet', 'Silk.NET', 'svg'], ['unity', 'Unity', 'svg', true], ['unreal', 'Unreal', 'svg', true], ['stride', 'Stride', 'png', true]].map(([id, name, ext, planned]) => planned
+      ${[['monogame', 'MonoGame', 'png'], ['kni', 'KNI', 'png'], ['fna', 'FNA', 'png'], ['godot', 'Godot', 'svg'], ['unity', 'Unity', 'svg'], ['raylib', 'raylib-cs', 'png'], ['silknet', 'Silk.NET', 'svg'], ['unreal', 'Unreal', 'svg', true], ['stride', 'Stride', 'png', true]].map(([id, name, ext, planned]) => planned
         ? `<li class="engine-planned"><div><img src="/img/engines/${id}.${ext}" alt="" width="48" height="48"><span>${name}</span></div></li>`
         : `<li><a href="__LEARN__/engines/${id}-reference/">${ext ? `<img src="/img/engines/${id}.${ext}" alt="" width="48" height="48">` : ''}<span>${name}</span></a></li>`).join('')}
     </ul>

@@ -14,6 +14,10 @@ Ya sabes decidir con `if`, repetir con bucles, escribir tus propias funciones y 
 ![Godot al pulsar Play: la ventana del juego muestra el fractal de Mandelbrot con bordes azules](../../assets/get-started/godot/es/mandelbrot.gif)
 :::
 
+:::unity
+![Unity en Play: el fractal de Mandelbrot en tonos azules](../../assets/get-started/unity/mandelbrot.jpg)
+:::
+
 Se llama fractal de Mandelbrot. Lo curioso es que no hay ninguna imagen guardada en ningún sitio: todo ese dibujo sale de una fórmula de dos líneas, repetida muchas veces.
 
 No hay nada nuevo de C# en este capítulo. Es la prueba de que lo que aprendiste en los anteriores alcanza para dibujar algo tan complejo como esto.
@@ -513,6 +517,10 @@ Se abre el visor con tu fractal. Probablemente lo veas **estirado a lo ancho**. 
 Se abre el visor con tu fractal. Probablemente lo veas **estirado a lo ancho**. No es un fallo del shader: es el mismo problema del óvalo del capítulo de las [coordenadas](coordinates.md). Este shader convierte el `Uv` en números sin tener en cuenta que la ventana es más ancha que alta. Para verlo bien, hazla cuadrada: en **Proyecto → Configuración del proyecto → Display → Window**, pon **Viewport Width** y **Viewport Height** en `600` y `600`. Al final del capítulo tienes un reto para arreglarlo en el propio shader.
 :::
 
+:::unity
+Verás el fractal **estirado a lo ancho**. No es un fallo del shader: es el mismo efecto que convertía el círculo en un óvalo en el capítulo de [coordenadas](coordinates.md). El shader convierte `Uv` en números sin tener en cuenta que la imagen es más ancha que alta. Para verlo con las proporciones correctas, elige una resolución cuadrada en la vista **Game** (la lista desplegable que hay sobre la imagen, botón **+**, `600` × `600`). Al final del capítulo tienes un reto para corregirlo en el propio shader.
+:::
+
 Si además quieres ver la versión compilada, en `Probar/Program.cs` cambia `new Degradado()` por `new Mandelbrot()`:
 
 ```csharp title="Probar/Program.cs"
@@ -673,7 +681,7 @@ public class MandelbrotCielo
         float u = pixel.Uv.X + 0.012f * sin(pixel.Uv.Y * 38f - t * 2.5f);
         float v = pixel.Uv.Y + 0.008f * sin(pixel.Uv.X * 29f + t * 1.7f);
 
-        // Un zoom lento que "respira" sobre el borde superior del fractal.
+        // Un zoom lento que avanza y retrocede sobre el borde superior del fractal.
         float zoom = 1.1f + 0.2f * sin(t * 0.15f);
         float cx = -0.65f + (u - 0.5f) * 3f / zoom;
         float cy = 0.45f + (v - 0.5f) * 1.7f / zoom;
@@ -739,6 +747,160 @@ Pulsa **Play Scene** (`Cmd/Ctrl+R`):
 ![Un fractal de Mandelbrot rojo y naranja como cielo detrás de torres oscuras, sobre un suelo rojo oscuro](../../assets/get-started/godot/es/cielo.gif)
 
 El fractal es tu propio código, corriendo como fondo de una escena 3D. Para volver, abre `visor.tscn`: sigue diciendo `Mandelbrot`.
+:::
+
+:::unity
+## Un extra para Unity: el fractal como cielo de una escena 3D
+
+El fractal puede usarse como fondo de una escena 3D. En este extra añades una ondulación al shader y un script que coloca un suelo, cuatro torres y una luz naranja delante de él.
+
+> [!NOTE]
+> Es un ejercicio **opcional**. Cuando termines, quita el componente y vuelve a `Mandelbrot`; el resto del tutorial no depende de él.
+
+En Rider, crea `MisShaders/MandelbrotCielo.cs`:
+
+```csharp style=glsl title="MisShaders/MandelbrotCielo.cs"
+using YotsubaShader.GlslSyntax;
+using YotsubaShader.GlslSyntax.Resources;
+using YotsubaShader.GlslSyntax.Types;
+using YotsubaShader.Language;
+using static YotsubaShader.GlslSyntax.Methods.Math;
+
+namespace MisShaders;
+
+public struct RelojCielo
+{
+    public float Segundos;
+}
+
+public class MandelbrotCielo
+{
+    [uniform, layout(0, 0)]
+    public RelojCielo Cielo;
+
+    [ShaderStage(Stage.Vertex)]
+    public Pixel Vertex(Vertice vertice)
+    {
+        Pixel pixel;
+        // z casi 0: el rectángulo queda en el fondo de todo, detrás de cualquier objeto de la escena.
+        pixel.Posicion = new vec4(vertice.Posicion.X, vertice.Posicion.Y, 0.00001f, 1f);
+        pixel.Uv = vertice.Uv;
+        return pixel;
+    }
+
+    [ShaderStage(Stage.Fragment)]
+    [return: location(0)]
+    public vec4 Fragment(PixelIn pixel)
+    {
+        float t = Cielo.Segundos;
+
+        // La ondulación: cada fila del cielo se empuja hacia un lado con una onda que sube.
+        float u = pixel.Uv.X + 0.012f * sin(pixel.Uv.Y * 38f - t * 2.5f);
+        float v = pixel.Uv.Y + 0.008f * sin(pixel.Uv.X * 29f + t * 1.7f);
+
+        // Un zoom lento que avanza y retrocede sobre el borde superior del fractal.
+        float zoom = 1.1f + 0.2f * sin(t * 0.15f);
+        float cx = -0.65f + (u - 0.5f) * 3f / zoom;
+        float cy = 0.45f + (v - 0.5f) * 1.7f / zoom;
+
+        int pasos = ContarPasos(cx, cy);
+        float k = pasos / 100f;
+        float red = clamp(k * 4f, 0f, 1f);
+        float green = clamp(k * 4f - 1.2f, 0f, 1f) * 0.55f;
+        float blue = clamp(k * 4f - 3f, 0f, 1f) * 0.25f;
+
+        // El interior del conjunto (los 100 pasos) es el núcleo oscuro del cielo.
+        float dentro = step(100f, pasos);
+        red = mix(red, 0.02f, dentro);
+        green = mix(green, 0f, dentro);
+        blue = mix(blue, 0f, dentro);
+        return new vec4(red, green, blue, 1f);
+    }
+
+    public static int ContarPasos(float cx, float cy)
+    {
+        float x = 0f;
+        float y = 0f;
+        int pasos = 0;
+
+        while (pasos < 100)
+        {
+            float nuevoX = x * x - y * y + cx;
+            float nuevoY = 2f * x * y + cy;
+            x = nuevoX;
+            y = nuevoY;
+
+            if (x * x + y * y > 4f)
+            {
+                break;
+            }
+
+            pasos++;
+        }
+
+        return pasos;
+    }
+}
+```
+
+El shader introduce tres ideas:
+
+- **`0.00001f` en la tercera coordenada de la posición.** Esa coordenada es la profundidad. Con Metal y Direct3D, que Unity usa en macOS y Windows, un valor cercano a `0` es el más lejano posible, así que cualquier objeto de la escena se dibuja delante del rectángulo.
+- **La ondulación.** Antes de calcular `cx` y `cy`, sumas a `Uv.X` un `sin` que depende de la altura y a `Uv.Y` un `sin` que depende del ancho. Los dos incluyen el tiempo, por lo que la deformación se desplaza.
+- **`step` y `mix` en lugar de un `if`.** `step(100f, pasos)` vale `1` cuando el píxel nunca escapó y `0` en los demás casos; `mix` usa ese número para elegir entre el color calculado y el color oscuro del interior.
+
+Ahora crea en Unity el script `Assets/CieloApocaliptico.cs` y ábrelo en Rider:
+
+```csharp title="UnityGame/Assets/CieloApocaliptico.cs"
+using UnityEngine;
+
+// Usa el shader del Visor como cielo y construye delante una escena 3D sencilla.
+[RequireComponent(typeof(Visor))]
+public class CieloApocaliptico : MonoBehaviour
+{
+    void Start()
+    {
+        Camera camara = Camera.main;
+        camara.transform.position = new Vector3(0f, 1.6f, -8f);
+
+        Crear(PrimitiveType.Plane, new Vector3(0f, 0f, 8f), new Vector3(8f, 1f, 8f), new Color(0.16f, 0.05f, 0.04f));
+
+        var torre = new Color(0.12f, 0.09f, 0.09f);
+        Crear(PrimitiveType.Cube, new Vector3(-6f, 2.5f, 6f), new Vector3(1.6f, 5f, 1.6f), torre);
+        Crear(PrimitiveType.Cube, new Vector3(-2.5f, 3.5f, 11f), new Vector3(1.6f, 7f, 1.6f), torre);
+        Crear(PrimitiveType.Cube, new Vector3(3f, 2f, 7f), new Vector3(1.6f, 4f, 1.6f), torre);
+        Crear(PrimitiveType.Cube, new Vector3(7f, 3f, 10f), new Vector3(1.6f, 6f, 1.6f), torre);
+
+        Light luz = FindAnyObjectByType<Light>();
+        luz.color = new Color(1f, 0.5f, 0.2f);
+    }
+
+    void Update()
+    {
+        // El rectángulo del cielo se dibuja antes que el resto de la escena.
+        var rectangulo = GetComponent<MeshRenderer>();
+        if (rectangulo != null) rectangulo.sharedMaterial.renderQueue = 1000;
+    }
+
+    static void Crear(PrimitiveType tipo, Vector3 posicion, Vector3 escala, Color color)
+    {
+        GameObject objeto = GameObject.CreatePrimitive(tipo);
+        objeto.transform.position = posicion;
+        objeto.transform.localScale = escala;
+        objeto.GetComponent<Renderer>().material.color = color;
+    }
+}
+```
+
+`renderQueue = 1000` hace que el rectángulo se dibuje antes que los demás objetos. Compila el shader, selecciona `Visor`, pulsa **Add Component**, elige **Cielo Apocaliptico** y escribe `MandelbrotCielo` en **Nombre Shader**:
+
+![El Inspector del objeto Visor con el componente Cielo Apocaliptico y Nombre Shader en MandelbrotCielo](../../assets/get-started/unity/cielo-escena.jpg)
+
+Pulsa **Play**:
+
+![Un fractal de Mandelbrot rojo y naranja como fondo de cuatro torres sobre un suelo oscuro](../../assets/get-started/unity/cielo.gif)
+
+Para volver al capítulo, quita el componente **Cielo Apocaliptico** (menú de los tres puntos → **Remove Component**) y escribe `Mandelbrot` en **Nombre Shader**.
 :::
 
 > [!SCENE] allowed

@@ -114,7 +114,7 @@ export default [
   /* as a shader grows it repeats itself; the face is where you see it */
   {
     id: 'intro',
-    beats: { repeat: L('starts to repeat itself', 'empieza a repetirse'), face: L('drawing a face', 'dibujando una cara') },
+    beats: { repeat: L('code starts to repeat', 'empieza a repetirse'), face: L('drawing a face', 'dibujando una cara') },
     items: [
       { k: 'kicker', text: L('Functions and structs', 'Funciones y structs') },
       { k: 'slot', items: [
@@ -217,7 +217,7 @@ export default [
   /* Step 8: a struct: three loose numbers become one box; declare circles once, then use them */
   {
     id: 'struct',
-    beats: { loose: L('three loose numbers', 'tres números sueltos'), box: L('a named box', 'una caja con nombre'), newType: L('is the new type', 'es el tipo nuevo'), declared: L('declared once', 'se declaran una vez') },
+    beats: { loose: L('three loose numbers', 'tres números sueltos'), box: L('into a single type', 'en un solo tipo'), newType: L('is the new type', 'es el tipo nuevo'), declared: L('declared once', 'se declaran una vez') },
     items: [
       { k: 'kicker', text: L('Step 8 · your own types', 'Paso 8 · tus propios tipos de datos') },
       { k: 'slot', items: [

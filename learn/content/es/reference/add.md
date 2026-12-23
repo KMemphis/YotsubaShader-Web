@@ -19,14 +19,14 @@ yotsuba add <proyecto.csproj> --target <destino>[:<versión>] [--target <destino
 | Argumento | Obligatorio | Significado |
 | --- | --- | --- |
 | `<proyecto.csproj>` | Sí | El proyecto que contiene las clases de shader. El archivo se escribe a su lado. |
-| `--target <destino>[:<versión>]` | Sí, al menos uno | Los destinos de plugin (`monogame`, `kni`, `fna`, `godot`) añaden sus propios métodos, y `wgsl` añade `ToWgsl()`. Los incluidos (`spirv`, `glsl`, `gles`, `hlsl`, `msl`) se aceptan, y los métodos de la primera tabla de abajo se generan siempre; con una versión (`gles:300`), ese método devuelve esa versión. Una versión por destino. |
+| `--target <destino>[:<versión>]` | Sí, al menos uno | Los destinos de plugin (`monogame`, `kni`, `fna`, `godot`, `unity`) añaden sus propios métodos, y `wgsl` añade `ToWgsl()`. Los incluidos (`spirv`, `glsl`, `gles`, `hlsl`, `msl`) se aceptan, y los métodos de la primera tabla de abajo se generan siempre; con una versión (`gles:300`), ese método devuelve esa versión. Una versión por destino. |
 
 ## Qué hace
 
 1. Abre el `.csproj` y compila su C#. Con un error de C# imprime los errores y termina con código de salida `1`. Si el proyecto nunca se restauró, antes ejecuta `dotnet restore` una vez. El `YotsubaShader.g.cs` anterior queda fuera de esta compilación (mira [Comportamiento que conviene conocer](#comportamiento-que-conviene-conocer)).
 2. Encuentra cada clase con métodos `[ShaderStage]` y la compila.
 3. Carga los plugins que nombra `--target` (instalándolos o actualizándolos si hace falta).
-4. Escribe `YotsubaShader.g.cs` junto al `.csproj` e imprime `Archivo generado: <ruta>`. Si el contenido es igual al del archivo que ya está, no lo toca e imprime `Sin cambios: <ruta>`, así un proyecto sin cambios no se vuelve a compilar. Si un plugin que pediste no se pudo cargar, conserva el archivo anterior.
+4. Escribe `YotsubaShader.g.cs` junto al `.csproj` e imprime `Generated file: <ruta>`. Si el contenido es igual al del archivo que ya está, no lo toca e imprime `Unchanged: <ruta>`, así un proyecto sin cambios no se vuelve a compilar. Si un plugin que pediste no se pudo cargar, conserva el archivo anterior.
 
 ## Qué se genera
 
@@ -48,7 +48,7 @@ Sin versión en `--target`, cada método devuelve la versión por defecto de su 
 Una etapa que un lenguaje no puede expresar (por ejemplo `double` en GLSL ES) no detiene el comando. Ese caso del método lanza `NotSupportedException` con el motivo, y `add` lo imprime:
 
 ```text
-Aviso: MisShaders.Plasma.ToGlslEs(Fragment): FP64 not supported in ES profile.
+Warning: MisShaders.Plasma.ToGlslEs(Fragment): FP64 not supported in ES profile.
 ```
 
 Es solo un aviso, salvo que hayas pedido ese destino con `--target`: entonces es un error y el código de salida es `1`.
@@ -61,6 +61,7 @@ Cada plugin que pides añade un método más, y las opciones del plugin se vuelv
 | `kni` | `ToKNIWebGL_FX()` | `byte[]` | ninguno |
 | `fna` | `ToFNA_FX()` | `byte[]` | ninguno |
 | `godot` | `ToGodotShader(GodotShaderType type)` | `string` | `Spatial`, `CanvasItem` |
+| `unity` | `ToUnity(UnityShader type)` | `string` | `ShaderLab`, `Compute` |
 
 Los shaders van incrustados en el archivo: SPIR-V como una cadena Base64 y los formatos de texto como literales de cadena crudos. En tiempo de ejecución no se lee nada del disco.
 

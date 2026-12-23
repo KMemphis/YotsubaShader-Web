@@ -20,6 +20,6 @@ Una sintaxis es el vocabulario de atributos con el que escribes shaders. Hay cin
 
 - [El comando compile](compile.md): shaders como archivos separados, uno por formato y etapa.
 - [El comando add](add.md): shaders como métodos de C# dentro de tu proyecto.
-- [Plugins](plugins.md): instala, actualiza y usa los plugins de MonoGame, KNI, FNA y Godot.
+- [Plugins](plugins.md): instala, actualiza y usa los plugins de MonoGame, KNI, FNA, Godot y Unity.
 
 Cada engine tiene su propia página de referencia en [Engines](../engines/index.md).

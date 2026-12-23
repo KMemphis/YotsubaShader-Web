@@ -30,7 +30,7 @@ yotsuba compile <project.csproj> --target <target>[:<version>] [--target <target
 2. If the project has a C# error, it prints every error and stops with exit code `1`. No shader is written.
 3. Finds the classes with `[ShaderStage]` methods and compiles each one to the shared intermediate representation.
 4. For each shader and each `--target`, writes the files described below. A stage that the language of a target cannot express (for example `double` in GLSL ES) is reported, and the other files are still written.
-5. Plugin targets (`monogame`, `kni`, `fna`, `godot`) are loaded after the built-in ones, installing the plugin first if it is missing. See [Plugins](plugins.md).
+5. Plugin targets (`monogame`, `kni`, `fna`, `godot`, `unity`) are loaded after the built-in ones, installing the plugin first if it is missing. See [Plugins](plugins.md).
 
 ## Targets
 
@@ -47,6 +47,7 @@ yotsuba compile <project.csproj> --target <target>[:<version>] [--target <target
 | `kni` | `kni-webgl` | KNI effect (plugin) | `.knifx` | One |
 | `fna` | | FNA effect (plugin) | `.fxb` | One |
 | `godot` | `gdshader` | Godot shader (plugin) | `.gdshader` | One per type |
+| `unity` | | Unity shader (plugin) | `.shader`, `.compute` | One per class |
 
 A name that is not in the table is taken as a plugin name. If no plugin has that name, the CLI reports that it does not exist and lists the ones that do.
 
@@ -71,7 +72,7 @@ yotsuba compile MyShaders/MyShaders.csproj --target spirv:1.3 --target glsl:410 
 - A version that is not in the table stops the command with code `2` and lists the ones that are:
 
   ```text
-  SPIR-V '1.2' no está soportado. Versiones: 1.3 (Vulkan 1.1), 1.4, 1.5 (Vulkan 1.2) y 1.6 (Vulkan 1.3).
+  SPIR-V '1.2' is not supported. Supported versions: 1.3 (Vulkan 1.1), 1.4, 1.5 (Vulkan 1.2), and 1.6 (Vulkan 1.3).
   ```
 
 - SPIR-V is always compiled as 1.6. For `1.3` to `1.5` the module is rewritten for older drivers, and the copies of structs between a buffer and a variable (an instruction of 1.4) are written with instructions of 1.0. If the shader uses something else that does not exist in the version you asked for, that file fails with the reason.
@@ -125,7 +126,7 @@ MyShaders.Plasma.Vertex (gles): FP64 not supported in ES profile.
 
 That file is not written, and if an earlier run had written it, it is deleted: the output folder never keeps an old version next to the new ones.
 
-The CLI prints its messages in Spanish. The full list of messages is in the [Get Started chapter about the CLI](../get-started/cli.md).
+The CLI prints its messages in English. The full list of messages is in the [Get Started chapter about the CLI](../get-started/cli.md).
 
 ## Examples
 

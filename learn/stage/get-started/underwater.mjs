@@ -115,7 +115,7 @@ export default [
   /* texture(photo, point): the point is Uv, so the photo comes out as it is */
   {
     id: 'read',
-    beats: { fn: L('use the texture function', 'se usa la función texture'), ret: L('returns the color at that point', 'te devuelve el color'), range: L('from 0 to 1', 'de 0 a 1'), same: L('exactly the same as', 'exactamente lo mismo que'), asis: L('as is, unchanged', 'tal cual'), intr: L('in another one called', 'en otra llamada'), using: L('another using static', 'otro using static') },
+    beats: { fn: L('use the texture function', 'se usa la función texture'), ret: L('returns the color at that point', 'te devuelve el color'), range: L('from 0 to 1', 'de 0 a 1'), same: L('the same coordinates', 'las mismas coordenadas'), asis: L('as is, unchanged', 'tal cual'), intr: L('in another one called', 'en otra llamada'), using: L('another using static', 'otro using static') },
     items: [
       { k: 'kicker', text: 'texture' },
       { k: 'code', at: 'fn', out: 'same', type: 'fn+0.3', cps: 40, code: READ, hl: [{ at: 'ret', lines: [0] }] },
@@ -130,7 +130,7 @@ export default [
   /* the trick: read a little to the side; each row a different amount; a wave; moving */
   {
     id: 'trick',
-    beats: { nobody: L('Nobody forces you', 'Nadie te obliga'), side: L('a little to the side', 'un poquito al lado'), right: L('a little to the right', 'un poco a la derecha'), diff: L('a different amount', 'una cantidad distinta'), wave: L('follows a wave', 'sigue una ola'), first: L('Look at the first line', 'Mira la primera línea'), p1: L('is the point where the pixel would normally read', 'es el punto donde le tocaría leer'), p2: L('is a wave that depends on the height', 'es una ola que depende de la altura'), p3: L('makes the wave very small', 'hace la ola muy pequeña'), p4: L('is the trick from the previous chapter', 'es el truco del capítulo anterior'), second: L('The second line', 'La segunda línea'), nomove: L('did not move', 'no se movió'), changed: L('which point each pixel reads from', 'de qué punto lee') },
+    beats: { nobody: L('you are not forced', 'no estás obligado'), side: L('a little to the side', 'un poco al lado'), right: L('a little to the right', 'un poco a la derecha'), diff: L('a different amount', 'una cantidad distinta'), wave: L('follows a wave', 'sigue una ola'), first: L('Look at the first line', 'Mira la primera línea'), p1: L('is the point where the pixel would normally read', 'es el punto donde le tocaría leer'), p2: L('is a wave that depends on the height', 'es una ola que depende de la altura'), p3: L('makes the wave very small', 'hace la ola muy pequeña'), p4: L('is the same as in the previous chapter', 'es lo mismo que en el capítulo anterior'), second: L('The second line', 'La segunda línea'), nomove: L('did not move', 'no se movió'), changed: L('which point each pixel reads from', 'de qué punto lee') },
     items: [
       { k: 'kicker', text: L('The trick', 'El truco') },
       tiles([T(SH.photo, { modes: [{ at: 'nobody', frag: SH.photo }, { at: 'right', frag: SH.right }, { at: 'diff', frag: SH.rows }, { at: 'wave', frag: SH.ripple }], at: 'nobody', cap: L('<b>Where each pixel reads</b>', '<b>De dónde lee cada píxel</b>') })], 'nobody', { cols: 1, cls: 'w60' }),

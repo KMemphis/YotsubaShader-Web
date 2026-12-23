@@ -6,7 +6,7 @@ order: 5
 
 > [!SCENE] intro
 
-Hasta ahora compilaste un shader y leíste su código en la consola. Pero un shader se hace para **verse**. Un shader del que no ves el resultado es como una receta que nunca cocinas: no aprendes nada.
+Hasta ahora compilaste un shader y leíste su código en la consola. Pero el objetivo de un shader es producir una imagen, y para saber si el tuyo hace lo que quieres tienes que verla.
 
 Por eso, desde este capítulo cambia la forma de trabajar. Todo lo que sigue funciona así:
 
@@ -28,7 +28,7 @@ El visor es un programa de unas 70 líneas que hace tres cosas:
 - Dibuja un rectángulo que la cubre entera (el mismo rectángulo de [Shader 1](first-shader.md)).
 - Le pone encima el shader que le indiques por nombre.
 
-Fíjate en una cosa: el visor **no forma parte de tu shader**. Tus shaders siguen en `MisShaders`, sin saber nada de ventanas. El visor es solo una herramienta de trabajo, como un banco para probar piezas. Para abrir la ventana usamos {{engine}} porque es corto y funciona igual en Windows, Mac y Linux. Cuando quieras llevar tus shaders a tu juego, usarás la misma librería con el motor que prefieras.
+Fíjate en una cosa: el visor **no forma parte de tu shader**. Tus shaders siguen en `MisShaders` y no contienen código de ventanas. El visor es un programa aparte que solo sirve para probarlos. Para abrir la ventana usamos {{engine}} porque es corto y funciona igual en Windows, Mac y Linux. Cuando quieras llevar tus shaders a tu juego, usarás la misma librería con el motor que prefieras.
 
 > [!NOTE]
 > No hace falta que entiendas cada línea del visor para seguir. Si te da curiosidad, la guía de [{{engine}}](../engines/{{plugin}}-reference.md) explica una por una las partes que aquí solo mencionamos.
@@ -83,7 +83,7 @@ public readonly struct Esquina(Vector2 posicion, Vector2 uv) : IVertexType
 }
 ```
 
-Aquí lo único importante es que coincida con tu `Vertice`: primero dos números para la posición (ranura 0), luego dos para el `Uv` (ranura 1). Si algún día cambias `Vertice`, tendrás que cambiar `Esquina` igual.
+Aquí lo importante es que coincida con tu `Vertice`: primero dos números para la posición (`location` 0), luego dos para el `Uv` (`location` 1). Si algún día cambias `Vertice`, tendrás que cambiar `Esquina` igual.
 
 > [!SCENE] x_window
 
@@ -370,7 +370,7 @@ El visor es una pequeña **escena de Godot** que hace tres cosas:
 - Le pone encima el shader que le nombres.
 - Le entrega el tamaño de la ventana y el tiempo, por si el shader los pide.
 
-Fíjate en una cosa: el visor **no forma parte de tu shader**. Tus shaders siguen en `MisShaders`, sin saber nada de Godot. El visor es solo una herramienta de trabajo, como un banco para probar piezas. Cuando quieras llevar tus shaders a tu juego, usarás la misma librería en tus propias escenas.
+Fíjate en una cosa: el visor **no forma parte de tu shader**. Tus shaders siguen en `MisShaders` y no contienen nada de Godot. El visor es una escena aparte que solo sirve para probarlos. Cuando quieras llevar tus shaders a tu juego, usarás la misma librería en tus propias escenas.
 
 > [!NOTE]
 > No necesitas entender cada línea del visor para seguir. Son unas 30 líneas de Godot.
@@ -404,7 +404,7 @@ Haz doble clic en el nodo nuevo y cámbiale el nombre a `Pantalla`.
 
 ![El Inspector del nodo Pantalla con Geometry abierto y Extra Cull Margin en 16384 m; el árbol de la escena muestra Visor y Pantalla](../../assets/get-started/godot/es/nodo-screen.jpg)
 
-Por qué: antes de dibujar un objeto, Godot comprueba, con su posición **en el mundo 3D**, si está dentro de lo que ve la cámara. Tu shader mueve los vértices a otro sitio, pero eso pasa después. El margen grande le dice a Godot: "no tires este objeto".
+Por qué: antes de dibujar un objeto, Godot comprueba, con su posición **en el mundo 3D**, si está dentro de lo que ve la cámara. Tu shader mueve los vértices a otro sitio, pero eso ocurre después. El margen grande hace que Godot no descarte el objeto.
 
 **El script.** Clic derecho en `Visor` y elige **Attach Script…**. Deja el lenguaje en GDScript (o elige C# si usas .NET), pon la ruta `res://visor.gd` y pulsa **Create**:
 
@@ -584,6 +584,167 @@ Acabas de hacer lo que harás cientos de veces: cambiar un número y ver qué pa
 > Con cada shader nuevo solo escribirás su nombre en el campo **Nombre Shader**. Lo haces una vez por shader.
 :::
 
+:::unity
+> [!SCENE] u_viewer
+
+## Qué es el visor
+
+El visor es una escena de Unity con un script que hace tres cosas:
+
+- Dibuja un rectángulo que cubre toda la vista (el mismo rectángulo del [Shader 1](first-shader.md)).
+- Le aplica el shader cuyo nombre escribas en el Inspector.
+- Le envía el tamaño de la vista y el tiempo, si el shader los declara.
+
+El visor **no forma parte de tu shader**. Tus shaders siguen en `MisShaders` y no contienen nada de Unity. Cuando quieras usarlos en tu juego, compilas la misma librería y asignas los archivos a tus propios materiales.
+
+> [!NOTE]
+> Esta ruta necesita el proyecto `UnityGame` de [Prepara tu proyecto](setup.md), dentro de la carpeta `Tutorial`. Si no lo has creado, hazlo ahora.
+
+## Paso 1: compila el primer shader
+
+Desde la carpeta `Tutorial`:
+
+```bash
+yotsuba compile MisShaders/MisShaders.csproj --target unity --output ../UnityGame/Assets/Shaders
+```
+
+En la ventana Project aparece `Assets/Shaders/MisShaders/` con un archivo `.shader` por cada clase. Unity los importa al recibir el foco.
+
+> [!SCENE] u_scene
+
+## Paso 2: el script
+
+En Unity, en la ventana Project, haz clic derecho en `Assets` y elige **Create → Scripting → MonoBehaviour Script**. Llámalo `Visor`. Haz doble clic para abrirlo en Rider y sustituye **todo** su contenido por esto:
+
+```csharp title="UnityGame/Assets/Visor.cs"
+using UnityEngine;
+
+// Dibuja en toda la pantalla el shader cuyo nombre escribas en el Inspector.
+public class Visor : MonoBehaviour
+{
+    public string nombreShader = "Degradado";
+    public Texture foto;
+
+    Material material;
+    RenderTexture volteada;
+
+    void Start()
+    {
+        Shader shader = Shader.Find("MisShaders/" + nombreShader);
+        if (shader == null)
+        {
+            Debug.LogError($"No existe el shader MisShaders/{nombreShader}. Compílalo con yotsuba.");
+            return;
+        }
+
+        material = new Material(shader);
+        // Unity numera las filas de una imagen desde abajo y el tutorial cuenta la Uv desde arriba,
+        // así que al shader se le entrega una copia de la foto invertida en vertical.
+        if (foto != null)
+        {
+            volteada = new RenderTexture(foto.width, foto.height, 0);
+            material.SetTexture("Foto", volteada);
+        }
+
+        // Las cuatro esquinas. El canal UV 0 lleva [location(0)] (posición) y el UV 1 lleva [location(1)] (Uv).
+        float arriba = SystemInfo.graphicsUVStartsAtTop ? -1f : 1f;
+        var posiciones = new Vector2[]
+        {
+            new(-1f, arriba), new(1f, arriba), new(-1f, -arriba), new(1f, -arriba),
+        };
+        var uvs = new Vector2[] { new(0f, 0f), new(1f, 0f), new(0f, 1f), new(1f, 1f) };
+
+        var malla = new Mesh();
+        malla.vertices = new Vector3[4];
+        malla.SetUVs(0, posiciones);
+        malla.SetUVs(1, uvs);
+        // Los dos sentidos de cada triángulo, para que Unity no descarte ninguno.
+        malla.triangles = new[] { 0, 1, 2, 2, 1, 3, 0, 2, 1, 2, 3, 1 };
+        // La posición la calcula el shader, así que Unity no debe descartar el objeto por su posición.
+        malla.bounds = new Bounds(Vector3.zero, Vector3.one * 100000f);
+
+        gameObject.AddComponent<MeshFilter>().mesh = malla;
+        gameObject.AddComponent<MeshRenderer>().material = material;
+
+        Camera.main.clearFlags = CameraClearFlags.SolidColor;
+        Camera.main.backgroundColor = Color.black;
+    }
+
+    void Update()
+    {
+        if (material == null) return;
+
+        // Se copia en cada fotograma porque la imagen puede cambiar (por ejemplo, la vista de una cámara).
+        if (volteada != null) Graphics.Blit(foto, volteada, new Vector2(1f, -1f), new Vector2(0f, 1f));
+
+        Shader shader = material.shader;
+        for (int i = 0; i < shader.GetPropertyCount(); i++)
+        {
+            string nombre = shader.GetPropertyName(i);
+            if (nombre.EndsWith("_Segundos")) material.SetFloat(nombre, Time.time);
+            if (nombre.EndsWith("_Ancho")) material.SetFloat(nombre, Screen.width);
+            if (nombre.EndsWith("_Alto")) material.SetFloat(nombre, Screen.height);
+        }
+    }
+}
+```
+
+![Visor.cs abierto en Rider](../../assets/get-started/unity/rider-visor.jpg)
+
+Lo que hace cada parte:
+
+- `Shader.Find("MisShaders/" + ...)` busca el shader por su nombre, que se forma con el namespace y la clase.
+- La malla tiene cuatro vértices. Las posiciones van en el canal UV 0 y las coordenadas `Uv` en el canal UV 1, porque el plugin convierte `[location(0)]` y `[location(1)]` en esos dos canales. Las posiciones normales de la malla quedan en cero: el shader no las lee.
+- `SystemInfo.graphicsUVStartsAtTop` indica en qué dirección crece el eje vertical de la API gráfica. Con ese dato, la esquina `Uv = (0, 0)` queda arriba a la izquierda, igual que en las demás rutas.
+- `Update` se ejecuta en cada fotograma y asigna un valor a las propiedades cuyo nombre termina en `_Ancho`, `_Alto` o `_Segundos`. Si el shader no declara ninguna, no hace nada.
+- Los campos públicos `nombreShader` y `foto` aparecen en el Inspector, así que puedes cambiarlos sin modificar el código.
+
+## Paso 3: la escena
+
+En el menú elige **GameObject → Create Empty** y llama al objeto `Visor`. Con el objeto seleccionado, pulsa **Add Component** en el Inspector y elige **Visor**. Guarda la escena con **File → Save** como `Visor.unity`.
+
+![El editor de Unity con el objeto Visor seleccionado: el Inspector muestra Nombre Shader con Degradado](../../assets/get-started/unity/escena-final.jpg)
+
+No hace falta colocar el objeto ni la cámara: el script dibuja el rectángulo sobre toda la vista.
+
+> [!SCENE] u_see
+
+## Paso 4: ve tu primer shader
+
+Pulsa **Play**, el triángulo situado arriba en el centro.
+
+![El editor de Unity en modo Play: la vista Game muestra un degradado de rosa arriba a amarillo abajo](../../assets/get-started/unity/juego-degradado.jpg)
+
+Ese es tu shader, ejecutado por la GPU. Vuelve a pulsar el botón para salir del modo Play.
+
+> [!SCENE] u_cycle
+
+## El ciclo de trabajo
+
+Durante el resto del tutorial seguirás estos pasos:
+
+1. **Editas** un archivo de `MisShaders` en Rider.
+2. **Compilas** desde la carpeta `Tutorial` con el comando de arriba.
+3. Vuelves a Unity y pulsas **Play**.
+
+Pruébalo. Abre `MisShaders/Degradado.cs` y busca esta línea en `Fragment`:
+
+```csharp
+float rojo = 1f;
+```
+
+Cámbiala por esta:
+
+```csharp
+float rojo = pixel.Uv.X;
+```
+
+Guarda, compila y pulsa **Play**. El rojo deja de ser igual en toda la imagen y ahora aumenta de izquierda a derecha, porque `pixel.Uv.X` vale `0` en el borde izquierdo y `1` en el derecho. Antes de continuar, restaura la línea `float rojo = 1f;`.
+
+> [!NOTE]
+> Con cada shader nuevo solo tienes que compilar y escribir su nombre en el campo **Nombre Shader**.
+:::
+
 :::raylib
 ## Qué es el visor
 
@@ -593,7 +754,7 @@ El visor es un programa de unas 50 líneas que hace tres cosas:
 - Dibuja un rectángulo que cubre toda la ventana (el mismo rectángulo de [Shader 1](first-shader.md)).
 - Le pone encima el shader que le indiques.
 
-Fíjate en algo: el visor **no forma parte de tu shader**. Tus shaders se quedan en `MisShaders`, sin saber nada de ventanas. El visor es solo una herramienta de trabajo, como un banco para probar piezas. Usamos {{engine}} para abrir la ventana porque es corto y funciona igual en Windows, Mac y Linux. Cuando quieras llevar tus shaders a tu juego, usarás la misma librería con el motor que prefieras.
+Fíjate en algo: el visor **no forma parte de tu shader**. Tus shaders se quedan en `MisShaders` y no contienen código de ventanas. El visor es un programa aparte que solo sirve para probarlos. Usamos {{engine}} para abrir la ventana porque es corto y funciona igual en Windows, Mac y Linux. Cuando quieras llevar tus shaders a tu juego, usarás la misma librería con el motor que prefieras.
 
 > [!NOTE]
 > No necesitas entender cada línea del visor para seguir. Si tienes curiosidad, la guía de [{{engine}}](../engines/raylib-reference.md) explica una por una las partes que aquí solo mencionamos.
@@ -682,7 +843,7 @@ Debe aparecer una ventana azul. Ciérrala con **Esc**. Si la ves, raylib funcion
 
 ## Paso 4: las funciones de OpenGL que raylib no envuelve
 
-raylib dibuja con OpenGL y envuelve casi todo lo que necesita, pero no los **bloques de uniforms**: la forma en que tu shader recibe el tamaño de la ventana y el tiempo. raylib ya creó el contexto de OpenGL, así que solo hay que preguntarle dónde viven esas funciones, con `Rlgl.GetProcAddress`. Crea `Visor/Gl.cs`:
+raylib dibuja con OpenGL y ofrece en C# casi todo lo necesario, excepto los **bloques de uniforms**: la forma en que tu shader recibe el tamaño de la ventana y el tiempo. raylib ya creó el contexto de OpenGL, así que solo hay que pedirle la dirección de esas funciones, con `Rlgl.GetProcAddress`. Crea `Visor/Gl.cs`:
 
 ```csharp title="Visor/Gl.cs"
 using System.Runtime.InteropServices;
@@ -795,7 +956,7 @@ Tiene cuatro partes:
 
 - **Carga.** `LoadShaderFromMemory` recibe el texto de las dos etapas, tal como las escribió el compilador. raylib las compila y las enlaza. Como el nombre sale de la línea de comandos, el visor no necesita saber de antemano qué shaders existen: **no hay que registrar cada shader nuevo**, basta con compilarlo.
 - **La dirección de los datos.** Tu shader declara sus datos como un *bloque de uniforms* (`[uniform, layout(0, 0)]`), y cada bloque necesita una dirección. GLSL 3.30 no puede escribirla en el texto, así que el visor asigna la dirección `0` a todos los bloques del programa con `UniformBlockBinding`, y deja ahí el buffer `data` con `BindBufferBase`.
-- **El rectángulo.** Entre `Rlgl.Begin` y `Rlgl.End` van las cuatro esquinas, cada una con su `Uv`. Las posiciones van de `-1` a `1`. raylib entrega la posición en la ranura 0 y el `Uv` en la ranura 1, exactamente el orden de tu struct `Corner`.
+- **El rectángulo.** Entre `Rlgl.Begin` y `Rlgl.End` van las cuatro esquinas, cada una con su `Uv`. Las posiciones van de `-1` a `1`. raylib entrega la posición en el `location` 0 y el `Uv` en el `location` 1, exactamente el orden de tu struct `Corner`.
 - **Los datos de cada cuadro.** Si tu shader declara el tamaño de la ventana o el tiempo, el visor se los entrega: ancho, alto y segundos. Los shaders que declaran solo el reloj (`Plasma` y `BajoElAgua`) reciben primero los segundos. Todavía no usamos estos datos; en unos capítulos sabrás para qué sirven. Las líneas de la foto tampoco: son para el último shader, y si el archivo no existe se ignoran.
 
 ## Paso 6: mira tu primer shader
@@ -859,7 +1020,7 @@ El visor es un programa que hace tres cosas:
 - Dibuja un rectángulo que cubre toda la ventana (el mismo rectángulo de [Shader 1](first-shader.md)).
 - Le pone encima el shader que le indiques.
 
-Fíjate en algo: el visor **no forma parte de tu shader**. Tus shaders se quedan en `MisShaders`, sin saber nada de ventanas. El visor es solo una herramienta de trabajo, como un banco para probar piezas. Usamos {{engine}} para abrir la ventana, y a diferencia de otras rutas aquí **eliges la API gráfica**: OpenGL, OpenGL ES, Vulkan o WebGPU. Cada pestaña de este capítulo es un visor completo para una de ellas, y los shaders que escribas después son los mismos para las cuatro.
+Fíjate en algo: el visor **no forma parte de tu shader**. Tus shaders se quedan en `MisShaders` y no contienen código de ventanas. El visor es un programa aparte que solo sirve para probarlos. Usamos {{engine}} para abrir la ventana, y a diferencia de otras rutas aquí **eliges la API gráfica**: OpenGL, OpenGL ES, Vulkan o WebGPU. Cada pestaña de este capítulo es un visor completo para una de ellas, y los shaders que escribas después son los mismos para las cuatro.
 
 > [!NOTE]
 > Elige una API y **mantén la misma pestaña en todos los pasos del capítulo**. Los capítulos siguientes también tienen sus comandos en pestañas: usa siempre la tuya. Si tienes curiosidad por las demás, la guía de [{{engine}}](../engines/silknet-reference.md) explica una por una las partes que aquí solo mencionamos.
@@ -1692,7 +1853,7 @@ unsafe
 Las cuatro versiones hacen lo mismo, con las palabras de cada API:
 
 - **Carga.** Lee el archivo del shader que compiló el paso 1. Como el nombre sale de la línea de comandos, **no hay que registrar cada shader nuevo**: basta con compilarlo.
-- **El rectángulo.** Cuatro esquinas, cada una con su posición (ranura 0) y su `Uv` (ranura 1), exactamente el orden de tu struct `Corner`. Las posiciones van de `-1` a `1`.
+- **El rectángulo.** Cuatro esquinas, cada una con su posición (`location` 0) y su `Uv` (`location` 1), exactamente el orden de tu struct `Corner`. Las posiciones van de `-1` a `1`.
 - **Los datos.** El shader declara sus datos como un bloque de uniforms en la dirección `layout(0, 0)`: el visor crea un buffer de 16 bytes y lo vuelve a escribir en cada cuadro con el ancho, el alto y los segundos. Los shaders que declaran solo el reloj (`Plasma` y `BajoElAgua`) reciben primero los segundos. Todavía no usamos estos datos; en unos capítulos sabrás para qué sirven.
 - **La foto.** Si existe `pez.jpg`, se sube como textura en la dirección 1. Es para el último shader; si el archivo no existe se usa una textura blanca.
 
@@ -1757,7 +1918,7 @@ Acabas de hacer lo que harás cientos de veces: cambiar un número y ver qué pa
 
 ## Un archivo de partida
 
-Para cada capítulo siguiente vas a crear un shader nuevo. Todos arrancan igual, con el mismo `Vertex` de siempre, así que conviene tenerlo como molde. Crea `MisShaders/Plantilla.cs`:
+Para cada capítulo siguiente vas a crear un shader nuevo. Todos empiezan igual, con el mismo `Vertex`, así que conviene tener un archivo que puedas copiar. Crea `MisShaders/Plantilla.cs`:
 
 ```csharp style=glsl title="MisShaders/Plantilla.cs"
 using YotsubaShader.GlslSyntax;
@@ -1894,7 +2055,7 @@ public class Plantilla
 }
 ```
 
-El `Fragment` de esta plantilla devuelve negro (`0, 0, 0`). Es un shader que todavía no hace nada, listo para que tú le pongas lo suyo.
+El `Fragment` de esta plantilla devuelve negro (`0, 0, 0`). Es un shader que todavía no dibuja nada, preparado para que escribas tu código en él.
 
 Cuando un capítulo te diga "copia `Plantilla.cs` como `Colores.cs`", haz esto:
 
@@ -1947,6 +2108,22 @@ Comprueba que todo funciona ejecutando la plantilla. Selecciona el nodo `Visor`,
 | La ventana sale negra o vacía | Godot descartó el rectángulo o el shader falló. | Revisa el `extra_cull_margin` de `Pantalla` y el panel de Salida. |
 :::
 
+:::unity
+Comprueba que todo funciona con la plantilla. Compila, selecciona `Visor`, escribe `Plantilla` en **Nombre Shader** y pulsa **Play**. La vista Game debe quedar completamente negra.
+
+![Unity en Play con Plantilla: la vista Game completamente negra](../../assets/get-started/unity/plantilla.jpg)
+
+## Si algo falla
+
+| Qué ves | Qué significa | Qué hacer |
+|---|---|---|
+| La Console dice `No existe el shader MisShaders/Colores` | El nombre está mal escrito o falta compilar. | Revisa las mayúsculas y ejecuta `yotsuba compile`. |
+| La vista muestra el shader anterior | Unity no ha importado el archivo nuevo. | Haz clic en la ventana de Unity o usa **Assets → Refresh**. |
+| Un error `CS` con número y línea al compilar | Es un error de C# en tu shader. | Ve a esa línea y corrígela. |
+| `yotsuba: command not found` | La herramienta no está instalada o la terminal se abrió antes de instalarla. | Instálala y abre una terminal nueva. |
+| La vista sale negra con un shader que debería tener color | El proyecto no usa Built-In, o la compilación falló. | Revisa la plantilla del proyecto y la salida de la terminal. |
+:::
+
 :::raylib silknet
 Comprueba que todo funciona ejecutando la plantilla. Compílala y ábrela:
 
@@ -1972,6 +2149,6 @@ Debe abrirse una ventana completamente negra. Si la ves, estás listo.
 
 - Para ver un shader hace falta una ventana. El visor es esa ventana, y es una herramienta aparte: tus shaders no dependen de ella.
 - El ciclo de trabajo es editar, compilar con `add` y mirar con el visor.
-- `Plantilla.cs` es el molde de todos los shaders que vienen: un `Vertex` ya escrito y un `Fragment` que devuelve negro.
+- `Plantilla.cs` es el archivo que copias para empezar cada shader: un `Vertex` ya escrito y un `Fragment` que devuelve negro.
 
 Siguiente: [Los colores](colors.md).

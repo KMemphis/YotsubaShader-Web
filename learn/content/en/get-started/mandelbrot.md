@@ -14,6 +14,10 @@ You already know how to decide with `if`, repeat with loops, write your own func
 ![Godot after pressing Play: the game window shows the Mandelbrot fractal with blue edges](../../assets/get-started/godot/en/mandelbrot.gif)
 :::
 
+:::unity
+![Unity in Play mode: the Mandelbrot fractal in blue tones](../../assets/get-started/unity/mandelbrot.jpg)
+:::
+
 It is called the Mandelbrot fractal. The curious thing is that there is no image stored anywhere: that whole drawing comes from a two-line formula, repeated many times.
 
 There is no new C# in this chapter. It is proof that what you learned in the previous ones is enough to draw something as complex as this.
@@ -513,6 +517,10 @@ The viewer opens with your fractal. You will probably see it **stretched sideway
 The viewer opens with your fractal. You will probably see it **stretched sideways**. It is not a fault of the shader: it is the same problem as the oval in the [coordinates](coordinates.md) chapter. This shader converts the `Uv` into numbers without taking into account that the window is wider than tall. To see it properly, make it square: in **Project → Project Settings → Display → Window**, set **Viewport Width** and **Viewport Height** to `600` and `600`. At the end of the chapter there is a challenge to fix it in the shader itself.
 :::
 
+:::unity
+You will see the fractal **stretched horizontally**. This is not a bug in the shader: it is the same effect that turned the circle into an oval in the [coordinates](coordinates.md) chapter. The shader turns `Uv` into numbers without taking into account that the picture is wider than it is tall. To see the correct proportions, pick a square resolution in the **Game** view (the dropdown above the picture, **+** button, `600` × `600`). At the end of the chapter there is a challenge to fix it in the shader itself.
+:::
+
 If you also want to see the compiled version, in `TryIt/Program.cs` change `new Gradient()` to `new Mandelbrot()`:
 
 ```csharp title="TryIt/Program.cs"
@@ -739,6 +747,160 @@ Press **Play Scene** (`Cmd/Ctrl+R`):
 ![A red and orange Mandelbrot fractal as the sky behind dark towers, over a dark red ground](../../assets/get-started/godot/en/sky.gif)
 
 The fractal is your own code, running as the background of a 3D scene. To go back, open `viewer.tscn`: it still says `Mandelbrot`.
+:::
+
+:::unity
+## A Unity extra: the fractal as the sky of a 3D scene
+
+The fractal can be the background of a 3D scene. In this extra you add a ripple to the shader and a script that places a floor, four towers and an orange light in front of it.
+
+> [!NOTE]
+> This exercise is **optional**. When you finish, remove the component and go back to `Mandelbrot`; the rest of the tutorial does not depend on it.
+
+In Rider, create `MyShaders/MandelbrotSky.cs`:
+
+```csharp style=glsl title="MyShaders/MandelbrotSky.cs"
+using YotsubaShader.GlslSyntax;
+using YotsubaShader.GlslSyntax.Resources;
+using YotsubaShader.GlslSyntax.Types;
+using YotsubaShader.Language;
+using static YotsubaShader.GlslSyntax.Methods.Math;
+
+namespace MyShaders;
+
+public struct SkyClock
+{
+    public float Seconds;
+}
+
+public class MandelbrotSky
+{
+    [uniform, layout(0, 0)]
+    public SkyClock Sky;
+
+    [ShaderStage(Stage.Vertex)]
+    public Pixel Vertex(Corner corner)
+    {
+        Pixel pixel;
+        // z almost 0: the rectangle sits at the very back, behind every object of the scene.
+        pixel.Position = new vec4(corner.Position.X, corner.Position.Y, 0.00001f, 1f);
+        pixel.Uv = corner.Uv;
+        return pixel;
+    }
+
+    [ShaderStage(Stage.Fragment)]
+    [return: location(0)]
+    public vec4 Fragment(PixelIn pixel)
+    {
+        float t = Sky.Seconds;
+
+        // The ripple: every row of the sky is pushed sideways by a wave that travels upwards.
+        float u = pixel.Uv.X + 0.012f * sin(pixel.Uv.Y * 38f - t * 2.5f);
+        float v = pixel.Uv.Y + 0.008f * sin(pixel.Uv.X * 29f + t * 1.7f);
+
+        // A slow breathing zoom over the upper edge of the fractal.
+        float zoom = 1.1f + 0.2f * sin(t * 0.15f);
+        float cx = -0.65f + (u - 0.5f) * 3f / zoom;
+        float cy = 0.45f + (v - 0.5f) * 1.7f / zoom;
+
+        int steps = CountSteps(cx, cy);
+        float k = steps / 100f;
+        float red = clamp(k * 4f, 0f, 1f);
+        float green = clamp(k * 4f - 1.2f, 0f, 1f) * 0.55f;
+        float blue = clamp(k * 4f - 3f, 0f, 1f) * 0.25f;
+
+        // The inside of the set (all 100 steps) is the dark core of the sky.
+        float inside = step(100f, steps);
+        red = mix(red, 0.02f, inside);
+        green = mix(green, 0f, inside);
+        blue = mix(blue, 0f, inside);
+        return new vec4(red, green, blue, 1f);
+    }
+
+    public static int CountSteps(float cx, float cy)
+    {
+        float x = 0f;
+        float y = 0f;
+        int steps = 0;
+
+        while (steps < 100)
+        {
+            float newX = x * x - y * y + cx;
+            float newY = 2f * x * y + cy;
+            x = newX;
+            y = newY;
+
+            if (x * x + y * y > 4f)
+            {
+                break;
+            }
+
+            steps++;
+        }
+
+        return steps;
+    }
+}
+```
+
+The shader introduces three ideas:
+
+- **`0.00001f` as the third coordinate of the position.** That coordinate is the depth. With Metal and Direct3D, which Unity uses on macOS and Windows, a value close to `0` is the farthest possible one, so every object in the scene is drawn in front of the rectangle.
+- **The ripple.** Before computing `cx` and `cy`, you add to `Uv.X` a `sin` that depends on the height and to `Uv.Y` a `sin` that depends on the width. Both include the time, so the distortion moves.
+- **`step` and `mix` instead of an `if`.** `step(100f, steps)` is `1` when the pixel never escaped and `0` otherwise; `mix` uses that number to choose between the computed color and the dark color of the inside.
+
+Now create the script `Assets/ApocalypticSky.cs` in Unity and open it in Rider:
+
+```csharp title="UnityGame/Assets/ApocalypticSky.cs"
+using UnityEngine;
+
+// Uses the Viewer shader as a sky and builds a simple 3D scene in front of it.
+[RequireComponent(typeof(Viewer))]
+public class ApocalypticSky : MonoBehaviour
+{
+    void Start()
+    {
+        Camera mainCamera = Camera.main;
+        mainCamera.transform.position = new Vector3(0f, 1.6f, -8f);
+
+        Create(PrimitiveType.Plane, new Vector3(0f, 0f, 8f), new Vector3(8f, 1f, 8f), new Color(0.16f, 0.05f, 0.04f));
+
+        var tower = new Color(0.12f, 0.09f, 0.09f);
+        Create(PrimitiveType.Cube, new Vector3(-6f, 2.5f, 6f), new Vector3(1.6f, 5f, 1.6f), tower);
+        Create(PrimitiveType.Cube, new Vector3(-2.5f, 3.5f, 11f), new Vector3(1.6f, 7f, 1.6f), tower);
+        Create(PrimitiveType.Cube, new Vector3(3f, 2f, 7f), new Vector3(1.6f, 4f, 1.6f), tower);
+        Create(PrimitiveType.Cube, new Vector3(7f, 3f, 10f), new Vector3(1.6f, 6f, 1.6f), tower);
+
+        Light sun = FindAnyObjectByType<Light>();
+        sun.color = new Color(1f, 0.5f, 0.2f);
+    }
+
+    void Update()
+    {
+        // The sky rectangle is drawn before the rest of the scene.
+        var rectangle = GetComponent<MeshRenderer>();
+        if (rectangle != null) rectangle.sharedMaterial.renderQueue = 1000;
+    }
+
+    static void Create(PrimitiveType type, Vector3 position, Vector3 scale, Color color)
+    {
+        GameObject item = GameObject.CreatePrimitive(type);
+        item.transform.position = position;
+        item.transform.localScale = scale;
+        item.GetComponent<Renderer>().material.color = color;
+    }
+}
+```
+
+`renderQueue = 1000` makes the rectangle draw before the other objects. Compile the shader, select `Viewer`, press **Add Component**, choose **Apocalyptic Sky** and write `MandelbrotSky` in **Shader Name**:
+
+![The Inspector of the viewer object with the sky component added (names in Spanish in this capture)](../../assets/get-started/unity/cielo-escena.jpg)
+
+Press **Play**:
+
+![A red and orange Mandelbrot fractal behind four towers on a dark floor](../../assets/get-started/unity/cielo.gif)
+
+To go back to the chapter, remove the **Apocalyptic Sky** component (three-dot menu → **Remove Component**) and write `Mandelbrot` in **Shader Name**.
 :::
 
 > [!SCENE] allowed

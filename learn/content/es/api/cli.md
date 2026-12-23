@@ -129,4 +129,4 @@ Muestra el uso de cada comando y la lista de destinos. `-h` y `help` hacen lo mi
 | `YOTSUBA_DEBUG` | Ponla en `1` para imprimir la pila completa de un error interno y cada aviso de MSBuild. |
 
 > [!NOTE]
-> La CLI escribe sus mensajes en español. La lista de mensajes está en el [capítulo de Get Started sobre la CLI](../get-started/cli.md).
+> La CLI escribe sus mensajes en inglés. La lista de mensajes está en el [capítulo de Get Started sobre la CLI](../get-started/cli.md).

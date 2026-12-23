@@ -20,7 +20,7 @@ Copia `Plantilla.cs` como `Coordenadas.cs` y cambia el nombre de la clase por `C
 return new vec4(pixel.Uv.X, 0f, 0f, 1f);
 ```
 
-Aquí estamos usando la posición del píxel como si fuera la cantidad de rojo. Ejecuta el ciclo de trabajo:
+Aquí estamos usando la posición del píxel como cantidad de rojo. Ejecuta el ciclo de trabajo:
 
 {{register Coordenadas}}
 
@@ -28,7 +28,7 @@ Aquí estamos usando la posición del píxel como si fuera la cantidad de rojo. 
 
 Negro a la izquierda y rojo a la derecha. Lo que estás viendo es el valor de `Uv.X` dibujado como brillo: en el borde izquierdo vale `0` (sin rojo) y en el derecho vale `1` (rojo completo).
 
-Esta es la mejor herramienta para entender un shader: **convertir un número en color para poder verlo**. La vas a usar muchas veces.
+Esta es la técnica más útil para entender un shader: **convertir un número en color para poder verlo**. La vas a usar muchas veces.
 
 > [!SCENE] down
 
@@ -90,7 +90,7 @@ Juntas, hacen que el número suba de `0` a `1`, vuelva a `0`, suba otra vez, y a
 
 ![Cuatro degradados de negro a rojo, uno al lado del otro](../../assets/get-started/taller/cr4.png)
 
-Cambia el `4f` por `10f` y verás diez franjas. Cambia el `1f` del resto por `0.5f` y verás que las franjas cambian. Jugar con estos números es la mejor forma de que se te queden en la cabeza.
+Cambia el `4f` por `10f` y verás diez franjas. Cambia el `1f` del resto por `0.5f` y verás que las franjas cambian. Probar valores distintos es la mejor forma de entender qué hace cada número.
 
 > [!SCENE] center
 
@@ -129,7 +129,7 @@ Leamos la tercera línea de adentro hacia afuera:
 
 1. `dx * dx + dy * dy` es el número de antes: `0` en el centro y cada vez más grande hacia afuera.
 2. `* 4f` la hace crecer más rápido, para que el efecto llegue a los bordes.
-3. `1f - ...` le da la vuelta: ahora vale `1` en el centro (blanco) y baja hacia los bordes (negro).
+3. `1f - ...` invierte el valor: ahora vale `1` en el centro (blanco) y baja hacia los bordes (negro).
 
 ![Una mancha blanca en forma de óvalo sobre fondo negro, que se apaga hacia los bordes](../../assets/get-started/taller/cr6.png)
 
@@ -260,12 +260,20 @@ Ejecuta el ciclo de trabajo.
 ![Godot al pulsar Play: se abre la ventana del juego con la mancha blanca redonda sobre fondo negro](../../assets/get-started/godot/es/coordenadas.gif)
 :::
 
+:::unity
+![Unity en Play: un círculo blanco difuminado sobre fondo negro](../../assets/get-started/unity/coordenadas.jpg)
+:::
+
 :::xna raylib silknet
 Ahora sí es un círculo. Prueba una cosa más: estira la ventana con el ratón (o cambia el `800` y el `450` en `Visor/Program.cs`). El círculo sigue siendo redondo, porque el shader vuelve a calcular el aspecto con cada medida nueva.
 :::
 
 :::godot
 Ahora sí es un círculo. Prueba una cosa más: estira la ventana con el ratón (o cambia **Viewport Width** y **Viewport Height** en **Proyecto → Configuración del proyecto → Display → Window**). El círculo sigue siendo redondo, porque el shader vuelve a calcular el aspecto con cada medida nueva.
+:::
+
+:::unity
+Ahora sí es un círculo. Para comprobarlo, cambia la proporción de la vista **Game** (la lista desplegable que hay sobre la imagen) y vuelve a pulsar **Play**. El círculo sigue siendo redondo, porque el visor envía el ancho y el alto en cada fotograma y el shader calcula `aspecto` con esos valores.
 :::
 
 > [!NOTE]

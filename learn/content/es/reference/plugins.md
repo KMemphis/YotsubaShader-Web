@@ -4,7 +4,7 @@ summary: Instala, actualiza y usa los plugins que añaden formatos de engine al 
 order: 8
 ---
 
-El compilador trae SPIR-V, GLSL, GLSL ES, HLSL, Metal, WGSL y C++. Cualquier otro formato es un **plugin**: un paquete NuGet pequeño que le enseña a la CLI una salida más. Hoy existen los plugins de MonoGame, KNI, FNA y Godot.
+El compilador trae SPIR-V, GLSL, GLSL ES, HLSL, Metal, WGSL y C++. Cualquier otro formato es un **plugin**: un paquete NuGet pequeño que le enseña a la CLI una salida más. Hoy existen los plugins de MonoGame, KNI, FNA, Godot y Unity.
 
 Un plugin lo usa solo la CLI, mientras compila. Tu juego no lo referencia.
 
@@ -49,6 +49,7 @@ Códigos de salida: `0` si todo sale bien, `1` cuando falla el plugin o la red, 
 | `kni` | `kni` (o `kni-webgl`) | `YotsubaShader.Extensions.KNI` | `.knifx` | `ToKNIWebGL_FX()` |
 | `fna` | `fna` | `YotsubaShader.Extensions.FNA` | `.fxb` | `ToFNA_FX()` |
 | `godot` | `godot` (o `gdshader`) | `YotsubaShader.Extensions.Godot` | `.gdshader`, uno por tipo (`Spatial`, `CanvasItem`) | `ToGodotShader(GodotShaderType)` |
+| `unity` | `unity` | `YotsubaShader.Extensions.Unity` | `.shader` o `.compute` | `ToUnity(UnityShader)` |
 
 Cada entrada del catálogo declara su nombre, descripción, paquete, extensión, el método que genera `add` y, opcionalmente, un enum de opciones con sus valores y si el resultado es texto. `add` y `compile` leen esa entrada para decidir qué escribir.
 
@@ -64,6 +65,6 @@ Cada entrada del catálogo declara su nombre, descripción, paquete, extensión,
 
 Un paquete de plugin contiene un ensamblado con una clase que implementa `IShaderTargetBackend`. La CLI lo carga en su propio contexto, crea la clase y llama a su método `Compile` una vez por shader (y una vez por opción, cuando el plugin tiene opciones). `Compile` recibe el shader compilado y el valor numérico de la opción, y devuelve los bytes del archivo. En los formatos de texto, esos bytes son texto UTF-8.
 
-Para los detalles de cada plugin en su engine (cómo el engine carga lo que se genera, datos de vértice, uniforms), mira [MonoGame](../engines/monogame-reference.md), [KNI](../engines/kni-reference.md), [FNA](../engines/fna-reference.md) y [Godot](../engines/godot-reference.md).
+Para los detalles de cada plugin en su engine (cómo el engine carga lo que se genera, datos de vértice, uniforms), mira [MonoGame](../engines/monogame-reference.md), [KNI](../engines/kni-reference.md), [FNA](../engines/fna-reference.md), [Godot](../engines/godot-reference.md) y [Unity](../engines/unity-reference.md).
 
 Los comandos que usan plugins son [`compile`](compile.md) y [`add`](add.md).
