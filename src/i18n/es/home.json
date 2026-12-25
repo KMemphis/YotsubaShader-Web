@@ -132,5 +132,8 @@
  "Projects built with Yotsuba Shader.": "Proyectos hechos con Yotsuba Shader.",
  "Battleship": "Battleship",
  "A complete game that runs on 76 shaders written in C# with Yotsuba Shader.": "Un juego completo que funciona con 76 shaders escritos en C# con Yotsuba Shader.",
- "Want to add yours? Send the request to <a href=\"mailto:hello@yotsubashader.com\">hello@yotsubashader.com</a>.": "¿Quieres añadir el tuyo? Envía la solicitud a <a href=\"mailto:hello@yotsubashader.com\">hello@yotsubashader.com</a>."
+ "Want to add yours? Send the request to <a href=\"mailto:hello@yotsubashader.com\">hello@yotsubashader.com</a>.": "¿Quieres añadir el tuyo? Envía la solicitud a <a href=\"mailto:hello@yotsubashader.com\">hello@yotsubashader.com</a>.",
+  "Still too complicated? <span class=\"studio-cta-grad\">Try YotsubaShader AI Studio.</span>": "¿Sigue siendo complicado? <span class=\"studio-cta-grad\">Prueba YotsubaShader AI Studio.</span>",
+  "Upload your model, describe the effect you want and let the AI write the shader for you.": "Sube tu modelo, describe el efecto que quieres y deja que la IA escriba el shader por ti.",
+  "Open AI Studio": "Abrir AI Studio"
 }

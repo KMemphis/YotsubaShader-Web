@@ -32,6 +32,21 @@ const home = {
   <hr class="hero-rule">
 </section>
 
+<section class="studio-cta" aria-labelledby="studio-cta-title">
+  <div class="container">
+    <div class="studio-cta-card">
+      <div class="studio-cta-copy">
+        <h2 class="h-lg" id="studio-cta-title">Still too complicated? <span class="studio-cta-grad">Try YotsubaShader AI Studio.</span></h2>
+        <p>Upload your model, describe the effect you want and let the AI write the shader for you.</p>
+        <a class="btn btn-primary" href="https://studio.yotsubashader.com">Open AI Studio ${icon('arrow-right')}</a>
+      </div>
+      <div class="studio-cta-art" aria-hidden="true">
+        ${['tigre-espectral', 'pulpo', 'esfera-armilar'].map((name) => `<img src="/img/studio/${name}.webp" alt="" width="360" height="480" loading="lazy">`).join('')}
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section engines-home" id="engines" aria-labelledby="engines-home-title">
   <div class="container">
     <div class="center">

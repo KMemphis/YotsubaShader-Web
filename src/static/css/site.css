@@ -1028,3 +1028,21 @@ main { position: relative; }
 .thumb-link { position: absolute; inset: 0; z-index: 1; }
 /* In a card the thumbnail goes edge to edge, flush with the top and the sides (the card has 36px of padding). */
 .panel .thumb { margin: -36px -36px 24px; border: 0; border-radius: var(--radius) var(--radius) 0 0; }
+
+/* Home: banner to YotsubaShader AI Studio, right under the hero. */
+.studio-cta { padding-top: clamp(40px, 6vw, 72px); }
+.studio-cta-card { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 32px; padding: clamp(28px, 4.5vw, 52px); border: 1px solid transparent; border-radius: var(--radius); background: radial-gradient(120% 140% at 100% 0%, rgba(197, 163, 255, .2), transparent 55%) padding-box, linear-gradient(#100f15, #100f15) padding-box, var(--wm-grad) border-box; }
+.studio-cta-copy h2 { font-size: clamp(25px, 2.9vw, 36px); }
+.studio-cta-copy p { margin: 16px 0 26px; font-size: 19px; line-height: 1.45; color: var(--text-4); }
+.studio-cta-grad { display: block; text-wrap: balance; background: var(--wm-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.studio-cta-art { display: flex; justify-content: center; align-items: center; }
+.studio-cta-art img { width: 36%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0, 0, 0, .55); transition: transform .3s; }
+.studio-cta-art img:nth-child(1) { transform: rotate(-7deg) translateX(14%); }
+.studio-cta-art img:nth-child(2) { width: 42%; position: relative; z-index: 1; }
+.studio-cta-art img:nth-child(3) { transform: rotate(7deg) translateX(-14%); }
+.studio-cta-card:hover img:nth-child(1) { transform: rotate(-10deg) translateX(6%); }
+.studio-cta-card:hover img:nth-child(3) { transform: rotate(10deg) translateX(-6%); }
+@media (max-width: 760px) {
+  .studio-cta-card { grid-template-columns: minmax(0, 1fr); text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .studio-cta-art img { transition: none; } }
