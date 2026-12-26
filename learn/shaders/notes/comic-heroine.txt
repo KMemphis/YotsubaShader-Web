@@ -1,0 +1,46 @@
+summary: A character drawn in flat colors, with halftone dots in the shadows and ink lines that change as in hand-drawn animation. | Un personaje dibujado con colores planos, con puntos de trama en las sombras y líneas de tinta que cambian como en la animación hecha a mano.
+idea: Printed comics have no gradients. They use a few flat inks, dots for the shadows and black lines. So the usual light is not multiplied by the color; it is only used to decide how large the dots are. | El cómic impreso no tiene degradados. Usa pocas tintas planas, puntos para las sombras y líneas negras. Por eso la luz no se multiplica por el color: solo sirve para decidir el tamaño de los puntos.
+idea: The outline is a separate layer: a slightly larger copy of the model, in black, of which only the back faces are drawn. | El contorno es una capa aparte: una copia del modelo un poco más grande, en negro, de la que solo se dibujan las caras traseras.
+=== Gloss 1
+? A highlight like the white spots of the drawing: 1 where the light bounces towards the camera. | El brillo que en el dibujo se marca en blanco: 1 donde la luz rebota hacia la cámara.
+1 The direction in which the view bounces on the surface. | La dirección en la que rebota la mirada sobre la superficie.
+1 Compares it with the direction of the light. The exponent sets the size of the highlight. | La compara con la dirección de la luz. El exponente indica el tamaño del brillo.
+=== Surface 1
+# Prepare the values | Preparar los valores
+1 The time in 8 steps per loop. The lines will change in jumps and not continuously. | El tiempo en 8 pasos por bucle. Las líneas cambiarán a saltos y no de forma continua.
+1 How much light the surface receives, from −1 to 1. The negative values are the shadow. | Cuánta luz recibe la superficie, de −1 a 1. Los valores negativos son la sombra.
+# Reduce the texture to a few inks | Reducir la textura a unas pocas tintas
+? `step` returns only 0 or 1. Using it instead of `smoothstep` removes the gradients. | `step` devuelve solo 0 o 1. Al usarlo en lugar de `smoothstep` desaparecen los degradados.
+1 1 where the texture is blue. | 1 donde la textura es azul.
+1 First division: dark areas in black and light areas in white. | Primera división: las zonas oscuras en negro y las claras en blanco.
+1 The middle tones that are not blue become pink. | Los tonos medios que no son azules pasan a rosa.
+1 The blue areas take the blue ink. | Las zonas azules toman la tinta azul.
+1 The skin has its own flat color, with a little of the texture so that the face is still recognized. | La piel tiene su propio color plano, con un poco de la textura para que se siga reconociendo la cara.
+# Shadows made of dots | Sombras hechas con puntos
+1 The coordinates rotated 45° (0.7071 is the cosine and the sine of that angle) and multiplied by 46, which is the number of dots per unit. Printed dot patterns are rotated so that they are less noticeable. | Las coordenadas giradas 45° (0.7071 es el coseno y el seno de ese ángulo) y multiplicadas por 46, el número de puntos por unidad. Las tramas impresas se giran para que se noten menos.
+1 The distance to the center of the nearest dot. | La distancia al centro del punto más cercano.
+1 The amount of shadow, from 0 in the light to 1 in the dark. | La cantidad de sombra, de 0 en la luz a 1 en lo oscuro.
+1 Draws the dot if the distance is less than the shadow. The darker the area, the larger the dots, until they touch each other. | Dibuja el punto si la distancia es menor que la sombra. Cuanto más oscura es la zona, más grandes son los puntos, hasta que se tocan.
+1 The darkest part has a flat shadow, without dots. | La parte más oscura tiene una sombra plana, sin puntos.
+2 The shadow ink, mixed with the color of the area, applied where there are dots or flat shadow. | La tinta de sombra, mezclada con el color de la zona, aplicada donde hay puntos o sombra plana.
+# Ink lines | Líneas de tinta
+1 A noise that changes with each of the 8 steps. It will move the lines a little. | Un ruido que cambia en cada uno de los 8 pasos. Moverá un poco las líneas.
+1 Diagonal strokes in the areas that receive the least light. | Trazos diagonales en las zonas que reciben menos luz.
+1 The lines of the texture, read at a position altered by the noise. That is why they tremble. | Las líneas de la textura, leídas en una posición alterada por el ruido. Por eso tiemblan.
+1 Paints both in black, a little less on the skin. | Pinta ambas en negro, un poco menos en la piel.
+# Highlights | Brillos
+2 White highlights with a hard edge: `step` again avoids the gradient. | Brillos blancos de borde duro: otra vez `step` evita el degradado.
+2 A yellow band on the right side of the outline, a light from behind used often in comics. | Una franja amarilla en el lado derecho del contorno, una luz desde atrás muy usada en los cómics.
+=== Displace 1
+? Alters the shape slightly in each step, because in hand-drawn animation no two frames are identical. | Altera un poco la forma en cada paso, porque en la animación hecha a mano no hay dos fotogramas idénticos.
+1 The same 8 steps as in the color. | Los mismos 8 pasos que en el color.
+1 A noise that changes with each step moves the surface up to 0.0035. | Un ruido que cambia en cada paso mueve la superficie hasta 0.0035.
+=== Surface 2
+# The black outline | El contorno negro
+? Only the back faces of this enlarged copy are drawn. The model hides all of them except the edge that sticks out, and that edge is the outline. | De esta copia agrandada solo se dibujan las caras traseras. El modelo las tapa todas menos el borde que sobresale, y ese borde es el contorno.
+1 The darkest color of the palette. | El color más oscuro de la paleta.
+1 Opaque as soon as `Intensity` exceeds 0.62. | Opaco en cuanto `Intensity` pasa de 0.62.
+=== Displace 2
+? Sets the thickness of the outline. | Indica el grosor del contorno.
+1 A noise that changes with time. | Un ruido que cambia con el tiempo.
+1 The base thickness plus the noise, so that the line is not uniform. `Width` scales it. | El grosor base más el ruido, para que la línea no sea uniforme. `Width` lo escala.

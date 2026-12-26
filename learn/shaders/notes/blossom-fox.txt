@@ -1,0 +1,31 @@
+summary: A pearl-white fox with pink areas, flowers on its fur and gold details. | Un zorro blanco perla con zonas rosas, flores en el pelaje y detalles dorados.
+idea: The flowers must have five petals and an exact position, so noise is not useful here. The surface is divided into squares and in each one a flower is drawn using its angle and its distance to the center. | Las flores deben tener cinco pétalos y una posición exacta, así que aquí no sirve el ruido. La superficie se divide en cuadrados y en cada uno se dibuja una flor con su ángulo y su distancia al centro.
+=== Surface 1
+# Identify the parts | Identificar las partes
+2 The red areas and the green areas of the texture. Each will have its own material. | Las zonas rojas y las zonas verdes de la textura. Cada una tendrá su propio material.
+# The pearl fur | El pelaje perla
+1 A very soft and slow noise for the color changes. | Un ruido muy suave y lento para los cambios de color.
+1 Where the noise is high the fur turns pink. The part with `abs` adds more pink away from the middle of the body. | Donde el ruido es alto el pelaje se vuelve rosa. La parte con `abs` añade más rosa lejos de la mitad del cuerpo.
+1 The light: a minimum, plus the simple light multiplied by the texture so that the hair is still visible. | La luz: un mínimo, más la luz sencilla multiplicada por la textura para que se siga viendo el pelo.
+1 Mixes white and pink, applies the light and adds a soft highlight. | Mezcla el blanco y el rosa, aplica la luz y suma un brillo suave.
+# Draw the flowers | Dibujar las flores
+? Inside each square two things are needed: the distance to the center, to know where the petal ends, and the angle, to make that limit go in and out five times. | Dentro de cada cuadrado hacen falta dos cosas: la distancia al centro, para saber dónde termina el pétalo, y el ángulo, para que ese límite entre y salga cinco veces.
+1 Flat coordinates multiplied by 6.5: that many squares per unit. | Coordenadas planas multiplicadas por 6.5: ese número de cuadrados por unidad.
+1 The angle around the center of the square. The time rotates the flower by one petal per loop (1.25664 is a fifth of a turn), so the end matches the start. | El ángulo alrededor del centro del cuadrado. El tiempo gira la flor un pétalo por bucle (1.25664 es un quinto de vuelta), así que el final coincide con el principio.
+1 Repeats the angle five times. The result goes from 0 on one side of the petal to 1 on the other, and that repeats five times. | Repite el ángulo cinco veces. El resultado va de 0 en un lado del pétalo a 1 en el otro, y se repite cinco veces.
+1 The distance to the center of the square. | La distancia al centro del cuadrado.
+1 A random number for each square. | Un número aleatorio para cada cuadrado.
+1 The flower opens and closes a little, each one at its own moment. | La flor se abre y se cierra un poco, cada una en su momento.
+1 The limit of the petal at this angle: 0.22 between petals and 0.42 at the tip. The square root makes the tips round. | El límite del pétalo en este ángulo: 0.22 entre pétalos y 0.42 en la punta. La raíz cuadrada redondea las puntas.
+1 1 if the distance is less than that limit. `step` leaves some squares without a flower according to the `Flowers` control, and the last factor removes them around the neck. | 1 si la distancia es menor que ese límite. `step` deja algunos cuadrados sin flor según el control `Flowers`, y el último factor las quita alrededor del cuello.
+1 The face: the front and upper part of the model. | La cara: la parte delantera y alta del modelo.
+2 The petal goes from dark pink in the center to light pink at the tip, and the small circle in the middle is golden. | El pétalo va de rosa oscuro en el centro a rosa claro en la punta, y el círculo pequeño del medio es dorado.
+1 Places the flowers on the fur, except on the face. | Pone las flores sobre el pelaje, menos en la cara.
+# Eyes, gold and red areas | Ojos, oro y zonas rojas
+2 The dark areas of the face are the eyes. They are painted with the darkest color. | Las zonas oscuras de la cara son los ojos. Se pintan con el color más oscuro.
+1 The gold: the last color of the palette with the reflection. | El oro: el último color de la paleta con el reflejo.
+1 The gold goes in the green areas and the dark pink in the red ones. | El oro va en las zonas verdes y el rosa oscuro en las rojas.
+=== Displace 1
+? A slow movement of the body that leaves the paws still. | Un movimiento lento del cuerpo que deja quietas las patas.
+1 A diagonal wave, once per loop. | Una onda en diagonal, una vez por bucle.
+1 The surface moves up to 0.006. The threshold by height keeps the paws on the ground. | La superficie se mueve hasta 0.006. El umbral por altura mantiene las patas en el suelo.

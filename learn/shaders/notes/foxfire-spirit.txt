@@ -1,0 +1,28 @@
+summary: A spirit fox with blue fur, symmetrical marks and blue fire on its body. | Un zorro espíritu de pelaje azul, con marcas simétricas y fuego azul en el cuerpo.
+idea: The marks of a spirit animal are symmetrical and curved. The symmetry is obtained by using `abs(p.X)`, which gives the same value on both sides, and the curves by repeating a smooth noise several times. | Las marcas de un animal espiritual son simétricas y curvas. La simetría se obtiene usando `abs(p.X)`, que da el mismo valor a los dos lados, y las curvas repitiendo varias veces un ruido suave.
+=== Surface 1
+# Separate the parts | Separar las partes
+2 The red ribbons and the green details, by their color. | Las cintas rojas y los detalles verdes, por su color.
+1 The base with snow, by its height. | La base con nieve, por su altura.
+# The blue fur | El pelaje azul
+1 The brightness of the texture and the light choose between a dark blue and a very light one. | El brillo de la textura y la luz eligen entre un azul oscuro y uno muy claro.
+1 A soft highlight. | Un brillo suave.
+# The marks | Las marcas
+1 The position with X without sign: both sides receive the same value. The 0.02 is the center of the model. | La posición con X sin signo: los dos lados reciben el mismo valor. El 0.02 es el centro del modelo.
+2 A smooth noise repeated 4 times. The result is 1 along curved lines. | Un ruido suave repetido 4 veces. El resultado es 1 a lo largo de líneas curvas.
+1 A light that rises through the marks; adding the noise makes each curve light up at a different moment. | Una luz que sube por las marcas; sumar el ruido hace que cada curva se encienda en un momento distinto.
+1 The threshold gives the line a defined edge. | El umbral le da a la línea un borde definido.
+1 Paints the line in saturated blue and adds a glow around it. | Pinta la línea en azul intenso y suma un resplandor alrededor.
+# The fire on the body | El fuego del cuerpo
+2 A noise that rises. Where it is high there is fire, and it is easier near the ground. | Un ruido que sube. Donde es alto hay fuego, y es más fácil cerca del suelo.
+1 Adds blue light where there is fire. | Suma luz azul donde hay fuego.
+# Eyes, ribbons and base | Ojos, cintas y base
+2 The dark areas at the front of the head are the eyes. They are painted in a light, bright color. | Las zonas oscuras en la parte delantera de la cabeza son los ojos. Se pintan de un color claro y brillante.
+1 The red ribbon, with its light and a slight shine. | La cinta roja, con su luz y un poco de brillo.
+1 The base receives the light of the fire. | La base recibe la luz del fuego.
+1 Places each material in its area. | Pone cada material en su zona.
+=== Displace 1
+? Raises the fur where there is fire. | Levanta el pelaje donde hay fuego.
+1 The body, without the paws or the face. | El cuerpo, sin las patas ni la cara.
+1 A noise that rises with the same speed as the fire. | Un ruido que sube a la misma velocidad que el fuego.
+1 Squaring the noise leaves only the high peaks. | Elevar el ruido al cuadrado deja solo los picos altos.

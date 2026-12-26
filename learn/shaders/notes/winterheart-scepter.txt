@@ -1,0 +1,35 @@
+summary: A silver scepter with frost, icicles and a snowflake that turns inside its sphere. | Un cetro de plata con escarcha, carámbanos y un copo de nieve que gira dentro de su esfera.
+idea: A snowflake has six equal branches, and each one is symmetrical. So it is enough to draw half a branch: the angle is folded until any point falls on it. | Un copo de nieve tiene seis ramas iguales, y cada una es simétrica. Por eso basta con dibujar media rama: el ángulo se pliega hasta que cualquier punto cae en ella.
+=== Flake 1
+? Draws a snowflake. It receives the position with respect to its center. | Dibuja un copo de nieve. Recibe la posición respecto a su centro.
+1 The angle, in sixths of a turn. | El ángulo, en sextos de vuelta.
+1 Folds each sixth in half: this is where the symmetry comes from. The result returns to radians. | Pliega cada sexto por la mitad: de aquí sale la simetría. El resultado vuelve a radianes.
+2 The position in that half branch: along it and away from it. | La posición en esa media rama: a lo largo de ella y separándose de ella.
+1 The main branch: a thin line of limited length. | La rama principal: una línea fina de longitud limitada.
+1 The small branches: diagonal lines repeated along the main one, shorter at the ends. | Las ramas pequeñas: líneas diagonales repetidas a lo largo de la principal, más cortas en los extremos.
+1 The sum of both. | La suma de las dos.
+=== Surface 1
+# Locate the parts | Situar las partes
+1 The position with respect to the center of the sphere at the tip. | La posición respecto al centro de la esfera de la punta.
+1 The position along the scepter, from 0 at the bottom to 1 at the tip. | La posición a lo largo del cetro, de 0 abajo a 1 en la punta.
+1 1 inside the sphere. | 1 dentro de la esfera.
+# Silver and frost | Plata y escarcha
+1 A fine noise: the grain of the frost. | Un ruido fino: el grano de la escarcha.
+1 Bluish silver, with strong reflections. | Plata azulada, con reflejos marcados.
+1 The frost covers above all what looks up. `Ice` increases the amount. | La escarcha cubre sobre todo lo que mira hacia arriba. `Ice` aumenta la cantidad.
+1 Frost, white and matte, over the silver. | Escarcha, blanca y mate, sobre la plata.
+2 A light that goes up through the engravings. | Una luz que sube por los grabados.
+# The snowflake | El copo de nieve
+1 The position as it is seen from the camera, so that the flake always faces it. | La posición tal como se ve desde la cámara, para que el copo la mire siempre.
+1 It turns a sixth of a turn per loop. As the flake has six equal branches, the end coincides with the beginning. | Gira un sexto de vuelta por bucle. Como el copo tiene seis ramas iguales, el final coincide con el principio.
+1 Turns the position and draws the flake. | Gira la posición y dibuja el copo.
+# The interior of the sphere | El interior de la esfera
+1 Small points that fall: the snow. `Storm` increases the amount. | Puntos pequeños que caen: la nieve. `Storm` aumenta la cantidad.
+1 A soft mist that moves. | Una niebla suave que se mueve.
+1 Joins mist, flake, snow, highlights and the lit edge. | Une la niebla, el copo, la nieve, los brillos y el borde iluminado.
+1 The sphere replaces the silver. | La esfera sustituye a la plata.
+=== Displace 1
+? Enlarges the sphere and creates icicles. | Agranda la esfera y crea carámbanos.
+2 The distance to the center of the sphere, and the sphere. | La distancia al centro de la esfera, y la esfera.
+1 A noise raised to the fourth: isolated points. | Un ruido elevado a la cuarta: puntos aislados.
+1 Those points go down where the surface does not look up. The sphere does not have any. | Esos puntos bajan donde la superficie no mira hacia arriba. La esfera no tiene ninguno.

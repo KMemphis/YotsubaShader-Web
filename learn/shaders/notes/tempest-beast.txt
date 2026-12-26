@@ -1,0 +1,22 @@
+summary: A beast with a storm inside its body, with clouds that lightning lights up from within. | Una bestia con una tormenta dentro del cuerpo, con nubes que los relámpagos iluminan por dentro.
+idea: The flash of lightning lights up a cloud from one point. So for each flash a random position is chosen, and the light decreases with the distance to it. | El destello de un relámpago ilumina la nube desde un punto. Por eso para cada destello se elige una posición al azar, y la luz baja con la distancia a ella.
+=== Surface 1
+# The clouds | Las nubes
+1 The position inside the body: the view is added so that the clouds seem deep. | La posición dentro del cuerpo: se suma la mirada para que las nubes parezcan profundas.
+2 A noise shifted by another gives the shape of the clouds. | Un ruido desplazado por otro da la forma de las nubes.
+1 Separates cloud from clear space. | Separa la nube del espacio despejado.
+# The flash | El destello
+2 The number of the flash, 8 per loop, and how long ago it started, from 0 to 1. | El número del destello, 8 por bucle, y cuánto hace que empezó, de 0 a 1.
+1 A random position inside the body for that flash. | Una posición al azar dentro del cuerpo para ese destello.
+1 The light, which decreases with the distance to that position. | La luz, que baja con la distancia a esa posición.
+1 It fades with time and flickers four times. `Flash` sets the strength. | Se apaga con el tiempo y parpadea cuatro veces. `Flash` indica la fuerza.
+2 The line of the bolt, different in each flash and stronger near it. | La línea del relámpago, distinta en cada destello y más fuerte cerca de él.
+# The color | El color
+1 Dark clouds with highlights. | Nubes oscuras con brillos.
+1 The flash lights the dense clouds above all, and the bolt is added on top. | El destello ilumina sobre todo las nubes densas, y el relámpago se suma encima.
+2 The red parts, such as the eyes, are painted in the lightest color. | Las partes rojas, como los ojos, se pintan del color más claro.
+1 The light of the outline, which increases with the flash. | La luz del contorno, que aumenta con el destello.
+=== Displace 1
+? The clouds change the shape of the body. | Las nubes cambian la forma del cuerpo.
+1 A large noise that rises. | Un ruido grande que sube.
+1 Subtracting 0.4 makes some areas go inwards. `Clouds` sets the strength. | Restar 0.4 hace que algunas zonas vayan hacia dentro. `Clouds` indica la fuerza.

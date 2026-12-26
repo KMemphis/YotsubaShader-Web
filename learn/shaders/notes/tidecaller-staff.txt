@@ -1,0 +1,34 @@
+summary: A staff with a stream of water that goes up around it and a small sea inside its sphere. | Un bastón con una corriente de agua que sube a su alrededor y un mar pequeño dentro de su esfera.
+idea: The sphere contains a complete scene: sky, sea and waves. It is made with a single comparison: whether the point is above or below a line that moves. | La esfera contiene una escena completa: cielo, mar y olas. Se hace con una sola comparación: si el punto está por encima o por debajo de una línea que se mueve.
+=== Caustic 1
+? The network of light lines that is seen at the bottom of the water. | La red de líneas de luz que se ve en el fondo del agua.
+2 Two noises that move in opposite directions. | Dos ruidos que se mueven en direcciones opuestas.
+1 The line appears where both are worth the same. The high power makes it thin. | La línea aparece donde los dos valen lo mismo. La potencia alta la hace fina.
+=== Surface 1
+# Locate the parts | Situar las partes
+1 The position with respect to the center of the sphere at the tip. | La posición respecto al centro de la esfera de la punta.
+1 The position along the staff, from 0 at the bottom to 1 at the tip. | La posición a lo largo del bastón, de 0 abajo a 1 en la punta.
+1 The position across the staff. | La posición a lo ancho del bastón.
+1 1 inside the sphere. | 1 dentro de la esfera.
+1 The strongest highlights: they give the wet appearance. | Los brillos más fuertes: dan el aspecto mojado.
+1 Dark wet stone. | Piedra oscura mojada.
+# The stream that goes up | La corriente que sube
+1 The angle around the staff, in turns. | El ángulo alrededor del bastón, en vueltas.
+1 Angle plus length gives a spiral of 4 turns, which advances twice per loop. The noise makes it irregular. | Ángulo más longitud da una espiral de 4 vueltas, que avanza dos veces por bucle. El ruido la hace irregular.
+2 The interior of the stream, and the foam on its two edges. | El interior de la corriente, y la espuma en sus dos bordes.
+2 The water, with the network of light. | El agua, con la red de luz.
+1 Water on the stone and foam, with the `Water` and `Foam` controls. | Agua sobre la piedra y espuma, con los controles `Water` y `Foam`.
+# The sea in the sphere | El mar de la esfera
+1 The height of the water: the sum of two waves of different sizes. | La altura del agua: la suma de dos olas de distinto tamaño.
+1 1 below that height. | 1 por debajo de esa altura.
+1 A line of foam exactly at the surface of the water. | Una línea de espuma justo en la superficie del agua.
+2 The sky, lighter upwards, and the sea, with its network of light. | El cielo, más claro hacia arriba, y el mar, con su red de luz.
+1 Joins sky, sea, foam and the highlights of the glass. | Une el cielo, el mar, la espuma y los brillos del cristal.
+1 The sphere replaces the stone. | La esfera sustituye a la piedra.
+# Light around it | Luz alrededor
+2 The part of the staff near the sphere receives its light, and so does the outline. | La parte del bastón cercana a la esfera recibe su luz, y también el contorno.
+=== Displace 1
+? Enlarges the sphere and gives relief to the stream. | Agranda la esfera y da relieve a la corriente.
+2 The position with respect to the sphere, and the sphere. | La posición respecto a la esfera, y la esfera.
+1 The position along the staff. | La posición a lo largo del bastón.
+1 0.022 for the sphere, and waves that go up through the rest. | 0.022 para la esfera, y ondas que suben por el resto.

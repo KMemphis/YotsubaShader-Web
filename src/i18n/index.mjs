@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { galleryTexts } from '../shader-gallery.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -36,6 +37,8 @@ function loadLocale(locale) {
       else for (const [k, v] of Object.entries(data)) dict.set(k, v);
     }
   }
+  // names of the shader examples: they are already translated in learn/shaders/effects
+  if (locale !== 'en') for (const [k, v] of Object.entries(galleryTexts(locale))) dict.set(k, v);
   const entry = { id: locale, dict, comments, ui, keep, used: new Set(), missing: new Set(), missingComments: new Set() };
   cache.set(locale, entry);
   return entry;

@@ -1,0 +1,29 @@
+summary: An orrery whose globe is a planet with oceans, continents, clouds and city lights on the night side. | Un planetario cuyo globo es un planeta con océanos, continentes, nubes y luces de ciudades en el lado de noche.
+idea: A continent is the part of a noise that exceeds a level, and the sea is the rest. The same value also gives the depth of the water and the height of the mountains. | Un continente es la parte de un ruido que supera un nivel, y el mar es el resto. Ese mismo valor da también la profundidad del agua y la altura de las montañas.
+idea: The planet turns but the sun does not. That is why the map is drawn with a rotated position and the light with the original normal. | El planeta gira pero el sol no. Por eso el mapa se dibuja con una posición girada y la luz con la normal original.
+=== Surface 1
+# Locate and turn the globe | Situar y girar el globo
+2 The position from the center of the globe, with radius 1, and the mask that separates it from the metal. | La posición desde el centro del globo, con radio 1, y la máscara que lo separa del metal.
+2 The same position rotated around the vertical axis, one turn per loop. | La misma posición girada alrededor del eje vertical, una vuelta por bucle.
+1 The direction of the sun, which does not change. | La dirección del sol, que no cambia.
+# Sea and land | Mar y tierra
+3 The height of the terrain: a large noise with the shape of the continents and a fine one for the coasts. | La altura del terreno: un ruido grande con la forma de los continentes y otro fino para las costas.
+1 1 on land. The very narrow margin gives a defined coast. | 1 en tierra. El margen tan estrecho da una costa definida.
+1 1 on the day side and 0 on the night side. | 1 en el lado de día y 0 en el de noche.
+1 The sea, lighter near the coast because there is less depth. | El mar, más claro cerca de la costa porque hay menos profundidad.
+1 The reflection of the sun, only on the water. | El reflejo del sol, solo en el agua.
+2 The land: green in the low areas, brown in the high ones and white at the poles. | La tierra: verde en las zonas bajas, marrón en las altas y blanca en los polos.
+1 Joins sea and land, with the light of the day. | Une el mar y la tierra, con la luz del día.
+# Clouds and cities | Nubes y ciudades
+2 A noise shifted by another, which gives curved clouds. | Un ruido desplazado por otro, que da nubes curvas.
+2 The `Clouds` control increases the covered area. The clouds go over everything. | El control `Clouds` aumenta la zona cubierta. Las nubes van encima de todo.
+2 Small points of light: only on land, on the night side and where there are no clouds. | Puntos de luz pequeños: solo en tierra, en el lado de noche y donde no hay nubes.
+# The atmosphere | La atmósfera
+2 A blue layer at the edge of the globe, stronger on the day side. | Una capa azul en el borde del globo, más fuerte en el lado de día.
+# The metal | El metal
+1 Gold with reflections for the structure. | Oro con reflejos para la estructura.
+1 The planet on the globe and the gold on the rest. | El planeta en el globo y el oro en el resto.
+=== Displace 1
+? A minimal movement of the rings, without moving the globe or the base. | Un movimiento mínimo de los anillos, sin mover el globo ni la base.
+1 The area of the rings: outside the globe and above the base. | La zona de los anillos: fuera del globo y por encima de la base.
+1 A slow rise and fall of 0.006. | Una subida y bajada lenta de 0.006.

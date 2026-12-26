@@ -1,0 +1,23 @@
+summary: A wolf with silver fur, pearl bones and moonstones that shine from inside. | Un lobo de pelaje plateado, huesos de nácar y piedras de luna que brillan por dentro.
+idea: Silver fur is not gray: it is a dark blue with many strong highlights. Most of the light comes from the reflection, and a fine relief divides it into hairs. | El pelaje plateado no es gris: es un azul oscuro con muchos brillos marcados. La mayor parte de la luz viene del reflejo, y un relieve fino la divide en pelos.
+=== Surface 1
+# Separate the materials | Separar los materiales
+2 The blue stones and the light bones. | Las piedras azules y los huesos claros.
+# The silver fur | El pelaje plateado
+1 Adds a fine relief to that of the texture. | Suma un relieve fino al de la textura.
+2 A noise that rises, with a threshold: areas of light that go through the fur. | Un ruido que sube, con un umbral: zonas de luz que recorren el pelaje.
+1 Dark blue with the texture, plus the reflection, which gives the silver. | Azul oscuro con la textura, más el reflejo, que da la plata.
+1 Adds the areas of light, with the `Flow` control. | Suma las zonas de luz, con el control `Flow`.
+# The bones | Los huesos
+2 A light, slightly glossy material, in its area. | Un material claro y algo brillante, en su zona.
+# The moonstones | Las piedras de luna
+2 A noise whose position depends on the view, so that it seems to be inside the stone. | Un ruido cuya posición depende de la mirada, para que parezca estar dentro de la piedra.
+1 The color with that noise, white highlights and light in the densest areas. | El color con ese ruido, brillos blancos y luz en las zonas más densas.
+1 Places the stones. | Coloca las piedras.
+# Eyes and horns | Ojos y cuernos
+2 The eyes: the blue areas of the head. They receive more light, with a slow pulse. | Los ojos: las zonas azules de la cabeza. Reciben más luz, con un pulso lento.
+2 The horns, by their position, in polished silver. | Los cuernos, por su posición, en plata pulida.
+=== Displace 1
+? A slow movement of the fur. | Un movimiento lento del pelaje.
+1 A large noise that rises, centered on 0. | Un ruido grande que sube, centrado en 0.
+1 Up to 0.006 along the normal. | Hasta 0.006 en la dirección de la normal.

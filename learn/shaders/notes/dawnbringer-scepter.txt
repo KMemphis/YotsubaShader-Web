@@ -1,0 +1,27 @@
+summary: An ivory and gold scepter with a small sun at its tip that lights the metal nearby. | Un cetro de marfil y oro con un sol pequeño en la punta que ilumina el metal cercano.
+idea: The surface of the sun has material that rises and mixes. That is obtained with two noises: the first one changes the position in which the second is read. | La superficie del sol tiene material que sube y se mezcla. Eso se obtiene con dos ruidos: el primero cambia la posición en la que se lee el segundo.
+idea: So that the sun seems to give light, the metal must also change. The gold that is close to it receives orange light that decreases with distance. | Para que el sol parezca dar luz, también tiene que cambiar el metal. El oro que está cerca recibe una luz naranja que baja con la distancia.
+=== Surface 1
+# Locate the sun and the staff | Situar el sol y el bastón
+1 The position with respect to the center of the sphere at the tip. | La posición respecto al centro de la esfera de la punta.
+1 The position along the scepter, from 0 at the bottom to 1 at the tip. (0.559, 0.829) is its direction. | La posición a lo largo del cetro, de 0 abajo a 1 en la punta. (0.559, 0.829) es su dirección.
+1 1 inside the sphere and 0 outside. | 1 dentro de la esfera y 0 fuera.
+# The ivory spiral | La espiral de marfil
+? If the angle around the staff is added to the position along it, the bands become a spiral. | Si se suma el ángulo alrededor del bastón a la posición a lo largo de él, las bandas se convierten en una espiral.
+1 Nine turns along the staff. `atan2` gives the angle around it. | Nueve vueltas a lo largo del bastón. `atan2` da el ángulo a su alrededor.
+1 The bands with a soft edge, only up to the height where the head of the scepter starts. | Las bandas con un borde suave, solo hasta la altura donde empieza la cabeza del cetro.
+2 Gold depends almost only on the reflection. Ivory is matte: it depends more on the simple light and less on the reflection. | El oro depende casi solo del reflejo. El marfil es mate: depende más de la luz sencilla y menos del reflejo.
+1 Alternates both materials. | Alterna los dos materiales.
+2 A light goes down the staff, twice along its length, and lights the engraved lines. | Una luz baja por el bastón, dos a la vez en su longitud, y enciende las líneas grabadas.
+# The sun | El sol
+2 Two noises that rise. The first shifts the second, and that gives the shape of boiling material. | Dos ruidos que suben. El primero desplaza al segundo, y eso da la forma de un material que hierve.
+1 The noise chooses the color, from orange to white, and the edge of the sphere receives more light. | El ruido elige el color, de naranja a blanco, y el borde de la esfera recibe más luz.
+1 The sun replaces the metal inside the sphere. | El sol sustituye al metal dentro de la esfera.
+# Light on the metal | La luz sobre el metal
+1 1 next to the sphere and 0 from a distance of 0.5. | 1 junto a la esfera y 0 desde una distancia de 0.5.
+1 That area receives orange light with a pulse, and the outline is lit. | Esa zona recibe luz naranja con un pulso, y se ilumina el contorno.
+=== Displace 1
+? Enlarges the sphere and makes its surface irregular, so that the outline of the sun also moves. | Agranda la esfera y hace irregular su superficie, para que el contorno del sol también se mueva.
+2 The position from the center of the sphere and the mask that separates it. | La posición desde el centro de la esfera y la máscara que la separa.
+1 A noise that rises. | Un ruido que sube.
+1 Only the sphere moves, between 0.02 and 0.04. | Solo se mueve la esfera, entre 0.02 y 0.04.

@@ -1,0 +1,44 @@
+summary: A golden fan with seven runes that light up one by one, and a light that crosses the metal. | Un abanico dorado con siete runas que se encienden una a una y una luz que cruza el metal.
+idea: The runes are not in the texture: they are drawn with straight strokes. A function gives the distance to a stroke, another joins four strokes with random positions to form a symbol, and each rib of the fan asks for a different symbol. | Las runas no están en la textura: se dibujan con trazos rectos. Una función da la distancia a un trazo, otra une cuatro trazos con posiciones aleatorias para formar un símbolo, y cada varilla del abanico pide un símbolo distinto.
+=== Stroke 1
+? The distance from a point to a straight stroke between A and B. | La distancia de un punto a un trazo recto entre A y B.
+2 The direction from A to B. | La dirección de A a B.
+1 Which point of the stroke is closest, from 0 in A to 1 in B. `saturate` prevents it from going past the ends. | Qué punto del trazo está más cerca, de 0 en A a 1 en B. `saturate` evita que pase de los extremos.
+2 The difference between the point and that closest place. | La diferencia entre el punto y ese lugar más cercano.
+1 The length of that difference. | La longitud de esa diferencia.
+=== Glyph 1
+? The distance to a symbol. The number `id` decides which one. | La distancia a un símbolo. El número `id` decide cuál.
+3 Three random numbers that depend only on `id`. The same `id` always gives the same symbol. | Tres números aleatorios que dependen solo de `id`. El mismo `id` da siempre el mismo símbolo.
+2 They are converted into a side: left (−1) or right (1). | Se convierten en un lado: izquierda (−1) o derecha (1).
+1 The vertical stroke that all the symbols have. | El trazo vertical que tienen todos los símbolos.
+3 Three oblique strokes that come out of it. The random numbers change their side, height and inclination. `min` joins them. | Tres trazos oblicuos que salen de él. Los números aleatorios cambian su lado, su altura y su inclinación. `min` los une.
+1 Returns the distance to the whole symbol. | Devuelve la distancia al símbolo completo.
+=== Surface 1
+# The gold | El oro
+1 How light the texture is. | Lo clara que es la textura.
+1 The relief of the engraving. The `Carving` control increases the contrast with an exponent. | El relieve del grabado. El control `Carving` aumenta el contraste con un exponente.
+2 The view and the direction in which it bounces. | La mirada y la dirección en la que rebota.
+1 An invented environment: soft bands that depend on the direction of the reflection. | Un entorno inventado: bandas suaves que dependen de la dirección del reflejo.
+2 The tone of the gold: the relief and the reflection. | El tono del oro: el relieve y el reflejo.
+2 A highlight where the reflection points to the light, stronger on the raised parts. | Un brillo donde el reflejo apunta a la luz, más fuerte en las partes salientes.
+# The light that crosses | La luz que cruza
+2 A diagonal coordinate and the position of the light, which starts and ends outside the model. | Una coordenada diagonal y la posición de la luz, que empieza y termina fuera del modelo.
+2 A wide band and a thin one behind it. | Una banda ancha y otra fina detrás.
+2 Adds them, more on the raised parts. | Las suma, más en las partes salientes.
+# Locate the runes | Situar las runas
+4 The angle and the distance from the pivot of the fan. | El ángulo y la distancia desde el eje del abanico.
+2 Divides the angle into sectors of 0.32 radians and gives the number of the current one. | Divide el ángulo en sectores de 0.32 radianes y da el número del actual.
+1 There are only runes in seven sectors. | Solo hay runas en siete sectores.
+2 The position inside the symbol, from −1 to 1 on each axis. | La posición dentro del símbolo, de −1 a 1 en cada eje.
+1 The distance to the symbol of this rib. | La distancia al símbolo de esta varilla.
+# Light them one by one | Encenderlas una a una
+1 A counter that goes from 0 to 9 during the loop. | Un contador que va de 0 a 9 durante el bucle.
+1 The rune lights up when the counter reaches its number, and all go out between 8 and 9. | La runa se enciende cuando el contador llega a su número, y todas se apagan entre 8 y 9.
+1 A brief flash at the moment of lighting up. | Un destello breve en el momento de encenderse.
+# Draw the symbol | Dibujar el símbolo
+3 With the same distance three things are drawn: the groove, the center of the stroke and a glow limited to its box. | Con la misma distancia se dibujan tres cosas: el surco, el centro del trazo y un resplandor limitado a su recuadro.
+4 In order: the dark groove, the stroke when it is off, the stroke when it is lit and the glow. | En orden: el surco oscuro, el trazo apagado, el trazo encendido y el resplandor.
+=== Displace 1
+? Raises the metal a little where the light passes. | Levanta un poco el metal por donde pasa la luz.
+2 The same diagonal and the same position of the light as in the color. | La misma diagonal y la misma posición de la luz que en el color.
+1 Moves the points away from the center up to 0.015. | Aleja los puntos del centro hasta 0.015.

@@ -1,0 +1,23 @@
+summary: A body covered by hexagonal plates that rise in waves, with red light in the joints. | Un cuerpo cubierto de placas hexagonales que se levantan en ondas, con luz roja en las juntas.
+idea: The plates are hexagons because they fill a surface without gaps. Each hexagon gets a random number, which is used to give it another tone, another inclination and another moment to activate. | Las placas son hexágonos porque llenan una superficie sin huecos. Cada hexágono recibe un número aleatorio, que sirve para darle otro tono, otra inclinación y otro momento de activación.
+=== Surface 1
+# Divide the surface into plates | Dividir la superficie en placas
+1 The hexagon of this point: distance to its border and center. There are 13 per unit. | El hexágono de este punto: distancia a su borde y centro. Hay 13 por unidad.
+1 A random number calculated from the center, so that the whole plate has the same one. | Un número aleatorio calculado a partir del centro, para que toda la placa tenga el mismo.
+1 A diagonal wave that goes through the body once per loop. | Una onda diagonal que recorre el cuerpo una vez por bucle.
+1 A plate is active when the wave passes, and also for a moment at random. `Swarm` sets the strength. | Una placa está activa cuando pasa la onda, y también durante un momento al azar. `Swarm` indica la fuerza.
+# The material of the plates | El material de las placas
+1 0 at the edge and 1 in the center: a beveled border. | 0 en el borde y 1 en el centro: un borde biselado.
+1 Combines the relief of the texture with the inclination of the plate. | Combina el relieve de la textura con la inclinación de la placa.
+1 A dark metal with a slightly different tone in each plate. | Un metal oscuro con un tono un poco distinto en cada placa.
+2 The joint is the edge of the hexagon, and around it there is a wider glow. | La junta es el borde del hexágono, y a su alrededor hay un resplandor más ancho.
+2 The plate darkens at the bevel and the joint gives red light, much more when the plate is active. The second sum makes the active joints lighter. | La placa se oscurece en el bisel y la junta da luz roja, mucha más cuando la placa está activa. La segunda suma aclara las juntas activas.
+# Circuits | Circuitos
+1 A much finer grid, with 78 lines per unit. | Una cuadrícula mucho más fina, con 78 líneas por unidad.
+1 Vertical and horizontal lines. A random number per section removes half of them, and the ones that remain look like the tracks of a circuit. | Líneas verticales y horizontales. Un número aleatorio por tramo quita la mitad, y las que quedan forman las pistas de un circuito.
+1 The tracks are only visible on active plates. | Las pistas solo se ven en las placas activas.
+2 The red areas of the texture, such as the eyes, stay lit and beat twice per loop. | Las zonas rojas de la textura, como los ojos, quedan encendidas y laten dos veces por bucle.
+=== Displace 1
+? Raises the plates when the wave passes. | Levanta las placas cuando pasa la onda.
+1 A fixed noise that gives each area a different height. | Un ruido fijo que le da a cada zona una altura distinta.
+1 The same wave as in the color, multiplied by that height. | La misma onda que en el color, multiplicada por esa altura.

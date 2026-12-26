@@ -1,0 +1,28 @@
+summary: A chrome car that reflects a sunset and whose surface waves. | Un coche cromado que refleja un atardecer y cuya superficie ondula.
+idea: Chrome has no color of its own: everything you see is a reflection. So the most important function is not a material but a sky. It receives the direction of the reflection and says what there is there. | El cromo no tiene color propio: todo lo que se ve es un reflejo. Por eso la función más importante no es un material, sino un cielo. Recibe la dirección del reflejo y dice qué hay ahí.
+=== Sky 1
+? The color of the environment in a direction. | El color del entorno en una dirección.
+1 The height of the direction: positive is sky and negative is ground. The sine makes the horizon a little irregular. | La altura de la dirección: positiva es cielo y negativa es suelo. El seno hace un poco irregular el horizonte.
+1 The ground, dark. | El suelo, oscuro.
+2 The sky: orange near the horizon, violet higher up and almost white at the top. | El cielo: naranja cerca del horizonte, violeta más arriba y casi blanco en lo alto.
+1 A bright line at the horizon. That line is what makes the material look like metal. | Una línea brillante en el horizonte. Esa línea es la que hace que el material parezca metal.
+1 Joins ground and sky and adds the line. | Une el suelo y el cielo y suma la línea.
+=== Surface 1
+# A surface that waves | Una superficie que ondula
+3 Two noises that move, one for each horizontal axis. | Dos ruidos que se mueven, uno para cada eje horizontal.
+1 They tilt the normal. As the reflection depends on it, the whole reflected sky deforms. `Ripples` sets how much. | Inclinan la normal. Como el reflejo depende de ella, se deforma todo el cielo reflejado. `Ripples` indica cuánto.
+# The reflection | El reflejo
+1 Metals reflect more at the edges, where the view is almost parallel to the surface. | Los metales reflejan más en los bordes, donde la mirada es casi paralela a la superficie.
+1 The color of the sky in the direction of the reflection. | El color del cielo en la dirección del reflejo.
+# The parts without chrome | Las partes sin cromo
+1 The very dark areas of the texture: windows and wheels. | Las zonas muy oscuras de la textura: cristales y ruedas.
+1 They are painted almost black, and the joints are darkened. | Se pintan casi negras, y se oscurecen las juntas.
+# Lights of the car | Luces del coche
+1 A thin horizontal line at the front and at the back. | Una línea horizontal fina delante y detrás.
+1 A glow at the height of that line. | Un resplandor a la altura de esa línea.
+1 A diagonal light that goes through the car once per loop. | Una luz diagonal que recorre el coche una vez por bucle.
+1 Adds the three, without the last one on the dark parts. | Suma las tres, sin la última en las partes oscuras.
+=== Displace 1
+? Deforms the bodywork very slightly. | Deforma muy poco la carrocería.
+1 The product of two waves, one along the car and another across it. | El producto de dos ondas, una a lo largo del coche y otra a lo ancho.
+1 Up to 0.007, away from the center. | Hasta 0.007, alejándose del centro.

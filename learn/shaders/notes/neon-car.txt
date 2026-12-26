@@ -1,0 +1,61 @@
+summary: A black car whose lines, wheels and spikes are neon tubes, with a light that goes through them. | Un coche negro cuyas líneas, ruedas y pinchos son tubos de neón, con una luz que los recorre.
+idea: A neon tube is a thin, very bright line with a halo. That is a function that only needs one distance. The rest of the work is to calculate that distance for each line of the car: a height, a depth or a circle. | Un tubo de neón es una línea fina muy brillante con un halo. Eso es una función que solo necesita una distancia. El resto del trabajo es calcular esa distancia para cada línea del coche: una altura, una profundidad o un círculo.
+=== Neon 1
+? The brightness of a neon tube according to the distance to its center. | El brillo de un tubo de neón según la distancia a su centro.
+1 The distance without sign, so that it works on both sides. | La distancia sin signo, para que sirva a los dos lados.
+2 The tube, with a defined edge, and a halo that decreases with the distance. | El tubo, con un borde definido, y un halo que baja con la distancia.
+1 The sum of both. | La suma de los dos.
+=== Between 1
+? 1 if a value is between two limits. | 1 si un valor está entre dos límites.
+1 The first factor asks for it to exceed the lower one and the second for it not to exceed the upper one. | El primer factor pide que supere el inferior y el segundo que no pase del superior.
+=== Paint 1
+? A number that represents the paint. It is used to detect changes of color. | Un número que representa la pintura. Sirve para detectar cambios de color.
+1 The color of the texture at that point. | El color de la textura en ese punto.
+1 It combines the hue and the brightness, so a change in either of the two is noticed. | Combina el tono y la claridad, así que se nota un cambio en cualquiera de los dos.
+=== Surface 1
+# Prepare the values | Preparar los valores
+1 The angle that corresponds to the moment of the loop. | El ángulo que corresponde al momento del bucle.
+2 The brightness of the texture and the distance to the central axis of the car. With `abs`, everything is drawn the same on both sides. | El brillo de la textura y la distancia al eje central del coche. Con `abs`, todo se dibuja igual en los dos lados.
+3 The three colors that are used, with a name. | Los tres colores que se usan, con un nombre.
+# The black bodywork | La carrocería negra
+2 The view and the direction in which it bounces. | La mirada y la dirección en la que rebota.
+3 A simple environment: a line at the horizon, a light sky and a lamp. | Un entorno sencillo: una línea en el horizonte, un cielo claro y una lámpara.
+4 Almost black paint with those reflections. | Pintura casi negra con esos reflejos.
+# Find the wheels | Encontrar las ruedas
+1 The position of the axle: the front one if the point is in the front half, the rear one if not. | La posición del eje: el delantero si el punto está en la mitad delantera, el trasero si no.
+3 The distance to the center of that wheel, seen from the side. | La distancia al centro de esa rueda, vista de lado.
+1 The wheels are only on the outer part of the car. | Las ruedas solo están en la parte exterior del coche.
+2 1 on the wheel, and 1 on everything that is not a wheel. | 1 en la rueda, y 1 en todo lo que no es rueda.
+# The tubes on the bodywork | Los tubos de la carrocería
+2 The sides and the horizontal surfaces, distinguished by the normal. | Los lados y las superficies horizontales, distinguidos por la normal.
+2 Two horizontal lines on the sides: at the waist and at the bottom. | Dos líneas horizontales en los lados: a media altura y abajo.
+1 Two vertical lines: the edges of the door, only between two heights. | Dos líneas verticales: los bordes de la puerta, solo entre dos alturas.
+2 The lines of the hood and of the roof. | Las líneas del capó y del techo.
+1 An arc around each wheel. | Un arco alrededor de cada rueda.
+# The joints of the texture | Las juntas de la textura
+4 Compares the paint of this point with that of two neighbors. If it changes a lot, there is a joint. | Compara la pintura de este punto con la de dos vecinos. Si cambia mucho, hay una junta.
+# The spikes | Los pinchos
+2 The spikes of the hood, above a tilted line. | Los pinchos del capó, por encima de una línea inclinada.
+2 Those of the roof and those of the front. | Los del techo y los del frente.
+1 All together, brighter at the outline. | Todos juntos, más brillantes en el contorno.
+# The wheels | Las ruedas
+2 The angle around the axle and a light that turns with it. | El ángulo alrededor del eje y una luz que gira con él.
+2 Two rings, and the light parts of the center. | Dos anillos, y las partes claras del centro.
+# The light that goes through the car | La luz que recorre el coche
+2 The position of the light, from the front to the back, and the distance to it. | La posición de la luz, de delante a atrás, y la distancia hasta ella.
+1 It appears and disappears softly, so that the jump at the end of the loop is not seen. | Aparece y desaparece con suavidad, para que no se vea el salto al final del bucle.
+2 A long trail behind and a sudden cut in front, plus a narrow band at the center. | Una estela larga detrás y un corte brusco delante, más una banda estrecha en el centro.
+2 The strength, with the `Sweep` control. | La fuerza, con el control `Sweep`.
+# Add the neon | Sumar el neón
+1 The general power: the control, a soft flicker and the light that passes. | La potencia general: el control, un parpadeo suave y la luz que pasa.
+2 The lines are divided into two groups by color. | Las líneas se reparten en dos grupos por color.
+2 A maximum, so that the crossings between lines are not too bright. | Un máximo, para que los cruces entre líneas no brillen demasiado.
+2 Adds both colors and a white center where the light is strongest. | Suma los dos colores y un centro blanco donde la luz es más fuerte.
+2 The light that passes also lights the bodywork. | La luz que pasa ilumina también la carrocería.
+# Headlights and rear lights | Faros y luces traseras
+3 The distance to the center of the headlight. | La distancia al centro del faro.
+3 Only at the front: the bulb and its glow. | Solo delante: la bombilla y su resplandor.
+3 The headlights, white with a cyan glow. | Los faros, blancos con un resplandor cian.
+3 The rear lights: red areas of the back that look backwards. | Las luces traseras: zonas rojas de la parte de atrás que miran hacia atrás.
+# The strength | La fuerza
+1 With `Intensity` at 0 the original car is seen. | Con `Intensity` en 0 se ve el coche original.

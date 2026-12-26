@@ -1,0 +1,24 @@
+summary: A robe with the colors of a sunrise and rows of drawn feathers, with polished gold. | Una túnica con los colores de un amanecer y filas de plumas dibujadas, con oro pulido.
+idea: The sky at dawn changes from violet to orange with height, so the height of the point chooses the color of the robe. A slow noise is added so that the limit between colors has the shape of clouds. | El cielo del amanecer cambia de violeta a naranja con la altura, así que la altura del punto elige el color de la túnica. Se le suma un ruido lento para que el límite entre colores tenga forma de nubes.
+idea: The feathers are placed in rows, and each row is shifted half a feather with respect to the previous one, which is how they overlap on a wing. | Las plumas se colocan en filas, y cada fila está desplazada media pluma respecto a la anterior, que es como se superponen en un ala.
+=== Surface 1
+# Separate gold and fabric | Separar el oro de la tela
+2 Warm colors have more red than blue. Together with the brightness they mark the metal. | Los colores cálidos tienen más rojo que azul. Junto con la claridad marcan el metal.
+1 The slow noise that forms the clouds. | El ruido lento que forma las nubes.
+# Draw the feathers | Dibujar las plumas
+1 Two flat coordinates: a horizontal one, which combines X and Z, and the height. | Dos coordenadas planas: una horizontal, que combina X y Z, y la altura.
+1 The number of the row. | El número de la fila.
+1 The horizontal distance to the center of the feather. `row * 0.5` shifts each row by half a feather. | La distancia horizontal al centro de la pluma. `row * 0.5` desplaza cada fila media pluma.
+1 The height inside the row, from 0 to 1. | La altura dentro de la fila, de 0 a 1.
+1 The tip of the feather. Subtracting the squared distance curves the edge. | La punta de la pluma. Restar la distancia al cuadrado curva el borde.
+1 Oblique lines inside the feather: its barbs. | Líneas oblicuas dentro de la pluma: sus barbas.
+1 A light that rises once per loop. | Una luz que sube una vez por bucle.
+# The robe | La túnica
+1 The position in the palette: mainly the height, altered by the clouds. | La posición en la paleta: sobre todo la altura, alterada por las nubes.
+1 That color with light and with the drawing of the original texture. | Ese color con luz y con el dibujo de la textura original.
+1 Adds the edge of the feathers all the time, and the barbs where the light passes. | Suma el borde de las plumas todo el tiempo, y las barbas por donde pasa la luz.
+# Gold and engravings | Oro y grabados
+1 Two tones of gold mixed according to the reflection. | Dos tonos de oro mezclados según el reflejo.
+1 Gold on the metal parts, and the engraved lines light up when the light passes. | Oro en las partes de metal, y las líneas grabadas se encienden cuando pasa la luz.
+# The outline | El contorno
+1 Orange light on the outline, with the `Radiance` control. | Luz naranja en el contorno, con el control `Radiance`.

@@ -1,0 +1,29 @@
+summary: A character made of candy: red and white glass, mint and sugar that shines. | Un personaje hecho de caramelo: cristal rojo y blanco, menta y azúcar que brilla.
+idea: The original texture already divides the character into red, white and the rest. Each group receives a type of candy: twisted stripes, sugar and mint. | La textura original ya divide al personaje en rojo, blanco y el resto. Cada grupo recibe un tipo de dulce: rayas en espiral, azúcar y menta.
+=== Surface 1
+# Separate the parts | Separar las partes
+2 The red clothing and the white fur trims, by their color. | La ropa roja y los bordes blancos de piel, por su color.
+1 How much the surface looks at the camera. | Cuánto mira la superficie a la cámara.
+1 The outline: glass is brighter there. | El contorno: el cristal es más claro ahí.
+# The twisted stripes | Las rayas en espiral
+1 The position moved a little inwards along the view, so that the stripes appear to be under the glass. | La posición llevada un poco hacia dentro en la dirección de la mirada, para que las rayas parezcan estar bajo el cristal.
+1 The angle around the vertical axis, in turns. | El ángulo alrededor del eje vertical, en vueltas.
+1 Angle plus height gives a spiral. The factor 3 is the number of stripes, and it must be a whole number so that they join after one turn. | Ángulo más altura da una espiral. El factor 3 es el número de rayas, y tiene que ser entero para que se unan al completar la vuelta.
+1 The white stripe occupies a little less than half of each period. | La raya blanca ocupa algo menos de la mitad de cada periodo.
+2 Red with the white stripes, lit, with a lighter outline. | Rojo con las rayas blancas, iluminado, con el contorno más claro.
+# The mint | La menta
+1 A second spiral, with a different inclination. | Una segunda espiral, con otra inclinación.
+1 Two greens in stripes, with the same light and outline. | Dos verdes en rayas, con la misma luz y el mismo contorno.
+1 Red candy on the red clothing and mint on the rest. | Caramelo rojo en la ropa roja y menta en el resto.
+# The sugar | El azúcar
+1 A random number for each very small cube of space: a grain. | Un número aleatorio para cada cubo muy pequeño del espacio: un grano.
+1 Each grain shines at a different moment. | Cada grano brilla en un momento distinto.
+2 A white, matte material in which 20% of the grains shine. It goes on the white parts. | Un material blanco y mate en el que brilla el 20 % de los granos. Va en las partes blancas.
+# Skin and gloss | Piel y brillo
+2 The skin keeps its texture. It is limited to the head, and the clothing is subtracted from it. | La piel conserva su textura. Se limita a la cabeza, y se le resta la ropa.
+1 Small, very strong highlights: a polished surface. | Brillos pequeños y muy fuertes: una superficie pulida.
+1 Adds the gloss, weaker on the sugar, and the light of the outline. | Suma el brillo, más débil en el azúcar, y la luz del contorno.
+=== Displace 1
+? A soft wave that rises through the body. | Una onda suave que sube por el cuerpo.
+1 Two waves in each unit of height, once per loop. | Dos ondas por cada unidad de altura, una vez por bucle.
+1 Up to 0.006 along the normal. | Hasta 0.006 en la dirección de la normal.

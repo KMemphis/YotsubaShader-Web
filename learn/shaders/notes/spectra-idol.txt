@@ -1,0 +1,19 @@
+summary: A singer with holographic clothing that changes color and sound bars on the fabric. | Una cantante con ropa holográfica que cambia de color y barras de sonido en la tela.
+idea: Holographic fabric changes hue with the angle. The direction of the reflection is used to choose the color, because it changes with the camera and also with each fold. | La tela holográfica cambia de tono con el ángulo. Se usa la dirección del reflejo para elegir el color, porque cambia con la cámara y también con cada pliegue.
+=== Surface 1
+# The holographic color | El color holográfico
+1 A number that depends on the direction of the reflection, on the height and on the time. | Un número que depende de la dirección del reflejo, de la altura y del tiempo.
+1 It goes back and forth through the first four colors of the palette, without jumps. | Recorre los cuatro primeros colores de la paleta de ida y vuelta, sin saltos.
+1 The light areas of the texture. | Las zonas claras de la textura.
+1 Two fabrics: the dark one shows the color in its reflections and the white one only has a slight tone. | Dos telas: la oscura muestra el color en sus reflejos y la blanca solo tiene un tono leve.
+1 Colored highlights on both, with the `Foil` control. | Brillos de color en las dos, con el control `Foil`.
+# The sound bars | Las barras de sonido
+1 The number of the bar. | El número de la barra.
+1 Its height, which rises and falls 1, 2 or 3 times per loop according to a random number. | Su altura, que sube y baja 1, 2 o 3 veces por bucle según un número aleatorio.
+1 The height inside the band where the bars are drawn. | La altura dentro de la franja donde se dibujan las barras.
+1 The bar is lit up to its height. The other two conditions leave a separation between bars and divide each one into segments. | La barra está encendida hasta su altura. Las otras dos condiciones dejan una separación entre barras y dividen cada una en segmentos.
+1 They only appear on the dark clothing of the lower part. | Solo aparecen en la ropa oscura de la parte baja.
+# Seams and skin | Costuras y piel
+2 The seams with a little color, and the light of the outline. | Las costuras con un poco de color, y la luz del contorno.
+1 The original skin, with a little light at the outline. | La piel original, con un poco de luz en el contorno.
+1 The skin replaces the clothing where the mask indicates. | La piel sustituye a la ropa donde indica la máscara.

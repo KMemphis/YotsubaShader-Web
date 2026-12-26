@@ -1,0 +1,22 @@
+summary: A creature of basalt with cracks that open and close over the magma. | Una criatura de basalto con grietas que se abren y se cierran sobre el magma.
+idea: When basalt cools it breaks into irregular pieces, and the magma is seen between them. The distance to the border of the piece decides everything: magma at the border, heat close to it and cold rock in the center. | Al enfriarse, el basalto se rompe en trozos irregulares y entre ellos se ve el magma. La distancia al borde del trozo lo decide todo: magma en el borde, calor cerca de él y roca fría en el centro.
+=== Surface 1
+# The pieces of rock | Los trozos de roca
+1 The green eyes of the texture. | Los ojos verdes de la textura.
+1 Irregular cells, with the position altered by noise so that the borders are not straight. | Celdas irregulares, con la posición alterada por ruido para que los bordes no sean rectos.
+1 The width of the crack. `Melt` sets it and each piece opens at its own moment. | El ancho de la grieta. `Melt` lo indica y cada trozo se abre en su momento.
+1 1 in the crack. | 1 en la grieta.
+# The magma | El magma
+2 A noise that goes down chooses the color and the brightness. | Un ruido que baja elige el color y el brillo.
+# The rock | La roca
+2 Almost black, with a fine grain and warm highlights. | Casi negra, con un grano fino y brillos cálidos.
+1 The magma in the cracks, and its heat on the rock that is next to it. | El magma en las grietas, y su calor sobre la roca que tiene al lado.
+1 The eyes, with the brightest color. | Los ojos, con el color más brillante.
+# Light from below | Luz desde abajo
+1 The faces that look down. | Las caras que miran hacia abajo.
+1 They receive reddish light, and so does the outline. | Reciben luz rojiza, y también el contorno.
+=== Displace 1
+? Gives an irregular volume to the rock and makes it beat. | Da un volumen irregular a la roca y la hace latir.
+1 A fixed noise: the lumps. | Un ruido fijo: los bultos.
+1 A wave that goes through the height once per loop. | Una onda que recorre la altura una vez por bucle.
+1 The lumps rise and fall with that wave. | Los bultos suben y bajan con esa onda.

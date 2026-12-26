@@ -1,0 +1,36 @@
+summary: A small village at night with lit windows, colored paper lanterns and water with reflections. | Una aldea pequeña de noche con ventanas encendidas, faroles de papel de colores y agua con reflejos.
+idea: The model has many elements in a single texture. Each one is found by combining its color with the place where it is, and then it receives its light. The night goes first, because the lights need a dark background. | El modelo tiene muchos elementos en una sola textura. Cada uno se encuentra combinando su color con el lugar donde está, y después recibe su luz. La noche va primero, porque las luces necesitan un fondo oscuro.
+=== Lantern 1
+? A color that goes through three colors of the palette and returns to the first one. | Un color que recorre tres colores de la paleta y vuelve al primero.
+1 The position in the cycle, from 0 to 3. | La posición en el ciclo, de 0 a 3.
+3 Each line mixes with the next color in its own section: 0 to 1, 1 to 2 and 2 to 3. | Cada línea mezcla con el siguiente color en su propio tramo: de 0 a 1, de 1 a 2 y de 2 a 3.
+=== Surface 1
+# Measure the color | Medir el color
+1 2π, a full turn in radians. | 2π, una vuelta completa en radianes.
+3 The three components, with short names because they are used many times. | Los tres componentes, con nombres cortos porque se usan muchas veces.
+1 The brightness. | La claridad.
+3 The saturation: how much color there is with respect to gray. | La saturación: cuánto color hay respecto al gris.
+# From day to night | Del día a la noche
+1 The original scene with light. | La escena original con luz.
+2 Moonlight: multiplying by blue removes red and green from all the materials at once. | La luz de la luna: multiplicar por azul quita rojo y verde a todos los materiales a la vez.
+1 A little blue at the outline. | Un poco de azul en el contorno.
+1 `Night` sets how dark it is. | `Night` indica lo oscuro que está.
+# The windows | Las ventanas
+2 The area of the village inside the model. | La zona de la aldea dentro del modelo.
+1 Vertical surfaces only: the walls. | Solo las superficies verticales: las paredes.
+2 Windows with a warm color. | Las ventanas de color cálido.
+1 Dark brown gaps, which are also windows. | Los huecos marrones oscuros, que también son ventanas.
+1 One of the two, in the village and on a wall. | Una de las dos, en la aldea y en una pared.
+1 The flicker of a candle, different in each window thanks to the noise. | El temblor de una vela, distinto en cada ventana gracias al ruido.
+3 The warm light replaces the texture in the windows. | La luz cálida sustituye a la textura en las ventanas.
+2 Part of that light falls on the houses, in some areas. | Parte de esa luz cae sobre las casas, en algunas zonas.
+# The paper lanterns | Los faroles de papel
+2 The red, saturated objects that are high up. | Los objetos rojos y saturados que están en alto.
+1 The color changes with the time and with the position, so each lantern has a different one. | El color cambia con el tiempo y con la posición, así que cada farol tiene uno distinto.
+3 The brightness follows the drawing of the paper and rises and falls slowly. | El brillo sigue el dibujo del papel y sube y baja despacio.
+1 The center is lighter than the edge, because the light is inside. | El centro es más claro que el borde, porque la luz está dentro.
+1 Applies it on the lanterns. | Lo aplica en los faroles.
+# The water | El agua
+1 The turquoise areas of the lower part. | Las zonas turquesa de la parte baja.
+3 Two waves in different directions and with different speeds. Their sum is a pattern that does not look repeated. | Dos ondas en direcciones distintas y con velocidades distintas. Su suma es un dibujo que no parece repetido.
+3 The color with those waves, and light only on the highest points. | El color con esas ondas, y luz solo en los puntos más altos.

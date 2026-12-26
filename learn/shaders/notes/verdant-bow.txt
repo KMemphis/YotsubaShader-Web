@@ -1,0 +1,29 @@
+summary: A bow of living wood with moss, sap that shines and flowers that open and close. | Un arco de madera viva con musgo, savia que brilla y flores que se abren y se cierran.
+idea: Something alive changes. The wood and the moss are still, but the sap moves and each flower opens at its own moment. | Algo vivo cambia. La madera y el musgo están quietos, pero la savia se mueve y cada flor se abre en su propio momento.
+=== Surface 1
+# The wood | La madera
+1 The leaves of the model: more green than red. | Las hojas del modelo: más verde que rojo.
+1 A noise stretched vertically, which will curve the grain. | Un ruido alargado en vertical, que curvará la veta.
+1 The grain of the wood: parallel lines curved by that noise. | La veta de la madera: líneas paralelas curvadas por ese ruido.
+1 Two browns according to the grain, with a little of the original texture. | Dos marrones según la veta, con un poco de la textura original.
+# The moss | El musgo
+1 It appears where a noise is high, more easily on the parts that look up. `Moss` increases the amount. | Aparece donde un ruido es alto, con más facilidad en las partes que miran hacia arriba. `Moss` aumenta la cantidad.
+1 A very fine noise: the threads of the moss. | Un ruido muy fino: las hebras del musgo.
+1 Places the moss over the wood. | Coloca el musgo sobre la madera.
+# The sap | La savia
+1 The distance to the channel: long lines that follow the wood. | La distancia al canal: líneas largas que siguen la madera.
+1 A wave that goes from the center to the tips once per loop, with a minimum of light. | Una onda que va del centro a las puntas una vez por bucle, con un mínimo de luz.
+1 The glow around the channel. | El resplandor alrededor del canal.
+1 The glow in green and the center of the channel almost white. `Sap` sets the strength. | El resplandor en verde y el centro del canal casi blanco. `Sap` indica la fuerza.
+# The flowers | Las flores
+1 Irregular cells: in the center of each one there can be a flower. | Celdas irregulares: en el centro de cada una puede haber una flor.
+1 The moment of each flower, which starts at a random point of the loop. | El momento de cada flor, que empieza en un punto al azar del bucle.
+1 It opens, stays open and closes. Only 28% of the cells have a flower. | Se abre, se queda abierta y se cierra. Solo el 28 % de las celdas tiene flor.
+1 A circle whose radius is that opening. | Un círculo cuyo radio es esa apertura.
+1 Light at the center and greener at the edge. | Clara en el centro y más verde en el borde.
+# Leaves and string | Hojas y cuerda
+1 The leaves, in a lighter green. | Las hojas, en un verde más claro.
+2 The string, located by its position, which shines with the sap. | La cuerda, localizada por su posición, que brilla con la savia.
+=== Displace 1
+? A slight movement that follows the sap. | Un movimiento leve que sigue a la savia.
+1 A wave from the center to the tips, of up to 0.005. | Una onda del centro a las puntas, de hasta 0.005.

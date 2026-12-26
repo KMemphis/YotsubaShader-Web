@@ -1,0 +1,27 @@
+summary: A fox whose fur is a night sky with nebulae, stars and a spiral galaxy on its chest. | Un zorro cuyo pelaje es un cielo nocturno con nebulosas, estrellas y una galaxia espiral en el pecho.
+idea: For the sky to look far away and not painted on the skin, its position also depends on the camera. When the model turns, the pattern moves with respect to the surface. | Para que el cielo parezca lejano y no pintado en la piel, su posición depende también de la cámara. Al girar el modelo, el dibujo se mueve respecto a la superficie.
+=== Surface 1
+# Prepare the masks | Preparar las máscaras
+1 The red and green clothing of the fox. | La ropa roja y verde del zorro.
+1 The light multiplied by the texture, so that the hair is still visible. | La luz multiplicada por la textura, para que se siga viendo el pelo.
+# The nebula | La nebulosa
+1 The position plus a part of the direction towards the camera. That second part is what makes the sky move when turning. | La posición más una parte de la dirección hacia la cámara. Esa segunda parte es la que hace que el cielo se mueva al girar.
+2 Two noises that move in opposite directions. The first shifts the second and gives it curved shapes. | Dos ruidos que se mueven en sentidos opuestos. El primero desplaza al segundo y le da formas curvas.
+1 The areas with gas, with the `Nebula` control. | Las zonas con gas, con el control `Nebula`.
+1 The dark blue background and the gas over it. The first noise chooses its hue. | El fondo azul oscuro y el gas encima. El primer ruido elige su tono.
+# The galaxy on the chest | La galaxia del pecho
+1 The position with respect to the center of the galaxy. | La posición respecto al centro de la galaxia.
+1 The angle around that center. | El ángulo alrededor de ese centro.
+1 The angle multiplied by 2 gives two arms, the distance curves them and the time turns them. | El ángulo multiplicado por 2 da dos brazos, la distancia los curva y el tiempo los hace girar.
+1 The light decreases with the distance. | La luz baja con la distancia.
+1 Adds the arms and a very bright core. | Suma los brazos y un núcleo muy brillante.
+1 Two sizes of stars, with the `Stars` control. | Dos tamaños de estrellas, con el control `Stars`.
+# Eyes and clothing | Ojos y ropa
+2 The dark areas at the front of the head are the eyes. They are painted almost white. | Las zonas oscuras en la parte delantera de la cabeza son los ojos. Se pintan casi blancos.
+2 The clothing has a light color crossed by a band of light. | La ropa tiene un color claro recorrido por una franja de luz.
+# The outline | El contorno
+1 The light of the outline is pink below and blue above, because the vertical component of the normal is used to mix them. | La luz del contorno es rosa abajo y azul arriba, porque se mezclan con la componente vertical de la normal.
+=== Displace 1
+? A slow movement of the fur. | Un movimiento lento del pelaje.
+1 A noise that rises, centered on 0. | Un ruido que sube, centrado en 0.
+1 Up to 0.007, with the paws still. | Hasta 0.007, con las patas quietas.

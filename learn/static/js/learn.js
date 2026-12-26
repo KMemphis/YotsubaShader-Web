@@ -43,6 +43,8 @@
   })));
   const setStyle = (style, persist) => {
     if (persist) store.set('ys-style', style);
+    document.documentElement.dataset.code = style;
+    document.dispatchEvent(new CustomEvent('codestyle', { detail: style }));
     groups.forEach((g) => {
       const has = g.dataset.styles.split(' ').includes(style);
       const use = has ? style : g.dataset.styles.split(' ')[0];
@@ -52,10 +54,11 @@
     const sel = $('#style-select');
     if (sel) sel.value = style;
   };
-  if (groups.length) {
+  if (groups.length || $('#style-select')) {
     setStyle(store.get('ys-style') || 'glsl');
     groups.forEach((g) => $$('.code-tabs button', g).forEach((b) => b.addEventListener('click', () => setStyle(b.dataset.style, true))));
     $('#style-select')?.addEventListener('change', (e) => setStyle(e.target.value, true));
+    $$('[data-pick-style]').forEach((b) => b.addEventListener('click', () => setStyle(b.dataset.pickStyle, true)));
   }
 
   /* route (XNA, Godot...): remember the explicit choice; if the reader is in another route, offer to switch */

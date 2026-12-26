@@ -1,0 +1,23 @@
+summary: A character of white porcelain with blue drawings that move, gold ornaments and a natural face. | Un personaje de porcelana blanca con dibujos azules que se mueven, adornos de oro y una cara natural.
+idea: In painted porcelain there are two blues: a defined brush stroke and a diluted wash next to it. Both come from the same curves, with two different thresholds. | En la porcelana pintada hay dos azules: un trazo de pincel definido y una aguada diluida junto a él. Los dos salen de las mismas curvas, con dos umbrales distintos.
+=== Surface 1
+# Find the metal | Encontrar el metal
+2 Warm colors and light areas: the ornaments. | Colores cálidos y zonas claras: los adornos.
+# The blue drawing | El dibujo azul
+1 A mixture of two noises that rise, one large and one small. | Una mezcla de dos ruidos que suben, uno grande y uno pequeño.
+1 Repeats it 5 times. The result is 1 along curved lines. | Lo repite 5 veces. El resultado es 1 a lo largo de líneas curvas.
+2 The defined stroke, and the wash, which is wider and only appears in some areas. | El trazo definido, y la aguada, que es más ancha y solo aparece en algunas zonas.
+2 The darkest lines of the texture are also painted blue. `Pattern` sets the strength. | Las líneas más oscuras de la textura también se pintan de azul. `Pattern` indica la fuerza.
+# The porcelain | La porcelana
+1 The reflection with the original normal, because it is smooth. | El reflejo con la normal original, porque es lisa.
+2 White with the wash, and the stroke over it. | Blanco con la aguada, y el trazo encima.
+1 The glaze: small highlights and light at the outline. | El esmalte: brillos pequeños y luz en el contorno.
+# The gold | El oro
+2 The gold with the relief of the texture. | El oro con el relieve de la textura.
+1 A diagonal band of light that rises once per loop. | Una franja de luz diagonal que sube una vez por bucle.
+1 Gold on the metal and on the seams, with that light. | Oro en el metal y en las costuras, con esa luz.
+=== Displace 1
+? Moves only the lower part of the dress. | Mueve solo la parte baja del vestido.
+1 A range of heights: the skirt, without the feet. | Un rango de alturas: la falda, sin los pies.
+1 A sideways wave once per loop. | Una onda lateral una vez por bucle.
+1 The movement goes sideways and slightly forwards. | El movimiento va hacia los lados y un poco hacia delante.

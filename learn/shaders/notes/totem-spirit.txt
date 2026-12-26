@@ -1,0 +1,22 @@
+summary: A wolf carved in jade, with golden marks that light up from the feet to the head. | Un lobo tallado en jade, con marcas doradas que se encienden de los pies a la cabeza.
+idea: The marks of a carving are symmetrical. It is achieved by using `abs(p.X)`: the left and right sides read the same value of the noise. | Las marcas de una talla son simétricas. Se consigue usando `abs(p.X)`: el lado izquierdo y el derecho leen el mismo valor del ruido.
+=== Surface 1
+# The jade | El jade
+1 The blue stones of the texture. | Las piedras azules de la textura.
+1 How much the surface looks at the camera. | Cuánto mira la superficie a la cámara.
+1 A noise whose position depends on the view: the clouds inside the jade. | Un ruido cuya posición depende de la mirada: las nubes del interior del jade.
+1 Green with those clouds. The tilted parts are lighter, because light goes through a thin edge more easily. `Jade` sets how much. | Verde con esas nubes. Las partes inclinadas son más claras, porque la luz atraviesa mejor un borde fino. `Jade` indica cuánto.
+1 White highlights: a polished stone. | Brillos blancos: una piedra pulida.
+# The marks | Las marcas
+1 The position with both sides equal. | La posición con los dos lados iguales.
+1 A smooth noise that does not move. | Un ruido suave que no se mueve.
+1 Repeats it 5 times. The result is 1 along curved lines. | Lo repite 5 veces. El resultado es 1 a lo largo de líneas curvas.
+2 The line, and a wider version for its glow. | La línea, y una versión más ancha para su resplandor.
+1 A wave that rises once per loop. Adding the noise makes the marks light up at different moments. | Una onda que sube una vez por bucle. Sumar el ruido hace que las marcas se enciendan en momentos distintos.
+1 The line darkens the jade, which gives a sensation of depth, and then receives the golden light. `Markings` sets the strength. | La línea oscurece el jade, lo que da sensación de profundidad, y luego recibe la luz dorada. `Markings` indica la fuerza.
+# Stones and eyes | Piedras y ojos
+1 The stones are painted gold. | Las piedras se pintan de dorado.
+2 The eyes are the stones of the head, and they receive more light. | Los ojos son las piedras de la cabeza, y reciben más luz.
+=== Displace 1
+? A slight breathing. | Una respiración leve.
+1 A wave that rises, of up to 0.007. | Una onda que sube, de hasta 0.007.

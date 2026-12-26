@@ -1,0 +1,24 @@
+summary: A stone creature whose body is open, with amethyst crystals inside. | Una criatura de piedra abierta, con cristales de amatista en su interior.
+idea: A geode is ordinary rock on the outside and crystal inside. A large noise decides which areas are open. That same noise is used in both stages, so the crystals grow exactly in the openings. | Una geoda es roca normal por fuera y cristal por dentro. Un ruido grande decide qué zonas están abiertas. Ese mismo ruido se usa en las dos etapas, así que los cristales crecen justo en las aberturas.
+=== Surface 1
+# Prepare the crystals | Preparar los cristales
+1 The red areas of the texture: the eyes and the mouth. They will also be crystal. | Las zonas rojas de la textura: los ojos y la boca. También serán de cristal.
+1 Irregular cells: each one is a crystal. | Celdas irregulares: cada una es un cristal.
+2 Two reflections: the one on the outer face and the one of a ray that enters the crystal. Adding `p` makes the second change along the surface. | Dos reflejos: el de la cara exterior y el de un rayo que entra en el cristal. Sumar `p` hace que el segundo cambie a lo largo de la superficie.
+1 A brightness that changes at a different moment in each crystal. | Un brillo que cambia en un momento distinto en cada cristal.
+# Where the rock is open | Dónde está abierta la roca
+1 The large noise, with the `Crystals` control. | El ruido grande, con el control `Crystals`.
+1 Crystal where it exceeds 0.44, and in the red areas. The narrow margin gives a clean cut. | Cristal donde pasa de 0.44, y en las zonas rojas. El margen estrecho da un corte limpio.
+1 A line along the edge of the opening. | Una línea a lo largo del borde de la abertura.
+# Rock and crystal | Roca y cristal
+1 The gray rock, with the drawing of the texture and the simple light. | La roca gris, con el dibujo de la textura y la luz sencilla.
+1 Each crystal has a hue between violet and turquoise. | Cada cristal tiene un tono entre violeta y turquesa.
+1 Its color with both reflections, plus its own light with the `Light` control. | Su color con los dos reflejos, más una luz propia con el control `Light`.
+1 White highlights and a line where two crystals join. | Brillos blancos y una línea donde se unen dos cristales.
+1 Rock or crystal according to the mask, and light at the edge of the opening. | Roca o cristal según la máscara, y luz en el borde de la abertura.
+=== Displace 1
+? Makes the crystals come out of the rock. | Hace salir los cristales de la roca.
+2 The same openings as in the color, with a softer edge. | Las mismas aberturas que en el color, con un borde más suave.
+1 The cubed noise leaves separate points. | El ruido al cubo deja puntas separadas.
+1 0 near the mouth, so that it is not covered. | 0 cerca de la boca, para que no quede tapada.
+1 The points go outwards and a little upwards. | Las puntas salen hacia fuera y un poco hacia arriba.

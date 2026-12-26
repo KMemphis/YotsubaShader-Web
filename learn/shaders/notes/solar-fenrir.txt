@@ -1,0 +1,21 @@
+summary: A wolf of charred fur with solar plasma in its stones, veins that beat and horns that burn. | Un lobo de pelaje carbonizado con plasma solar en las piedras, venas que laten y cuernos que arden.
+idea: All the light must come from the same place. A pulse starts in the chest and moves away from it, and the veins of the fur and of the bones light up when it passes. | Toda la luz tiene que venir del mismo sitio. Un pulso empieza en el pecho y se aleja de él, y las venas del pelaje y de los huesos se encienden cuando pasa.
+=== Surface 1
+# Separate the materials | Separar los materiales
+2 The blue stones, which will be plasma, and the light bones. | Las piedras azules, que serán plasma, y los huesos claros.
+2 A noise shifted by another: the boiling surface of the sun. | Un ruido desplazado por otro: la superficie del sol en ebullición.
+# Fur, veins and bones | Pelaje, venas y huesos
+1 Charred fur with orange highlights. | Pelaje carbonizado con brillos naranjas.
+1 Thin veins where a noise is worth 0.5. | Venas finas donde un ruido vale 0.5.
+1 The pulse that moves away from the chest twice per loop. | El pulso que se aleja del pecho dos veces por bucle.
+1 The veins light up with the pulse. `Plasma` sets the strength. | Las venas se encienden con el pulso. `Plasma` indica la fuerza.
+1 The bones, reddish and with the same veins. | Los huesos, rojizos y con las mismas venas.
+# The plasma | El plasma
+1 The noise chooses the color, from red to almost white. | El ruido elige el color, de rojo a casi blanco.
+1 Each material in its area. | Cada material en su zona.
+# The horns | Los cuernos
+2 They become hotter towards the tip, because the mask grows with the height. | Se calientan hacia la punta, porque la máscara crece con la altura.
+=== Displace 1
+? The chest expands with the breathing. | El pecho se expande con la respiración.
+1 1 at the chest, decreasing with the distance. | 1 en el pecho, y baja con la distancia.
+1 Up to 0.014 outwards, twice per loop. | Hasta 0.014 hacia fuera, dos veces por bucle.

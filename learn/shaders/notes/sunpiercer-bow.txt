@@ -1,0 +1,23 @@
+summary: A bow of gold and white enamel with solar light that runs towards the string. | Un arco de oro y esmalte blanco con luz solar que corre hacia la cuerda.
+idea: Gold on its own can look flat. Combining it with areas of white enamel gives contrast, and the light that runs through the grooves indicates that the bow has energy. | El oro por sí solo puede verse plano. Combinarlo con zonas de esmalte blanco da contraste, y la luz que corre por las ranuras indica que el arco tiene energía.
+=== Surface 1
+# Separate the parts | Separar las partes
+1 The leaves of the model: more green than red. | Las hojas del modelo: más verde que rojo.
+1 The distance to the center of the bow. | La distancia al centro del arco.
+# Gold and enamel | Oro y esmalte
+1 Decides which plates are enamel: a noise plus the light parts of the texture. | Decide qué placas son de esmalte: un ruido más las partes claras de la textura.
+2 The two materials. Gold depends almost only on the reflection, and enamel has more light of its own. | Los dos materiales. El oro depende casi solo del reflejo, y el esmalte tiene más luz propia.
+2 Mixes them with the `Enamel` control, and paints the leaves in bright gold. | Los mezcla con el control `Enamel`, y pinta las hojas de oro brillante.
+# The light that runs | La luz que corre
+1 A noise that will make the light irregular. | Un ruido que hará irregular la luz.
+1 The position inside the wave: it goes from the tips to the center twice per loop. | La posición dentro de la onda: va de las puntas al centro dos veces por bucle.
+1 The seventh power leaves a narrow front with a trail. | La potencia séptima deja un frente estrecho con una estela.
+1 The grooves: the dark areas of the texture. | Las ranuras: las zonas oscuras de la textura.
+1 Thin veins where a noise is worth 0.5. | Vetas finas donde un ruido vale 0.5.
+1 Grooves and veins light up when the wave passes. `Flow` sets the strength. | Las ranuras y las vetas se encienden cuando pasa la onda. `Flow` indica la fuerza.
+# The string | La cuerda
+2 The string, located by its position, is painted almost white and shines with the wave. | La cuerda, localizada por su posición, se pinta casi blanca y brilla con la onda.
+=== Displace 1
+? The string vibrates. | La cuerda vibra.
+1 The string, with the ends fixed. | La cuerda, con los extremos fijos.
+1 A sideways vibration, 6 times per loop. The 0.002 along the normal makes the bow a little thicker. | Una vibración lateral, 6 veces por bucle. El 0.002 en la dirección de la normal hace el arco un poco más grueso.

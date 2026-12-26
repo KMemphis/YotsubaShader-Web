@@ -1,0 +1,24 @@
+summary: A charred giant with cracks of embers, ash on its shoulders and a chest that burns from inside. | Un gigante carbonizado con grietas de brasas, ceniza en los hombros y un pecho que arde por dentro.
+idea: Burnt wood has three layers: black charcoal with a slight shine, gray ash where it has cooled, and embers in the cracks. The cracks are vertical because wood breaks along its grain. | La madera quemada tiene tres capas: carbón negro con un poco de brillo, ceniza gris donde se ha enfriado, y brasas en las grietas. Las grietas son verticales porque la madera se parte siguiendo la veta.
+idea: The embers do not all shine the same. A slow noise decides which areas are hot at each moment, and all the parts of the effect use that same value so that they agree. | Las brasas no brillan todas igual. Un ruido lento decide qué zonas están calientes en cada momento, y todas las partes del efecto usan ese mismo valor para que coincidan.
+=== Surface 1
+# Prepare the masks | Preparar las máscaras
+1 The red areas of the texture: the chest and the eyes. They will be the furnace. | Las zonas rojas de la textura: el pecho y los ojos. Serán el horno.
+1 Irregular cells for the cracks. The vertical scale is about half the horizontal one, so the cells are taller than they are wide. | Celdas irregulares para las grietas. La escala vertical es cerca de la mitad de la horizontal, así que las celdas son más altas que anchas.
+2 The slow noise that decides the heat. The threshold separates hot areas from cold ones. | El ruido lento que decide el calor. El umbral separa las zonas calientes de las frías.
+# Charcoal, ash and cracks | Carbón, ceniza y grietas
+1 Ash needs fine grain, so the noise has a high scale. Adding the vertical component of the normal puts more ash on the faces that look up, where it really falls. | La ceniza necesita grano fino, así que el ruido tiene una escala alta. Sumar la componente vertical de la normal pone más ceniza en las caras que miran hacia arriba, donde cae de verdad.
+1 Charcoal: almost black, with a cold gray highlight. | Carbón: casi negro, con un brillo gris frío.
+1 The ash covers the charcoal by 65% at most. It is matte, so it only receives the simple light. | La ceniza cubre el carbón hasta un 65 %. Es mate, así que solo recibe la luz sencilla.
+1 The crack is the border between two cells. The edges are reversed so that the result is 1 on the border. | La grieta es el borde entre dos celdas. Los límites van al revés para que el resultado sea 1 en el borde.
+1 Adds the light of the crack, brighter and more yellow where it is hot, and then a wider glow that lights the charcoal next to it. | Suma la luz de la grieta, más brillante y amarilla donde hace calor, y después un resplandor más ancho que ilumina el carbón de al lado.
+# The furnace in the chest | El horno del pecho
+1 A fast noise that rises: the movement of the fire. | Un ruido rápido que sube: el movimiento del fuego.
+2 The noise chooses the color of the fire, and that fire replaces the charcoal in the red areas. | El ruido elige el color del fuego, y ese fuego sustituye al carbón en las zonas rojas.
+2 The fire also lights its surroundings. The first line gives a value that decreases with the distance to the chest, and the second adds that light outside the furnace. | El fuego también ilumina lo que tiene alrededor. La primera línea da un valor que baja con la distancia al pecho, y la segunda suma esa luz fuera del horno.
+2 A mask for the top of the head, which also receives firelight because the flames of the next layer start there. | Una máscara para la parte alta de la cabeza, que también recibe luz de fuego porque ahí empiezan las llamas de la capa siguiente.
+=== Displace 1
+? Lifts small flakes of the surface, so that the outline of the charcoal is irregular. | Levanta escamas pequeñas de la superficie, para que el contorno del carbón sea irregular.
+1 A fine noise raised to the cube: almost everything stays at 0 and only a few points rise. | Un ruido fino elevado al cubo: casi todo queda en 0 y solo suben unos pocos puntos.
+1 A value from 0 to 1 that changes with time and height. | Un valor de 0 a 1 que cambia con el tiempo y la altura.
+1 The flakes move out up to 0.05 along the normal. | Las escamas salen hasta 0.05 en la dirección de la normal.

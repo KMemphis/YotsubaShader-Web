@@ -1,0 +1,24 @@
+summary: A warrior in charged steel armor, with lightning that jumps over it and a storm in his cape. | Un guerrero con armadura de acero cargada, con relámpagos que saltan sobre ella y una tormenta en la capa.
+idea: In a storm the flash of the lightning lights everything at the same time. That is why there is a single value, `flash`, that the cape, the plume and the outline share. | En una tormenta, el destello del relámpago lo ilumina todo a la vez. Por eso hay un solo valor, `flash`, que comparten la capa, el penacho y el contorno.
+=== Surface 1
+# Separate the materials | Separar los materiales
+1 The plume of the helmet, by its position. | El penacho del casco, por su posición.
+1 The cape: red and dark. | La capa: roja y oscura.
+1 The skin: more red than blue, and light. | La piel: más rojo que azul, y clara.
+# The flash | El destello
+1 The time in 6 steps. | El tiempo en 6 pasos.
+1 In each step there is a flash that starts suddenly and fades. `step` removes some of them at random. | En cada paso hay un destello que empieza de golpe y se apaga. `step` quita algunos al azar.
+# The steel | El acero
+1 Bluish steel, with a wide reflection and strong highlights. | Acero azulado, con un reflejo amplio y brillos marcados.
+# The storm in the cape | La tormenta de la capa
+2 Clouds that rise. | Nubes que suben.
+2 Dark clouds that light up from inside with the flash. | Nubes oscuras que se iluminan por dentro con el destello.
+# The marks on the skin | Las marcas de la piel
+1 Curves: a smooth noise repeated 6 times, with a threshold. | Curvas: un ruido suave repetido 6 veces, con un umbral.
+1 A pulse that rises twice per loop. | Un pulso que sube dos veces por bucle.
+2 The skin with a colder tone and the marks lit. | La piel con un tono más frío y las marcas encendidas.
+# The lightning | Los relámpagos
+1 The distance to the bolt. | La distancia al relámpago.
+1 A very thin center and a wide glow, weaker on the skin. | Un centro muy fino y un resplandor ancho, más débil en la piel.
+2 The plume and the orange areas are lit, more with each flash. | El penacho y las zonas naranjas quedan encendidos, más con cada destello.
+1 The outline, which also responds to the flash. | El contorno, que también responde al destello.

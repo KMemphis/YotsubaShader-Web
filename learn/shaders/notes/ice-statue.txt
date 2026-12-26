@@ -1,0 +1,51 @@
+summary: A statue of ice with cracked frost, polished highlights and a band of light that crosses it. | Una estatua de hielo con escarcha agrietada, brillos de superficie pulida y una franja de luz que la cruza.
+idea: To turn any model into ice you first remove its original colors and keep only how light or dark they are. That value chooses a blue. The details of the texture remain and the material changes. | Para convertir cualquier modelo en hielo, primero se quitan sus colores originales y se conserva solo lo claros u oscuros que son. Ese valor elige un azul. Los detalles de la textura se mantienen y el material cambia.
+=== Shard 1
+? The distance to the nearest crack. The space is divided into irregular pieces and the cracks are their borders. | La distancia a la grieta más cercana. El espacio se divide en trozos irregulares y las grietas son sus bordes.
+# Prepare the search | Preparar la búsqueda
+1 The cell that contains the point. | La celda que contiene el punto.
+2 The two smallest distances found so far. They start with a large value. | Las dos distancias más pequeñas encontradas hasta ahora. Empiezan con un valor grande.
+# Visit the 27 cells around | Recorrer las 27 celdas de alrededor
+? The nearest center can be in a neighboring cell. In three dimensions there are 27 cells to check: 3 × 3 × 3. | El centro más cercano puede estar en una celda vecina. En tres dimensiones hay 27 celdas que comprobar: 3 × 3 × 3.
+1 Repeats the block 27 times, once per cell. | Repite el bloque 27 veces, una por celda.
+2 Converts the counter into a layer and a row. The division between integers discards the decimals. | Convierte el contador en una capa y una fila. La división entre enteros descarta los decimales.
+3 Converts the result into displacements of −1, 0 or 1 on each axis. | Convierte el resultado en desplazamientos de −1, 0 o 1 en cada eje.
+2 The cell to check and its center, placed at a random position. | La celda que toca comprobar y su centro, colocado en una posición aleatoria.
+1 The distance to that center. | La distancia a ese centro.
+# Keep the two nearest | Quedarse con las dos más cercanas
+3 If it is the smallest so far, the previous one becomes the second. | Si es la menor hasta ahora, la anterior pasa a ser la segunda.
+2 If it is only smaller than the second, it replaces the second. | Si solo es menor que la segunda, sustituye a la segunda.
+1 The difference between both is 0 when the point is at the same distance from two centers: that is the crack. | La diferencia entre ambas es 0 cuando el punto está a la misma distancia de dos centros: ahí está la grieta.
+=== Glint 1
+? Small glints that light up and go out. | Destellos pequeños que se encienden y se apagan.
+2 The cell and the position with respect to its center. | La celda y la posición respecto a su centro.
+1 A random number to choose which cells have a glint. | Un número aleatorio para elegir qué celdas tienen destello.
+1 It lights up twice per loop, at a different moment in each cell. The exponent makes it brief. | Se enciende dos veces por bucle, en un momento distinto en cada celda. El exponente lo hace breve.
+1 A point in the center of the cell. | Un punto en el centro de la celda.
+1 The point in 45% of the cells, multiplied by 3 to compensate for the exponents, which reduce it. | El punto en el 45 % de las celdas, multiplicado por 3 para compensar los exponentes, que lo reducen.
+=== Surface 1
+# From the original colors to ice | De los colores originales al hielo
+1 How light the texture is. The hue is discarded. | Lo clara que es la textura. El tono se descarta.
+1 A large, still noise: the variations inside a block of ice. | Un ruido grande y quieto: las variaciones dentro de un bloque de hielo.
+1 The position in the palette. The exponent 0.7 lightens the dark areas, so that no part of the ice is black. | La posición en la paleta. El exponente 0.7 aclara las zonas oscuras, para que ninguna parte del hielo quede negra.
+1 That blue with light. The range is small because ice lets the light pass and its shadows are soft. | Ese azul con luz. El rango es pequeño porque el hielo deja pasar la luz y sus sombras son suaves.
+# Polished surface | Superficie pulida
+1 Light from inside. | Luz del interior.
+1 The outline becomes lighter, as happens at the thin edges of ice. | El contorno se aclara, que es lo que ocurre en los bordes finos del hielo.
+2 Two highlights, from two different directions. High exponents make them small. | Dos brillos, desde dos direcciones distintas. Los exponentes altos los hacen pequeños.
+1 Adds both. | Suma los dos.
+# The frost | La escarcha
+1 1 on the cracks and 0 inside the pieces. | 1 en las grietas y 0 dentro de los trozos.
+1 There is not frost everywhere: a noise chooses the areas and the faces that look up have more. | No hay escarcha en todas partes: un ruido elige las zonas y las caras que miran hacia arriba tienen más.
+2 Applies the frost with the `Frost` control. | Aplica la escarcha con el control `Frost`.
+2 A white dust only on the faces that look up. | Un polvo blanco solo en las caras que miran hacia arriba.
+# The band of light and the glints | La franja de luz y los destellos
+2 The distance to a diagonal band that crosses the model once per loop. | La distancia a una franja diagonal que cruza el modelo una vez por bucle.
+1 The band is more visible over the frost. | La franja se ve más sobre la escarcha.
+2 The glints are always there, but they shine more when the band passes. | Los destellos están siempre, pero brillan más cuando pasa la franja.
+# The strength | La fuerza
+1 `Intensity` goes from the original model to the ice. | `Intensity` va del modelo original al hielo.
+=== Displace 1
+? Adds small points of ice, so that the outline is not smooth. | Añade puntas pequeñas de hielo, para que el contorno no sea liso.
+1 A noise from which the low values are removed; the cube leaves only a few points. | Un ruido al que se le quitan los valores bajos; el cubo deja solo unas pocas puntas.
+1 They go away from the center of the model, 0.045 at most. | Se alejan del centro del modelo, 0.045 como máximo.

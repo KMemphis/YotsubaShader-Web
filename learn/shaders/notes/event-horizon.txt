@@ -1,0 +1,21 @@
+summary: A dark matter figure with violet rings that sink towards the chest and a very bright outline. | Una figura de materia oscura con anillos violetas que se hunden hacia el pecho y un contorno muy brillante.
+idea: Around a black hole matter falls towards the center, and the light accumulates at the edge. So the rings must move inwards, which is obtained by adding the time to the distance instead of subtracting it. | Alrededor de un agujero negro la materia cae hacia el centro, y la luz se acumula en el borde. Así que los anillos deben moverse hacia dentro, lo que se obtiene sumando el tiempo a la distancia en vez de restarlo.
+=== Surface 1
+# Prepare the interior | Preparar el interior
+1 A pattern calculated below the surface, which gives a sense of depth. | Un dibujo calculado por debajo de la superficie, que da sensación de profundidad.
+# Rings that fall towards the center | Anillos que caen hacia el centro
+2 The distance to the chest, which is the center of the effect. | La distancia al pecho, que es el centro del efecto.
+1 A noise to deform the rings. | Un ruido para deformar los anillos.
+1 The distance repeated 4.5 times per unit. Adding the time makes the rings move towards the center. The result is 1 on the ring. | La distancia repetida 4.5 veces por unidad. Sumar el tiempo hace que los anillos se muevan hacia el centro. El resultado es 1 sobre el anillo.
+2 A thin line and a wide glow for the same ring. Both disappear far from the chest. | Una línea fina y un resplandor ancho para el mismo anillo. Los dos desaparecen lejos del pecho.
+# The dark material | El material oscuro
+1 Almost black, with a little violet from the interior and strong highlights. | Casi negro, con un poco de violeta del interior y brillos marcados.
+1 Adds the rings, with the `Currents` control. | Suma los anillos, con el control `Currents`.
+2 The red areas of the texture, such as the eyes, become very light and beat. | Las zonas rojas de la textura, como los ojos, se vuelven muy claras y laten.
+# The bright edge | El borde brillante
+1 A variation around the figure that turns once per loop. | Una variación alrededor de la figura que gira una vez por bucle.
+1 A wide weak light and a thin, almost white line at the outline. | Una luz ancha y débil y una línea fina y casi blanca en el contorno.
+=== Displace 1
+? The surface moves irregularly, inwards and outwards. | La superficie se mueve de forma irregular, hacia dentro y hacia fuera.
+1 A large noise that rises. | Un ruido grande que sube.
+1 Subtracting 0.5 makes it move in both directions, up to 0.011. | Restar 0.5 hace que se mueva en los dos sentidos, hasta 0.011.

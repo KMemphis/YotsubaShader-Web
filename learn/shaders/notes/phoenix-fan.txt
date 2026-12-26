@@ -1,0 +1,36 @@
+summary: A fan of burning feathers with gold engravings and tongues of fire at the edge. | Un abanico de plumas ardientes con grabados de oro y lenguas de fuego en el borde.
+idea: The temperature of a burning feather is not the same throughout: the base is dark and the tip is almost white. So the heat depends mainly on the distance to the pivot, and the fire noise is added to it. | La temperatura de una pluma ardiente no es igual en toda ella: la base es oscura y la punta casi blanca. Por eso el calor depende sobre todo de la distancia al eje, y a ella se le suma el ruido del fuego.
+=== Surface 1
+# Measure from the pivot | Medir desde el eje
+2 The position with respect to the pivot of the fan and the distance from 0 to 1. | La posición respecto al eje del abanico y la distancia de 0 a 1.
+1 The engraved lines of the texture. | Las líneas grabadas de la textura.
+# The feathers | Las plumas
+1 Very thin lines that follow the ribs, slightly wavy: the barbs of the feather. | Líneas muy finas que siguen las varillas, un poco onduladas: las barbas de la pluma.
+2 The fire, with the noise read in angle and distance so that it goes outwards. | El fuego, con el ruido leído en ángulo y distancia para que vaya hacia fuera.
+1 The heat: distance, fire, barbs and the `Heat` control. | El calor: la distancia, el fuego, las barbas y el control `Heat`.
+1 Where the feather is already charred: where there is little fire. | Dónde la pluma ya está carbonizada: donde hay poco fuego.
+2 The heat chooses the color and the brightness, and the charred areas darken. | El calor elige el color y el brillo, y las zonas carbonizadas se oscurecen.
+# The gold | El oro
+2 The engraved lines, with the `Filigree` control, become gold with reflections. | Las líneas grabadas, con el control `Filigree`, se convierten en oro con reflejos.
+1 A thin ring of light that goes from the pivot to the edge once per loop. | Un anillo fino de luz que va del eje al borde una vez por bucle.
+1 The gold over the feathers, and the ring, stronger on the gold. | El oro sobre las plumas, y el anillo, más fuerte sobre el oro.
+=== Displace 1
+? The fabric waves, and the handle stays still. | La tela ondea, y el mango se queda quieto.
+1 The distance to the pivot. | La distancia al eje.
+1 A slow wave and a small fast one. | Una onda lenta y otra pequeña y rápida.
+1 The movement grows towards the edge. | El movimiento crece hacia el borde.
+=== Lift 2
+? How far the layer of fire moves away from the fan. | Cuánto se separa del abanico la capa de fuego.
+2 The position with respect to the pivot and the distance from 0 to 1. | La posición respecto al eje y la distancia de 0 a 1.
+1 A noise that rises. | Un ruido que sube.
+1 The push: nothing at the pivot and a lot at the edge, more where the noise is high. | El empuje: nada en el eje y mucho en el borde, más donde el ruido es alto.
+1 Moves outwards and above all upwards, with a small sideways tremor. | Mueve hacia fuera y sobre todo hacia arriba, con un temblor lateral pequeño.
+=== Surface 2
+# The tongues of fire | Las lenguas de fuego
+1 The distance to the pivot. | La distancia al eje.
+2 A noise shifted by another, which rises faster than the layer moves. | Un ruido desplazado por otro, que sube más rápido de lo que se mueve la capa.
+1 The tongues: high values of the noise, only in the outer part of the fan. | Las lenguas: los valores altos del ruido, solo en la parte exterior del abanico.
+2 The strength chooses the color and is also the opacity. | La fuerza elige el color y es también la opacidad.
+=== Displace 2
+? Applies the movement calculated in `Lift`. | Aplica el movimiento calculado en `Lift`.
+1 The displacement of this point. | El desplazamiento de este punto.

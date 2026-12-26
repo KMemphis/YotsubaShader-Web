@@ -1,0 +1,30 @@
+summary: A black dress that dissolves from below into violet fire, with a dark sphere in the hand. | Un vestido negro que se deshace desde abajo en fuego violeta, con una esfera oscura en la mano.
+idea: To dissolve something, a noise is compared with a limit. Where the noise is below it, there is no fabric. If the limit increases towards the ground, the dress disappears gradually. | Para deshacer algo se compara un ruido con un límite. Donde el ruido queda por debajo, no hay tela. Si el límite aumenta hacia el suelo, el vestido desaparece poco a poco.
+=== Surface 1
+# Prepare the masks | Preparar las máscaras
+2 Warm colors and light areas: the ornaments. | Colores cálidos y zonas claras: los adornos.
+1 A noise that rises, shared by several parts. | Un ruido que sube, compartido por varias partes.
+# The dress | El vestido
+1 Almost black fabric with violet areas that move. | Tela casi negra con zonas violetas que se mueven.
+1 The lit outline, with the `Edge` control. | El contorno iluminado, con el control `Edge`.
+# The ornaments | Los adornos
+1 Black glass: nearly all its color comes from the reflection. | Cristal negro: casi todo su color viene del reflejo.
+1 A light that rises through the embroidery once per loop. | Una luz que sube por el bordado una vez por bucle.
+1 Fabric or glass, and the embroidery lit. | Tela o cristal, y el bordado encendido.
+# Dissolve the dress | Deshacer el vestido
+1 The limit: 0 at the waist and higher towards the ground. `Dissolve` increases it. | El límite: 0 en la cintura y más alto hacia el suelo. `Dissolve` lo aumenta.
+1 The noise that is compared, which rises. | El ruido que se compara, que sube.
+1 1 where the noise is below the limit: a hole. | 1 donde el ruido queda por debajo del límite: un agujero.
+1 The edge of the hole: where noise and limit are worth the same. | El borde del agujero: donde el ruido y el límite valen lo mismo.
+1 The holes are painted black and their edge shines, almost white at the center. | Los agujeros se pintan de negro y su borde brilla, casi blanco en el centro.
+# The dark sphere | La esfera oscura
+1 The position with respect to the hand. | La posición respecto a la mano.
+1 A ring with five lighter areas that turn. | Un anillo con cinco zonas más claras que giran.
+1 The interior is painted black and the ring is added. | El interior se pinta de negro y se suma el anillo.
+# The face | La cara
+1 The original skin, a little warmer, with violet light at the outline. | La piel original, un poco más cálida, con luz violeta en el contorno.
+=== Displace 1
+? Deforms the lower part of the dress. | Deforma la parte baja del vestido.
+1 A range of heights: the skirt, without the feet. | Un rango de alturas: la falda, sin los pies.
+1 The same noise that moves the fabric in the color. | El mismo ruido que mueve la tela en el color.
+1 The noise deforms the shape and a wave moves it sideways. | El ruido deforma la forma y una onda la mueve hacia los lados.

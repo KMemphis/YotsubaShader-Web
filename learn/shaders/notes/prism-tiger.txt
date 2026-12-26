@@ -1,0 +1,24 @@
+summary: A tiger of cut crystal that divides the light into colors, with frosted stripes. | Un tigre de cristal tallado que divide la luz en colores, con rayas esmeriladas.
+idea: A prism separates white light into a rainbow because each color bends at a different angle. In this effect the direction of the reflection chooses the hue, so each face shows a different color and all of them change when the model turns. | Un prisma separa la luz blanca en un arcoíris porque cada color se desvía con un ángulo distinto. En este efecto la dirección del reflejo elige el tono, así que cada cara muestra un color distinto y todas cambian al girar el modelo.
+=== Hue 1
+? A color of the rainbow for any number. | Un color del arcoíris para cualquier número.
+1 `abs(x * 2 - 1)` goes from 1 to 0 and returns to 1, so the palette goes back and forth without a jump. | `abs(x * 2 - 1)` va de 1 a 0 y vuelve a 1, así que la paleta va y vuelve sin saltos.
+=== Surface 1
+# The faces of the crystal | Las caras del cristal
+1 The stripes of the tiger: the dark areas of the texture. | Las rayas del tigre: las zonas oscuras de la textura.
+2 Irregular cells, each with its own inclination. `Facets` increases it. | Celdas irregulares, cada una con su inclinación. `Facets` la aumenta.
+1 The direction of the reflection on that face. | La dirección del reflejo en esa cara.
+1 How much the face looks at the camera. | Cuánto mira la cara a la cámara.
+# Divide the light | Dividir la luz
+1 The number that chooses the hue: the direction of the reflection, a random part per face and the time. `Spread` increases the number of colors. | El número que elige el tono: la dirección del reflejo, una parte aleatoria por cara y el tiempo. `Spread` aumenta la cantidad de colores.
+1 The color, more intense at the tilted faces and in the reflections. | El color, más intenso en las caras inclinadas y en los reflejos.
+2 A second reflection, that of the light that enters the crystal, with another hue. | Un segundo reflejo, el de la luz que entra en el cristal, con otro tono.
+# White light | Luz blanca
+1 The edge between two faces. | El borde entre dos caras.
+2 The strongest highlights, the edges and the outline are white, because there the light is not divided. | Los brillos más fuertes, los bordes y el contorno son blancos, porque ahí la luz no se divide.
+# The frosted stripes | Las rayas esmeriladas
+2 The stripes are matte and light: they receive the simple light and no reflection. | Las rayas son mates y claras: reciben la luz sencilla y ningún reflejo.
+=== Displace 1
+? Gives an irregular shape to the crystal, except on the head. | Da una forma irregular al cristal, menos en la cabeza.
+1 0 on the head and 1 on the body. | 0 en la cabeza y 1 en el cuerpo.
+1 A noise that raises some areas, and a slow breathing wave. | Un ruido que levanta algunas zonas, y una onda lenta de respiración.

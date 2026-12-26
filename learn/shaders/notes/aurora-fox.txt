@@ -1,0 +1,48 @@
+summary: A fox whose white fur takes the moving colors of an aurora, with small sparkles. | Un zorro cuyo pelaje blanco toma los colores en movimiento de una aurora, con destellos pequeños.
+idea: An aurora has soft vertical curtains that move sideways and change color with height. All of that can be drawn with a sine whose position is altered by noise. | Una aurora tiene cortinas verticales y suaves que se mueven hacia los lados y cambian de color con la altura. Todo eso se puede dibujar con un seno cuya posición se altera con ruido.
+idea: The fox has white, orange and dark areas. Only the white fur must change, so a mask is needed that recognizes white by its lack of color. | El zorro tiene zonas blancas, naranjas y oscuras. Solo debe cambiar el pelaje blanco, así que hace falta una máscara que reconozca el blanco por su falta de color.
+=== WhiteMask 1
+? Recognizes white fur: colors that are light and have almost no saturation. | Reconoce el pelaje blanco: colores claros y casi sin saturación.
+2 The highest and the lowest of the three components of the color. | El mayor y el menor de los tres componentes del color.
+1 The saturation: the difference between both, divided by the highest. In white and gray it is close to 0. | La saturación: la diferencia entre los dos, dividida entre el mayor. En el blanco y el gris es casi 0.
+1 The first factor asks for low saturation and the second for enough light, which excludes black. | El primer factor pide poca saturación y el segundo suficiente luz, lo que excluye el negro.
+=== Sparkle 1
+? Draws small dots that turn on and off, one per cell of space. | Dibuja puntos pequeños que se encienden y se apagan, uno por celda del espacio.
+2 The scaled position and the cell that contains it. | La posición escalada y la celda que la contiene.
+3 Three independent random numbers for the cell. The offsets make `Hash` receive a different point each time. | Tres números aleatorios independientes para la celda. Los desplazamientos hacen que `Hash` reciba un punto distinto cada vez.
+1 The center of the dot inside the cell, away from its edges. | El centro del punto dentro de la celda, lejos de sus bordes.
+1 The dot: 1 near the center and 0 from 0.3. | El punto: 1 cerca del centro y 0 desde 0.3.
+1 How many times it lights up per loop: 1, 2 or 3. It must be a whole number so that the loop closes. | Cuántas veces se enciende por bucle: 1, 2 o 3. Tiene que ser un número entero para que el bucle cierre.
+1 A sine with that frequency, starting at a different moment in each cell. `saturate` removes the negative half. | Un seno con esa frecuencia, que empieza en un momento distinto en cada celda. `saturate` quita la mitad negativa.
+1 The exponent makes the flash short, and `step` leaves 45% of the cells empty. | El exponente hace corto el destello, y `step` deja vacío el 45 % de las celdas.
+=== Surface 1
+# Choose where the aurora appears | Elegir dónde aparece la aurora
+1 2π, a full turn in radians. It is stored because it is used several times. | 2π, una vuelta completa en radianes. Se guarda porque se usa varias veces.
+1 The original color with light. It is what will be seen where there is no aurora. | El color original con luz. Es lo que se verá donde no haya aurora.
+1 The mask of the white fur. | La máscara del pelaje blanco.
+2 The face: 1 near the point where the snout is, 0 outside. In the face the effect will be weaker so that the expression is still visible. | La cara: 1 cerca del punto donde está el hocico, 0 fuera. En la cara el efecto será más débil para que se siga viendo la expresión.
+1 The strength by height: 0.22 on the paws and 1 on the body. | La fuerza según la altura: 0.22 en las patas y 1 en el cuerpo.
+1 The product of all the conditions and of the two controls. | El producto de todas las condiciones y de los dos controles.
+# Draw the curtains of light | Dibujar las cortinas de luz
+1 A large, slow noise that rises. | Un ruido grande y lento que sube.
+1 A sideways movement that depends on the position and the time. | Un movimiento lateral que depende de la posición y del tiempo.
+1 The coordinate of the curtain: mainly the height, altered by the noise and the sideways movement. | La coordenada de la cortina: sobre todo la altura, alterada por el ruido y el movimiento lateral.
+2 The sine converts that coordinate into bands that rise, and the exponent makes the bright part narrower than the dark one. | El seno convierte esa coordenada en bandas que suben, y el exponente hace la parte brillante más estrecha que la oscura.
+1 A noise with a horizontal scale much larger than the vertical one: it gives thin vertical rays. | Un ruido con una escala horizontal mucho mayor que la vertical: da rayos finos y verticales.
+1 The rays are visible inside the curtains. | Los rayos se ven dentro de las cortinas.
+# Choose the color | Elegir el color
+1 Another sine, with a different path from the curtain, decides the hue. That is why the color and the brightness do not change at the same time. | Otro seno, con un recorrido distinto al de la cortina, decide el tono. Por eso el color y el brillo no cambian a la vez.
+1 Converts it into a palette color, using the middle section, which has the vivid colors. | Lo convierte en un color de la paleta, usando el tramo central, que tiene los colores vivos.
+# Dye the fur | Teñir el pelaje
+1 The brightness of the original texture. It contains the drawing of the hair. | El brillo de la textura original. Contiene el dibujo del pelo.
+1 The aurora color multiplied by that brightness and the light, so that the hair does not disappear under a flat color. | El color de la aurora multiplicado por ese brillo y la luz, para que el pelo no desaparezca bajo un color plano.
+1 Replaces the white fur with the dyed fur, a little more where a curtain passes. | Sustituye el pelaje blanco por el teñido, un poco más donde pasa una cortina.
+2 Adds the light of the curtains and the light of the outline. They are sums because the aurora emits light. | Suma la luz de las cortinas y la del contorno. Son sumas porque la aurora emite luz.
+# Add the sparkles | Añadir los destellos
+1 Two sets of dots with different sizes. The second is read in another area so that they do not coincide. | Dos conjuntos de puntos con tamaños distintos. El segundo se lee en otra zona para que no coincidan.
+2 Limited to the white fur and fewer on the face. They are added with the brightest color. | Limitados al pelaje blanco y menos en la cara. Se suman con el color más claro.
+=== Displace 1
+? A slow breathing movement in the trunk. | Un movimiento lento de respiración en el tronco.
+1 A wave that rises through the body once per loop. | Una onda que sube por el cuerpo una vez por bucle.
+1 A mask with the height range of the trunk, so that the paws and the head do not move. | Una máscara con el rango de altura del tronco, para que no se muevan las patas ni la cabeza.
+1 The movement goes away from the vertical axis: the body widens and narrows, but does not rise. | El movimiento se aleja del eje vertical: el cuerpo se ensancha y se estrecha, pero no sube.

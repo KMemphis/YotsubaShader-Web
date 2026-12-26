@@ -1,0 +1,29 @@
+summary: A silk fan with cherry branches and flowers of five petals that move softly. | Un abanico de seda con ramas de cerezo y flores de cinco pétalos que se mueven con suavidad.
+idea: The flower is drawn with a formula: in polar coordinates, a limit that goes in and out five times. A function draws one, and a loop repeats it with three sizes to give depth. | La flor se dibuja con una fórmula: en coordenadas polares, un límite que entra y sale cinco veces. Una función dibuja una, y un bucle la repite con tres tamaños para dar profundidad.
+=== Flower 1
+? Draws a cherry flower. It receives the position with respect to its center and how much it is turned. | Dibuja una flor de cerezo. Recibe la posición respecto a su centro y cuánto está girada.
+1 The angle, with the rotation added. | El ángulo, con el giro sumado.
+1 Repeats the angle five times: one per petal. | Repite el ángulo cinco veces: una por pétalo.
+1 The limit of the petal at that angle. The square root rounds it, and the last part makes the small notch that cherry petals have at the tip. | El límite del pétalo en ese ángulo. La raíz cuadrada lo redondea, y la última parte hace la pequeña muesca que tienen en la punta los pétalos de cerezo.
+1 1 inside that limit, a little darker towards the center. | 1 dentro de ese límite, un poco más oscuro hacia el centro.
+=== Surface 1
+# The silk | La seda
+2 The distance to the pivot of the fan. | La distancia al eje del abanico.
+2 A dark pink that becomes lighter towards the edge, with a slow mist. | Un rosa oscuro que se aclara hacia el borde, con una niebla lenta.
+# The branches | Las ramas
+2 Thin lines where a noise is worth 0.5, painted almost black. | Líneas finas donde un ruido vale 0.5, pintadas casi negras.
+# Three layers of flowers | Tres capas de flores
+1 Repeats the block for three layers. | Repite el bloque para tres capas.
+1 Each layer has more squares, so its flowers are smaller. | Cada capa tiene más cuadrados, así que sus flores son más pequeñas.
+1 The position in the grid. Two sines move the flowers and `i * 5.3` prevents the layers from coinciding. | La posición en la cuadrícula. Dos senos mueven las flores y `i * 5.3` evita que las capas coincidan.
+2 A random number per square, and the position with respect to its center. | Un número aleatorio por cuadrado, y la posición respecto a su centro.
+1 The flower, with a random rotation and a slight movement. `Petals` decides how many layers are seen. | La flor, con un giro aleatorio y un leve movimiento. `Petals` decide cuántas capas se ven.
+3 The petal, from dark to light pink, with a golden center. The smaller layers are weaker. | El pétalo, de rosa oscuro a claro, con el centro dorado. Las capas más pequeñas son más débiles.
+# Gold and light | Oro y luz
+2 The lines of the texture become gold, with the `Gold` control. | Las líneas de la textura se convierten en oro, con el control `Gold`.
+1 A light that goes through the fan once per loop. | Una luz que recorre el abanico una vez por bucle.
+1 Adds that light and that of the outline. | Suma esa luz y la del contorno.
+=== Displace 1
+? The fabric waves, and the handle stays still. | La tela ondea, y el mango se queda quieto.
+1 The distance to the pivot. | La distancia al eje.
+1 A wave forwards and backwards, stronger at the edge. | Una onda adelante y atrás, más fuerte en el borde.

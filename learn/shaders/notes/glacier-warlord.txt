@@ -1,0 +1,30 @@
+summary: A warrior in ice armor, with frost that advances over the skin and snow on the shoulders. | Un guerrero con armadura de hielo, con escarcha que avanza por la piel y nieve en los hombros.
+idea: The character has to keep looking alive under the ice. So the skin is not replaced: it is cooled by changing its color and it is partially covered with frost. | El personaje tiene que seguir pareciendo vivo bajo el hielo. Por eso la piel no se sustituye: se enfría cambiando su color y se cubre en parte de escarcha.
+=== Surface 1
+# Separate the materials | Separar los materiales
+1 The plume of the helmet, by its position. | El penacho del casco, por su posición.
+1 The cape: red and dark. | La capa: roja y oscura.
+1 The skin: more red than blue, and light. | La piel: más rojo que azul, y clara.
+# The ice armor | La armadura de hielo
+2 Irregular cells, and the reflection with the inclination of each piece of ice. | Celdas irregulares, y el reflejo con la inclinación de cada trozo de hielo.
+1 A pulse that rises once per loop. | Un pulso que sube una vez por bucle.
+1 The color depends on the cell, on the texture and on the reflection. | El color depende de la celda, de la textura y del reflejo.
+1 Light in the cracks between pieces, stronger with the pulse. | Luz en las grietas entre trozos, más fuerte con el pulso.
+# The cape | La capa
+1 A noise that descends, because adding the time moves the pattern downwards. | Un ruido que desciende, porque sumar el tiempo mueve el dibujo hacia abajo.
+1 Blue and white mixed with that noise. | Azul y blanco mezclados con ese ruido.
+1 The cape replaces the ice. | La capa sustituye al hielo.
+# Skin with frost | Piel con escarcha
+1 A fine noise, used for the frost and for the snow. | Un ruido fino, usado para la escarcha y para la nieve.
+1 The area with frost, which advances and retreats a little with the pulse. `Frost` extends it. | La zona con escarcha, que avanza y retrocede un poco con el pulso. `Frost` la extiende.
+1 The original skin with less red and more blue. | La piel original con menos rojo y más azul.
+2 Adds the frost and places the skin. | Suma la escarcha y coloca la piel.
+# Snow and lit parts | Nieve y partes encendidas
+2 Snow on the faces that look up, much less on the skin. | Nieve en las caras que miran hacia arriba, mucha menos en la piel.
+2 The plume and the orange areas become a light, bright blue. | El penacho y las zonas naranjas pasan a un azul claro y brillante.
+=== Displace 1
+? Creates ice points on the shoulders and icicles below. | Crea puntas de hielo en los hombros y carámbanos abajo.
+1 The area of the shoulders: high and far from the center. | La zona de los hombros: alta y lejos del centro.
+1 Few, tall points. | Pocas puntas, altas.
+1 Vertical columns only on the faces that look down. | Columnas verticales solo en las caras que miran hacia abajo.
+1 The points go up and the icicles go down. | Las puntas van hacia arriba y los carámbanos hacia abajo.

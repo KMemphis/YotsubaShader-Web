@@ -1,0 +1,20 @@
+summary: A figure of polished gold, pearl and ruby, with golden branches inlaid in the red parts. | Una figura de oro pulido, nácar y rubí, con ramas doradas incrustadas en las partes rojas.
+idea: Three precious materials are distinguished by how they react to the light. Gold only shows the reflection. Pearl is light and changes color slightly with the angle. Ruby lets the light in, so it needs a second reflection calculated inside. | Los tres materiales preciosos se distinguen por cómo reaccionan a la luz. El oro solo muestra el reflejo. El nácar es claro y cambia un poco de color con el ángulo. El rubí deja entrar la luz, así que necesita un segundo reflejo calculado dentro.
+=== Surface 1
+# Separate the parts | Separar las partes
+2 The red parts and the white parts of the texture. Everything else will be gold. | Las partes rojas y las blancas de la textura. Todo lo demás será oro.
+2 The reflection and how much the surface faces the camera. | El reflejo y cuánto mira la superficie a la cámara.
+# Gold and pearl | Oro y nácar
+1 Two tones of gold mixed with the reflection. | Dos tonos de oro mezclados con el reflejo.
+1 The hue of the pearl changes with the angle, which is what gives it its characteristic look. | El tono del nácar cambia con el ángulo, que es lo que le da su aspecto característico.
+# Ruby | Rubí
+2 Each cell deviates the ray that enters the stone in a different direction. | Cada celda desvía en una dirección distinta el rayo que entra en la piedra.
+1 The red is lighter where it faces the camera, receives the inner reflection and has almost white highlights. | El rojo es más claro donde mira a la cámara, recibe el reflejo interior y tiene brillos casi blancos.
+2 Places the pearl and the ruby in their areas. | Pone el nácar y el rubí en sus zonas.
+# Golden branches | Ramas doradas
+2 A smooth noise repeated 5 times. The threshold leaves curved lines. | Un ruido suave repetido 5 veces. El umbral deja líneas curvas.
+1 A light that rises, altered by the same noise. | Una luz que sube, alterada por el mismo ruido.
+1 The branches are gold over the ruby, and they light up when the light passes. | Las ramas son de oro sobre el rubí, y se encienden cuando pasa la luz.
+=== Displace 1
+? A minimal movement, so that the reflections change. | Un movimiento mínimo, para que cambien los reflejos.
+1 Up to 0.0025 along the normal. | Hasta 0.0025 en la dirección de la normal.

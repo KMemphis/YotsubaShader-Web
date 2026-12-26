@@ -1,0 +1,19 @@
+summary: A tiger whose interior is a colored nebula, with luminous stripes and stars. | Un tigre cuyo interior es una nebulosa de colores, con rayas luminosas y estrellas.
+idea: The nebula must seem to be inside the body and not painted on it. For that, the direction towards the camera is added to the position with a large weight: when turning the model, the clouds move much more than the surface. | La nebulosa tiene que parecer que está dentro del cuerpo y no pintada encima. Para eso, a la posición se le suma con mucho peso la dirección hacia la cámara: al girar el modelo, las nubes se mueven mucho más que la superficie.
+=== Surface 1
+# Find the stripes | Encontrar las rayas
+2 The stripes are the dark areas of the texture. With two neighbors a wider mask is obtained for the glow. | Las rayas son las zonas oscuras de la textura. Con dos vecinos se obtiene una máscara más ancha para el resplandor.
+# The nebula | La nebulosa
+1 The position inside the nebula, which depends on the view. | La posición dentro de la nebulosa, que depende de la mirada.
+3 Three noises that shift each other: a large one, the gas and the fine dust. | Tres ruidos que se desplazan entre sí: uno grande, el gas y el polvo fino.
+1 The areas with gas, with the `Clouds` control. | Las zonas con gas, con el control `Clouds`.
+2 The dark background and the gas. The large noise chooses between pink and turquoise. | El fondo oscuro y el gas. El ruido grande elige entre rosa y turquesa.
+1 The dust darkens some areas. These dark parts are what gives volume to the clouds. | El polvo oscurece algunas zonas. Esas partes oscuras son las que dan volumen a las nubes.
+1 Two sizes of stars. | Dos tamaños de estrellas.
+# Stripes and outline | Rayas y contorno
+1 A light that goes through the body twice per loop. | Una luz que recorre el cuerpo dos veces por bucle.
+1 The stripes, almost white, with a glow around them. | Las rayas, casi blancas, con un resplandor alrededor.
+1 The outline is pink below and turquoise above, according to the vertical component of the normal. | El contorno es rosa abajo y turquesa arriba, según la componente vertical de la normal.
+=== Displace 1
+? A slow, irregular movement. | Un movimiento lento e irregular.
+1 A large noise that rises, centered on 0. | Un ruido grande que sube, centrado en 0.

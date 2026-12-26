@@ -1,0 +1,57 @@
+summary: A polished black staff with a spiral of energy, a sphere of plasma and lit tips. | Un bastón negro pulido con una espiral de energía, una esfera de plasma y puntas encendidas.
+idea: The staff is tilted in the model. Everything is measured along its axis instead of using X and Y, and that way the spiral surrounds it correctly. | El bastón está inclinado en el modelo. Todo se mide a lo largo de su eje en lugar de usar X e Y, y así la espiral lo rodea correctamente.
+=== Axis 1
+? The direction of the staff. It is a function because several parts of the shader need it. | La dirección del bastón. Es una función porque la necesitan varias partes del shader.
+1 A direction measured on the model, with length 1. | Una dirección medida en el modelo, con longitud 1.
+=== OrbCenter 1
+? The center of the sphere. | El centro de la esfera.
+1 It is on the axis, 0.68 from the center of the model. | Está sobre el eje, a 0.68 del centro del modelo.
+=== PlasmaColor 1
+? The color of the plasma of the sphere. | El color del plasma de la esfera.
+1 The position with respect to the sphere, turned once per loop around the axis. | La posición respecto a la esfera, girada una vez por bucle alrededor del eje.
+2 A deformation. `Plasma` sets its strength. | Una deformación. `Plasma` indica su fuerza.
+1 The plasma: a noise at the deformed position. | El plasma: un ruido en la posición deformada.
+1 Thin veins where that noise is worth 0.5. | Vetas finas donde ese ruido vale 0.5.
+1 1 at the center of the sphere and 0 at its edge. | 1 en el centro de la esfera y 0 en su borde.
+1 The temperature: higher at the center and on the veins, lower where there is little plasma. | La temperatura: más alta en el centro y en las vetas, más baja donde hay poco plasma.
+1 A soft pulse. | Un pulso suave.
+1 The temperature chooses the color. | La temperatura elige el color.
+=== Surface 1
+# Prepare the values | Preparar los valores
+2 The axis, and the position along it. | El eje, y la posición a lo largo de él.
+1 The brightness of the lights, with the `Intensity` control. | El brillo de las luces, con el control `Intensity`.
+# The polished black | El negro pulido
+1 The direction towards the camera. | La dirección hacia la cámara.
+2 For each of two lamps, the direction halfway between the camera and the lamp. The highlight appears where the normal coincides with it. | Para cada una de dos lámparas, la dirección intermedia entre la cámara y la lámpara. El brillo aparece donde la normal coincide con ella.
+1 The high powers leave small highlights: a polished surface. | Las potencias altas dejan brillos pequeños: una superficie pulida.
+3 The dark texture, with those highlights and a little violet at the outline. `Gloss` sets the strength. | La textura oscura, con esos brillos y un poco de violeta en el contorno. `Gloss` indica la fuerza.
+1 The change from the original material to the black one. | El paso del material original al negro.
+# The spiral | La espiral
+2 Two directions perpendicular to the axis, to measure the angle around it. | Dos direcciones perpendiculares al eje, para medir el ángulo a su alrededor.
+1 That angle, in turns. | Ese ángulo, en vueltas.
+1 Length plus angle gives a spiral. The time makes it advance. | Longitud más ángulo da una espiral. El tiempo la hace avanzar.
+1 The distance to the center of the band. | La distancia al centro de la banda.
+1 The part of the staff that has a spiral. | La parte del bastón que tiene espiral.
+1 The width, with the `BandWidth` control. Outside the shaft it is almost 0. | El ancho, con el control `BandWidth`. Fuera del mango es casi 0.
+1 1 inside the band. | 1 dentro de la banda.
+2 The center of the band is hotter, so it has a lighter color. | El centro de la banda está más caliente, así que tiene un color más claro.
+1 Places the band over the black. | Coloca la banda sobre el negro.
+# The runes of the crown | Las runas de la corona
+2 Finds the violet areas of the texture: how much the green is missing with respect to the largest channel. | Encuentra las zonas violetas de la textura: cuánto le falta al verde respecto al canal mayor.
+1 Removes the areas that are too dark to have a reliable color. | Quita las zonas demasiado oscuras para tener un color fiable.
+1 The distance to the sphere. | La distancia a la esfera.
+1 The upper part of the staff. | La parte alta del bastón.
+2 The violet areas of the crown shine with a wave that starts at the sphere. | Las zonas violetas de la corona brillan con una onda que parte de la esfera.
+# The tips | Las puntas
+1 The parts of the crown that are farthest from the sphere. | Las partes de la corona más alejadas de la esfera.
+2 Their brightness, with a pulse twice per loop and the `Tips` control. | Su brillo, con un pulso dos veces por bucle y el control `Tips`.
+1 Places the light of the tips. | Coloca la luz de las puntas.
+# The sphere | La esfera
+3 The sphere itself, plus the violet areas that touch it. | La propia esfera, más las zonas violetas que la tocan.
+1 The plasma replaces the color there. | El plasma sustituye ahí al color.
+=== Displace 1
+? The sphere grows and shrinks. | La esfera crece y se encoge.
+1 The direction from the center of the sphere to the point. | La dirección del centro de la esfera al punto.
+1 1 on the sphere and 0 far from it. | 1 en la esfera y 0 lejos de ella.
+1 A pulse once per loop. | Un pulso una vez por bucle.
+1 Moves the point away from the center, up to 12% of its distance. | Aleja el punto del centro, hasta un 12 % de su distancia.

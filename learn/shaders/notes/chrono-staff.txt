@@ -1,0 +1,47 @@
+summary: A brass and enamel staff with a working clock in its sphere and marks that light up in order. | Un bastón de latón y esmalte con un reloj que funciona en su esfera y marcas que se encienden en orden.
+idea: The clock must always be seen from the front, whatever the position of the camera. To achieve this it is not drawn on the sphere but on a plane perpendicular to the view, and the sphere only decides where it is visible. | El reloj tiene que verse siempre de frente, esté donde esté la cámara. Para lograrlo no se dibuja sobre la esfera, sino en un plano perpendicular a la mirada, y la esfera solo decide dónde se ve.
+idea: A clock is drawn in polar coordinates: the angle places the hours and the hands, and the distance limits their length. | Un reloj se dibuja en coordenadas polares: el ángulo coloca las horas y las agujas, y la distancia limita su longitud.
+=== Surface 1
+# Locate the sphere and the staff | Situar la esfera y el bastón
+1 The position with respect to the center of the sphere at the tip. | La posición respecto al centro de la esfera de la punta.
+1 The position along the staff, from 0 at the bottom to 1 at the tip. (0.559, 0.829) is the direction of the staff. | La posición a lo largo del bastón, de 0 abajo a 1 en la punta. (0.559, 0.829) es la dirección del bastón.
+1 1 inside the sphere and 0 outside. | 1 dentro de la esfera y 0 fuera.
+# Brass and enamel | Latón y esmalte
+1 Divides the staff into 11 sections; half of each one will be metal and the other half enamel. | Divide el bastón en 11 tramos; la mitad de cada uno será metal y la otra mitad esmalte.
+1 Brass: from brown to gold according to the reflection. | Latón: de marrón a dorado según el reflejo.
+1 Enamel: dark, with turquoise highlights. | Esmalte: oscuro, con brillos turquesa.
+1 Alternates both materials, and leaves only brass near the sphere. | Alterna los dos materiales y deja solo latón cerca de la esfera.
+# Marks that light up in order | Marcas que se encienden en orden
+2 The number of the mark at this point, and the number of the mark that must be lit now. There are 22. | El número de la marca en este punto y el de la marca que toca encender ahora. Hay 22.
+2 How many steps ago this mark was lit. The brightness decreases with each step, which leaves a trail. | Cuántos pasos hace que se encendió esta marca. El brillo baja con cada paso, lo que deja una estela.
+1 The drawing of the mark: a thin band in the center of its section. | El dibujo de la marca: una banda fina en el centro de su tramo.
+1 Adds the engraved lines with a constant weak light and the marks with their trail. The second sum makes the most recent mark whiter. | Suma las líneas grabadas con una luz débil constante y las marcas con su estela. La segunda suma deja más blanca la marca más reciente.
+# Draw the clock facing the camera | Dibujar el reloj de cara a la cámara
+1 The position on the plane formed by `side` and `up`, scaled so that the radius of the sphere is about 1. | La posición en el plano que forman `side` y `up`, escalada para que el radio de la esfera sea cerca de 1.
+2 The angle, converted to turns, and the distance to the center of the clock. | El ángulo, convertido en vueltas, y la distancia al centro del reloj.
+1 Twelve marks around, visible only at a distance between 0.62 and 0.86 from the center. | Doce marcas alrededor, visibles solo a una distancia del centro de entre 0.62 y 0.86.
+1 Two circles, at the distances 0.92 and 0.56. | Dos círculos, a las distancias 0.92 y 0.56.
+2 The angle between this point and each hand. One goes around three times per loop and the other once. | El ángulo entre este punto y cada aguja. Una da tres vueltas por bucle y la otra una.
+1 Multiplying the angle by the distance gives the width in real units, so the hand has the same thickness along its whole length. `step` cuts it at its end. | Multiplicar el ángulo por la distancia da el ancho en unidades reales, así que la aguja tiene el mismo grosor en toda su longitud. `step` la corta en su extremo.
+1 The trail that the fast hand leaves behind. | La estela que deja la aguja rápida.
+1 The face of the clock: dark background, trail, drawing and lit outline. | La cara del reloj: fondo oscuro, estela, dibujo y contorno iluminado.
+1 It replaces the metal inside the sphere. | Sustituye al metal dentro de la esfera.
+# Light around the sphere | Luz alrededor de la esfera
+1 The area next to the sphere, without the sphere. | La zona que rodea la esfera, sin la esfera.
+1 That area receives turquoise light, and so does the outline. | Esa zona recibe luz turquesa, y también el contorno.
+=== Displace 1
+? Makes the sphere a little larger, so that the clock has more space. | Agranda un poco la esfera, para que el reloj tenga más espacio.
+1 The distance to the center of the sphere. | La distancia al centro de la esfera.
+1 Only the points of the sphere move outwards, 0.025. | Solo los puntos de la esfera se mueven hacia fuera, 0.025.
+=== Away 2
+? How far the layer of rings is from the staff. The movement and the color must use the same distance. | A qué distancia del bastón está la capa de los anillos. El movimiento y el color tienen que usar la misma distancia.
+1 The distance grows with the `Size` control. | La distancia crece con el control `Size`.
+=== Surface 2
+# Rings that rise | Anillos que suben
+? A ring is the set of points with the same height. If the height is repeated and time is subtracted, several rings appear and they rise. | Un anillo es el conjunto de puntos con la misma altura. Si la altura se repite y se le resta el tiempo, aparecen varios anillos que suben.
+1 The position of the point once it has been moved. | La posición del punto ya movido.
+2 The height, tilted with a part of X, minus the time. `frac` repeats it and `abs` gives the distance to the center of the ring. | La altura, inclinada con una parte de X, menos el tiempo. `frac` la repite y `abs` da la distancia al centro del anillo.
+1 The rings fade at both ends of the model. | Los anillos se desvanecen en los dos extremos del modelo.
+1 Cuts the ring into twelve segments that turn: `atan2` gives the angle around the staff. | Corta el anillo en doce segmentos que giran: `atan2` da el ángulo alrededor del bastón.
+1 A thin bright line, less strong in the gaps between segments, plus a wide weak glow. | Una línea fina y brillante, menos fuerte en los huecos entre segmentos, más un resplandor ancho y débil.
+2 The brightness chooses the color and is also the opacity. | El brillo elige el color y también es la opacidad.

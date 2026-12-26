@@ -1,0 +1,31 @@
+summary: A black iron staff with a red moon at the tip and blood that runs down its engravings. | Un bastón de hierro negro con una luna roja en la punta y sangre que baja por sus grabados.
+idea: There are three separate elements: the iron, the moon and the liquid. The moon is a sphere at a known point, so it is found by distance. The liquid must follow the staff, which is tilted, so a coordinate that measures along it is needed. | Hay tres elementos separados: el hierro, la luna y el líquido. La luna es una esfera en un punto conocido, así que se encuentra por distancia. El líquido tiene que seguir el bastón, que está inclinado, así que hace falta una coordenada que mida a lo largo de él.
+=== Surface 1
+# Locate the moon and the staff | Situar la luna y el bastón
+2 The center of the sphere at the tip, and the position of the point with respect to it. | El centro de la esfera de la punta, y la posición del punto respecto a él.
+1 The position along the staff, from 0 at the tip to 1 at the other end. (0.559, 0.829) is the direction of the staff, and the sum of products projects the point on it. | La posición a lo largo del bastón, de 0 en la punta a 1 en el otro extremo. (0.559, 0.829) es la dirección del bastón, y la suma de productos proyecta el punto sobre ella.
+1 1 inside the sphere and 0 outside. | 1 dentro de la esfera y 0 fuera.
+# The iron | El hierro
+1 A very dark metal: the color and the brightness depend on the reflection, and the exponent 4 adds only the strongest highlights. | Un metal muy oscuro: el color y el brillo dependen del reflejo, y el exponente 4 añade solo los brillos más fuertes.
+# The blood that runs down | La sangre que baja
+? The liquid moves in thin, long threads. A noise stretched along the staff gives that shape, and a value that moves along the staff gives the movement. | El líquido se mueve en hilos finos y largos. Un ruido estirado a lo largo del bastón da esa forma, y un valor que se desplaza por él da el movimiento.
+1 A fixed noise to make the threads irregular. | Un ruido fijo para que los hilos sean irregulares.
+1 The threads. The coordinate across the staff is multiplied by 22 and the one along it by 3, so the shapes are much longer than wide. The distance to 0.5 is the distance to the center of the thread. | Los hilos. La coordenada a lo ancho del bastón se multiplica por 22 y la que va a lo largo por 3, así que las formas son mucho más largas que anchas. La distancia a 0.5 es la distancia al centro del hilo.
+1 The position of the front of the liquid, which moves once along the staff per loop. The noise makes some threads go ahead of others. | La posición del frente del líquido, que recorre el bastón una vez por bucle. El ruido hace que unos hilos vayan por delante de otros.
+1 Full strength at the front and less and less behind it. | Fuerza completa en el frente y cada vez menos por detrás.
+1 Adds red in the threads, and also in the engraved lines, which stay slightly lit when the liquid has already passed. | Suma rojo en los hilos y también en las líneas grabadas, que se quedan un poco encendidas cuando el líquido ya pasó.
+1 The center of each thread, thinner and lighter, is the wet highlight. | El centro de cada hilo, más fino y claro, da el brillo de lo mojado.
+# The moon | La luna
+1 Large spots with noise: the dark plains of the moon. | Manchas grandes con ruido: las llanuras oscuras de la luna.
+2 The craters are rings around the center of each Voronoi cell. The product of the two thresholds leaves only the distances between 0.12 and 0.42. | Los cráteres son anillos alrededor del centro de cada celda de Voronoi. El producto de los dos umbrales deja solo las distancias entre 0.12 y 0.42.
+1 The spots and the craters choose the color, and the simple light gives volume to the sphere. | Las manchas y los cráteres eligen el color, y la luz sencilla da volumen a la esfera.
+1 A light at the outline of the moon, with the `Moon` control. | Una luz en el contorno de la luna, con el control `Moon`.
+1 The moon replaces the iron inside the sphere. | La luna sustituye al hierro dentro de la esfera.
+# The light around the moon | La luz alrededor de la luna
+1 The metal that is near the sphere, without the sphere itself. | El metal que está cerca de la esfera, sin la propia esfera.
+1 A pulse that beats twice per loop. | Un pulso que late dos veces por bucle.
+1 The metal nearby receives red light with that pulse, and the outline of the staff is lit, more strongly near the moon. | El metal cercano recibe luz roja con ese pulso, y se ilumina el contorno del bastón, con más fuerza cerca de la luna.
+=== Displace 1
+? Enlarges the moon slightly, with the same rhythm as its light. | Agranda un poco la luna, con el mismo ritmo que su luz.
+1 The distance to the center of the moon. | La distancia al centro de la luna.
+1 Only the sphere moves: 0.02 outwards all the time, plus 0.008 that comes and goes twice per loop. | Solo se mueve la esfera: 0.02 hacia fuera todo el tiempo, más 0.008 que va y viene dos veces por bucle.

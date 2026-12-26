@@ -1,0 +1,26 @@
+summary: A guardian of old bark with golden sap that rises, moss and green runes. | Un guardián de corteza vieja con savia dorada que sube, musgo y runas verdes.
+idea: The sap goes up from the ground, so there is one wave that rises, and everything uses it: the sap, the amber and the movement. | La savia sube desde el suelo, así que hay una sola onda que asciende, y todo la usa: la savia, el ámbar y el movimiento.
+=== Surface 1
+# The bark | La corteza
+1 The red parts of the texture, which will be amber. | Las partes rojas de la textura, que serán ámbar.
+1 From dark to grayish brown according to the texture, with a little shine. | De oscuro a marrón grisáceo según la textura, con un poco de brillo.
+# The sap | La savia
+1 A deformation for the paths. | Una deformación para los caminos.
+1 The distance to the path: a noise stretched vertically compared with 0.5. | La distancia al camino: un ruido alargado en vertical comparado con 0.5.
+1 The wave that rises once per loop. | La onda que sube una vez por bucle.
+1 The glow around the path. | El resplandor alrededor del camino.
+1 Golden glow and an almost white center when the wave passes. `Sap` sets the strength. | Resplandor dorado y un centro casi blanco cuando pasa la onda. `Sap` indica la fuerza.
+# The moss | El musgo
+2 It appears where a noise is high, above all on the parts that look up. | Aparece donde un ruido es alto, sobre todo en las partes que miran hacia arriba.
+# The runes | Las runas
+3 The grid, the position inside the cell and a random number per cell. | La cuadrícula, la posición dentro de la celda y un número aleatorio por celda.
+1 Each rune has a vertical line. | Cada runa tiene una línea vertical.
+1 And two diagonal ones, which go up or down according to the random number. That way there are two different runes. | Y dos diagonales, que suben o bajan según el número aleatorio. Así hay dos runas distintas.
+1 Each one lights up at its own moment. | Cada una se enciende en su propio momento.
+1 Adds the runes in 28% of the cells, with the `Runes` control. | Suma las runas en el 28 % de las celdas, con el control `Runes`.
+# The amber | El ámbar
+2 The red parts, in gold and with more light when the wave passes. | Las partes rojas, en dorado y con más luz cuando pasa la onda.
+=== Displace 1
+? Moves the arms and makes the body breathe. | Mueve los brazos y hace respirar el cuerpo.
+1 1 on the arms: far from the center and not at the feet. | 1 en los brazos: lejos del centro y no en los pies.
+1 The arms go up and down, and a small wave rises through the body with the sap. | Los brazos suben y bajan, y una onda pequeña asciende por el cuerpo con la savia.

@@ -1,0 +1,34 @@
+summary: A rose-gold orrery whose globe becomes a glass sphere with a rotating star map, and whose runes light up in order. | Un planetario de oro rosa cuyo globo pasa a ser una esfera de cristal con un mapa de estrellas que gira, y cuyas runas se encienden en orden.
+idea: The model is a metal structure with a globe in the center. They need different materials, so first the globe is separated from the rest by its distance to the center. | El modelo es una estructura de metal con un globo en el centro. Necesitan materiales distintos, así que primero se separa el globo del resto por su distancia al centro.
+idea: The star map has two layers of lines: one on the surface and another calculated deeper along the view. As they move differently when the camera turns, the globe seems hollow. | El mapa de estrellas tiene dos capas de líneas: una en la superficie y otra calculada más adentro en la dirección de la mirada. Como se mueven de forma distinta al girar la cámara, el globo parece hueco.
+=== Surface 1
+# Separate the globe | Separar el globo
+1 The position measured from the center of the globe and divided by its radius. On the surface of the globe the length is 1. | La posición medida desde el centro del globo y dividida entre su radio. En la superficie del globo la longitud es 1.
+1 1 on the globe and 0 outside. The small margin gives a soft edge. | 1 en el globo y 0 fuera. El margen pequeño da un borde suave.
+2 The angle that corresponds to one full turn per loop, and the position rotated by that angle around the vertical axis. The map is drawn with `s`, so it turns while the model stays still. | El ángulo que corresponde a una vuelta completa por bucle, y la posición girada ese ángulo alrededor del eje vertical. El mapa se dibuja con `s`, así que gira mientras el modelo está quieto.
+# Draw the star map | Dibujar el mapa de estrellas
+? The borders of Voronoi cells are straight lines that join at points, which is what a constellation map needs. The centers of the cells are the stars. | Los bordes de las celdas de Voronoi son líneas rectas que se unen en puntos, que es lo que necesita un mapa de constelaciones. Los centros de las celdas son las estrellas.
+2 Two sets of cells. The second is calculated at a point displaced in the direction of the view, so it appears deeper. The added numbers only choose another area of the pattern. | Dos conjuntos de celdas. El segundo se calcula en un punto desplazado en la dirección de la mirada, así que aparece más adentro. Los números sumados solo eligen otra zona del dibujo.
+1 A brightness that rises and falls twice per loop, at a different moment in each cell. | Un brillo que sube y baja dos veces por bucle, en un momento distinto en cada celda.
+1 The line at the border between cells, with that brightness. | La línea en el borde entre celdas, con ese brillo.
+1 The star: a small dot in the center of the cell and a glow around it. | La estrella: un punto pequeño en el centro de la celda y un resplandor alrededor.
+1 The lines and stars of the deep layer, weaker. | Las líneas y estrellas de la capa profunda, más débiles.
+1 Horizontal rings repeated every 0.2 units of height: the parallels of the map. | Anillos horizontales repetidos cada 0.2 unidades de altura: los paralelos del mapa.
+1 A band of light that goes around the globe once per loop. `atan2` gives the angle, dividing by 2π converts it to turns, and the exponent leaves a tail behind the band. | Una franja de luz que da una vuelta al globo por bucle. `atan2` da el ángulo, dividir entre 2π lo convierte en vueltas, y el exponente deja una cola detrás de la franja.
+1 The reflection of the glass, with the normal unchanged because the glass is smooth. | El reflejo del cristal, con la normal sin cambios porque el cristal es liso.
+1 The dark glass plus all the lines, with the `Map` control. | El cristal oscuro más todas las líneas, con el control `Map`.
+1 The stars in almost white, the strong reflections and the lit outline of the sphere. | Las estrellas casi blancas, los reflejos fuertes y el contorno iluminado de la esfera.
+# The metal structure | La estructura de metal
+1 The reflection for the metal. Here the relief of the texture is used, because the metal is engraved. | El reflejo para el metal. Aquí se usa el relieve de la textura, porque el metal está grabado.
+1 A mask for the base of the model, from its height. | Una máscara para la base del modelo, a partir de su altura.
+1 Rose gold: a color that becomes lighter with the reflection, multiplied by the reflection. In a metal almost all the color comes from the reflections. | Oro rosa: un color que se aclara con el reflejo, multiplicado por el reflejo. En un metal casi todo el color viene de los reflejos.
+2 A dark enamel, which replaces the metal only in the dark areas of the base. | Un esmalte oscuro, que sustituye al metal solo en las zonas oscuras de la base.
+# Light the runes in order | Encender las runas en orden
+1 Divides the turn around the vertical axis into 24 sectors and gives the number of the current one. | Divide la vuelta alrededor del eje vertical en 24 sectores y da el número del actual.
+1 How many steps ago the lit position passed through this sector. `Wrap` makes the count return to 0 after 24. | Cuántos pasos hace que la posición encendida pasó por este sector. `Wrap` hace que la cuenta vuelva a 0 después de 24.
+2 The engraved lines, with a minimum brightness and a light that decreases as steps go by. The second line adds them to the metal. | Las líneas grabadas, con un brillo mínimo y una luz que baja según pasan los pasos. La segunda línea las suma al metal.
+# Join both materials | Unir los dos materiales
+1 Uses the glass on the globe and the metal everywhere else, and lights the outline of the metal. | Usa el cristal en el globo y el metal en todo lo demás, e ilumina el contorno del metal.
+=== Displace 1
+? A minimal movement, so that the metal does not look completely still. | Un movimiento mínimo, para que el metal no se vea del todo quieto.
+1 A wave that travels vertically and moves the surface up to 0.005 along the normal. | Una onda que recorre la altura y mueve la superficie hasta 0.005 en la dirección de la normal.

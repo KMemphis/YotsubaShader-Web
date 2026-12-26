@@ -1,0 +1,23 @@
+summary: A wolf of black shadow with violet bones that beat and an outline that burns. | Un lobo de sombra negra con huesos violetas que laten y un contorno que arde.
+idea: A completely black body cannot be distinguished from a dark background. That is why most of the light goes to the outline, and the bones show where each part of the body is. | Un cuerpo completamente negro no se distingue de un fondo oscuro. Por eso la mayor parte de la luz va al contorno, y los huesos muestran dónde está cada parte del cuerpo.
+=== Surface 1
+# Separate the materials | Separar los materiales
+2 The blue stones and the light bones. | Las piedras azules y los huesos claros.
+1 A noise that rises: the shadow in movement. | Un ruido que sube: la sombra en movimiento.
+# The shadow | La sombra
+1 Almost black, with violet areas where the noise is high. `Shadow` sets how much. | Casi negro, con zonas violetas donde el ruido es alto. `Shadow` indica cuánto.
+# The bones | Los huesos
+1 The lines of the texture: the cracks. | Las líneas de la textura: las grietas.
+1 A pulse that rises twice per loop. | Un pulso que sube dos veces por bucle.
+1 Violet bone with its cracks lit. | Hueso violeta con las grietas encendidas.
+1 Places the bones, with the `Bones` control. | Coloca los huesos, con el control `Bones`.
+# Stones and eyes | Piedras y ojos
+2 The stones, with the noise and the same pulse. | Las piedras, con el ruido y el mismo pulso.
+2 The eyes: the stones of the head, with more light. | Los ojos: las piedras de la cabeza, con más luz.
+# The outline | El contorno
+1 A wide violet light that changes with the noise, and a thin, light edge. | Una luz violeta ancha que cambia con el ruido, y un borde fino y claro.
+=== Displace 1
+? The shadow deforms the body and rises. | La sombra deforma el cuerpo y sube.
+1 The same type of noise as in the color. | El mismo tipo de ruido que en el color.
+1 0 on the head, so that the face does not deform. | 0 en la cabeza, para que la cara no se deforme.
+1 A push along the normal and another upwards. | Un empuje en la dirección de la normal y otro hacia arriba.

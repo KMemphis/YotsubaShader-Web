@@ -1,0 +1,24 @@
+summary: A bow of blue ice with cut faces, points that come out of it and a string of light. | Un arco de hielo azul con caras talladas, puntas que salen de él y una cuerda de luz.
+idea: Ice is recognized by its flat faces, by the light that passes through its interior and by the bright edges. Each one is a separate calculation over the same irregular cells. | El hielo se reconoce por sus caras planas, por la luz que atraviesa su interior y por los bordes brillantes. Cada cosa es un cálculo aparte sobre las mismas celdas irregulares.
+=== Surface 1
+# The faces of the ice | Las caras del hielo
+1 Irregular cells, long in height because the bow is vertical. | Celdas irregulares, largas en altura porque el arco es vertical.
+1 The reflection with the normal of each face. | El reflejo con la normal de cada cara.
+# The interior | El interior
+1 A pattern calculated below the surface. | Un dibujo calculado por debajo de la superficie.
+1 1 where the surface faces the camera: there you look through more ice. | 1 donde la superficie mira a la cámara: ahí se mira a través de más hielo.
+1 A pulse that goes from the center to both tips. | Un pulso que va del centro a las dos puntas.
+# Add the light | Sumar la luz
+1 The color depends on the random number of the cell and on the reflection. | El color depende del número aleatorio de la celda y del reflejo.
+1 The inner light, with the `Core` control. | La luz interior, con el control `Core`.
+1 The edges between faces, the strong highlights and the outline. | Los bordes entre caras, los brillos marcados y el contorno.
+# The string | La cuerda
+1 A thin, slightly tilted vertical line, found by its position. | Una línea vertical fina y un poco inclinada, que se encuentra por su posición.
+2 Points of light that rise along it. | Puntos de luz que suben por ella.
+1 The result, ready for the final mix. | El resultado, listo para la mezcla final.
+=== Displace 1
+? Makes the ice points come out of the bow. | Hace salir las puntas de hielo del arco.
+1 The string, which must not move. | La cuerda, que no debe moverse.
+1 A noise with a high exponent: few points, but tall ones. | Un ruido con un exponente alto: pocas puntas, pero altas.
+1 The direction: outwards, to the left and towards the nearest tip of the bow. `sign` gives 1 above and −1 below. | La dirección: hacia fuera, a la izquierda y hacia la punta más cercana del arco. `sign` da 1 arriba y −1 abajo.
+1 Moves the surface up to 0.3, with the `Shards` control. | Mueve la superficie hasta 0.3, con el control `Shards`.

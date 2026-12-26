@@ -1,0 +1,27 @@
+summary: A tiger made of woven green threads, along which points of light travel. | Un tigre hecho de hilos verdes tejidos, por los que viajan puntos de luz.
+idea: In a fabric, the threads of one direction pass over and under those of the other. To draw it, it is necessary to know at each point which of the two threads is on top. | En un tejido, los hilos de una dirección pasan por encima y por debajo de los de la otra. Para dibujarlo hay que saber en cada punto cuál de los dos hilos está arriba.
+=== Surface 1
+# Two groups of threads | Dos grupos de hilos
+1 The stripes of the tiger. | Las rayas del tigre.
+1 The number of threads per unit, with the `Weave` control. | El número de hilos por unidad, con el control `Weave`.
+1 A deformation, so that the threads are not perfectly straight. | Una deformación, para que los hilos no sean del todo rectos.
+2 Two coordinates in crossed directions. Each whole number is a thread. | Dos coordenadas en direcciones cruzadas. Cada número entero es un hilo.
+2 For each direction, 1 at the center of the thread and 0 at its edge. | Para cada dirección, 1 en el centro del hilo y 0 en su borde.
+# Which thread is on top | Qué hilo está arriba
+1 A chessboard: in some squares one direction is on top and in the others, the other. | Un tablero de ajedrez: en unas casillas está arriba una dirección y en las otras, la otra.
+1 The height of the visible thread. The one below is multiplied by 0.72 to lower it. | La altura del hilo visible. El de abajo se multiplica por 0.72 para bajarlo.
+1 The number of that thread. The 40 prevents both directions from sharing numbers. | El número de ese hilo. El 40 evita que las dos direcciones compartan números.
+1 A random tone per thread. | Un tono aleatorio por hilo.
+1 The rounded volume of the thread, dark at its edges. | El volumen redondeado del hilo, oscuro en los bordes.
+1 The normal tilted according to the thread, for the reflection. | La normal inclinada según el hilo, para el reflejo.
+# The points of light | Los puntos de luz
+1 The position inside the path. The number of the thread gives each one a different start. | La posición dentro del recorrido. El número del hilo da a cada uno un inicio distinto.
+1 Two points per thread: the high powers leave them very narrow. | Dos puntos por hilo: las potencias altas los dejan muy estrechos.
+# The color | El color
+1 The green thread, with its tone and its reflection. | El hilo verde, con su tono y su reflejo.
+1 The stripes shine with a wave that goes through the body. | Las rayas brillan con una onda que recorre el cuerpo.
+1 Adds the points of light, weaker on the face, and the outline. | Suma los puntos de luz, más débiles en la cara, y el contorno.
+=== Displace 1
+? A soft wave goes through the body. | Una onda suave recorre el cuerpo.
+1 A diagonal wave, once per loop. | Una onda diagonal, una vez por bucle.
+1 Up to 0.009 along the normal. | Hasta 0.009 en la dirección de la normal.

@@ -1,0 +1,68 @@
+/* Shader examples: gallery and tutorials (lib/shader-pages.mjs) */
+.fx-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+.fx-filter button { border: 1px solid var(--line-soft); background: var(--bg-2); color: var(--text-2); padding: 8px 16px; min-height: 40px; border-radius: 999px; cursor: pointer; font-size: .9375rem; font-weight: 500; }
+.fx-filter button:hover { color: var(--text); border-color: var(--line); }
+.fx-filter button[aria-pressed="true"] { background: var(--accent); border-color: transparent; color: var(--on-accent); font-weight: 600; }
+.fx-filter small { opacity: .7; margin-left: 4px; }
+.fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.fx-card { position: relative; display: block; border-radius: 16px; overflow: hidden; background: #08080a; color: #fff; aspect-ratio: 3 / 4; }
+.fx-card[hidden] { display: none; }
+.fx-card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.fx-card span { position: absolute; inset: auto 0 0; padding: 32px 12px 10px; font-size: .875rem; font-weight: 600; line-height: 1.25; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
+.fx-card:hover { text-decoration: none; box-shadow: 0 0 0 2px var(--accent); }
+.fx-card:hover img { transform: scale(1.05); }
+.fx-grid.small { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 560px) { .fx-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .fx-grid.small { grid-template-columns: repeat(2, 1fr); } }
+
+.fx-hero { position: relative; margin: 0 0 24px; max-width: 480px; }
+.fx-hero video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; background: #08080a; }
+.fx-hero .fx-before { position: absolute; top: 12px; right: 12px; width: 27%; }
+.fx-hero .fx-before img { display: block; border-radius: 12px; border: 2px solid rgba(255,255,255,.85); box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+.fx-hero figcaption { position: absolute; left: 12px; bottom: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font-size: .75rem; font-weight: 600; }
+.fx-hero .fx-before figcaption { left: 0; right: 0; bottom: auto; top: calc(100% + 6px); width: fit-content; margin: 0 auto; padding: 2px 8px; font-size: .6875rem; text-align: center; }
+
+.fx-styles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
+.fx-styles span { font-size: .875rem; color: var(--text-2); margin-right: 6px; }
+.fx-styles button { border: 1px solid var(--line-soft); background: var(--bg-2); color: var(--text-2); padding: 6px 14px; min-height: 36px; border-radius: 999px; cursor: pointer; font-size: .875rem; font-weight: 600; }
+.fx-styles button[aria-pressed="true"] { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+
+.fx-palette { display: flex; margin: 24px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-soft); }
+.fx-palette span { flex: 1; min-width: 0; height: 72px; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; color: #fff; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+.fx-palette b { font: 600 .6875rem var(--mono); } .fx-palette small { font-size: .6875rem; }
+.fx-layers li { margin: 10px 0; }
+
+/* code and, below it, its explanation */
+.walk { margin: 16px 0 28px; border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; }
+.walk-row + .walk-row { border-top: 1px solid var(--line-soft); }
+.walk pre, .fn-head { margin: 0; font: .8438rem/1.6 var(--mono); color: var(--code-text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.walk pre { padding: 12px 18px; background: var(--code-bg); }
+.walk pre code, .fn-head code { background: none; padding: 0; font: inherit; }
+.walk-text { padding: 12px 18px 14px; }
+.walk-text p { margin: 0; }
+.vals { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; }
+.article .vals li { margin: 0; max-width: 100%; padding: 3px 10px; border-radius: 10px; background: var(--bg-2); color: var(--text-2); font-size: .8125rem; line-height: 1.5; }
+.vals code { font-size: .9em; padding: 0 .3em; }
+.sw { display: inline-block; vertical-align: -2px; width: 14px; height: 14px; margin-right: 6px; border-radius: 4px; border: 1px solid var(--line); }
+.sw.wide { width: 48px; }
+.fn-head { margin: 24px 0 -4px; font-weight: 600; }
+.fn { margin: 12px 0; }
+details.fn { border: 1px solid var(--line-soft); border-radius: 14px; padding: 0 18px; }
+details.fn summary { cursor: pointer; padding: 14px 0; list-style-position: outside; margin-left: 14px; }
+details.fn summary > code { font-weight: 600; margin-right: 8px; color: var(--accent); }
+details.fn summary > span { color: var(--text-2); }
+details.fn[open] summary { border-bottom: 1px solid var(--line-soft); }
+details.fn .walk { margin-bottom: 18px; }
+.article h4 { font-size: 1.0625rem; margin: 24px 0 8px; }
+.fx-full { margin-bottom: 8px; } .fx-full pre { max-height: 560px; overflow: auto; }
+.fx-get { margin: 0 0 28px; font-size: .875rem; }
+
+/* only the versions of the chosen code style are shown */
+:root[data-code="glsl"] [data-s]:not([data-s~="glsl"]), :root[data-code="hlsl"] [data-s]:not([data-s~="hlsl"]), :root[data-code="msl"] [data-s]:not([data-s~="msl"]),
+:root[data-code="wgsl"] [data-s]:not([data-s~="wgsl"]), :root[data-code="spirv"] [data-s]:not([data-s~="spirv"]) { display: none; }
+
+/* The colors of learn.css for the short tags of the tutorials. */
+code i { font-style: normal; }
+code i.k { color: #c2185b; } code i.t { color: #0b7285; } code i.f { color: #2b8a3e; } code i.p { color: #7048e8; } code i.ns { color: #6b7280; } code i.s { color: #c92a2a; }
+code i.n { color: #9c6b00; } code i.c { color: #7f8c98; font-style: italic; } code i.a { color: #d9480f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) code i.k { color: #ff7ab2; } :root:not([data-theme="light"]) code i.t { color: #6bdfff; } :root:not([data-theme="light"]) code i.f { color: #7fe3a8; } :root:not([data-theme="light"]) code i.p { color: #c4a7ff; } :root:not([data-theme="light"]) code i.ns { color: #9fb0c8; } :root:not([data-theme="light"]) code i.s { color: #ff8170; } :root:not([data-theme="light"]) code i.n { color: #d9c97c; } :root:not([data-theme="light"]) code i.a { color: #ffa14f; } }
+:root[data-theme="dark"] code i.k { color: #ff7ab2; } :root[data-theme="dark"] code i.t { color: #6bdfff; } :root[data-theme="dark"] code i.f { color: #7fe3a8; } :root[data-theme="dark"] code i.p { color: #c4a7ff; } :root[data-theme="dark"] code i.ns { color: #9fb0c8; } :root[data-theme="dark"] code i.s { color: #ff8170; } :root[data-theme="dark"] code i.n { color: #d9c97c; } :root[data-theme="dark"] code i.a { color: #ffa14f; }

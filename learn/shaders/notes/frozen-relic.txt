@@ -1,0 +1,26 @@
+summary: A rusty truck covered with thick ice, with icicles below and snow on top. | Un camión oxidado cubierto de hielo grueso, con carámbanos abajo y nieve encima.
+idea: The ice must let the rust be seen. So the rust is calculated first and the ice is a mixture between that color and blue, not a new color. | El hielo tiene que dejar ver el óxido. Por eso primero se calcula el óxido, y el hielo es una mezcla entre ese color y el azul, no un color nuevo.
+idea: Snow falls from above, so it is only placed on the faces that look up. Icicles are the opposite: they only appear on the faces that look down. | La nieve cae desde arriba, así que solo se pone en las caras que miran hacia arriba. Los carámbanos son lo contrario: solo aparecen en las que miran hacia abajo.
+=== Surface 1
+# Prepare the ice | Preparar el hielo
+1 Irregular cells: the pieces of the cracked ice. | Celdas irregulares: los trozos del hielo agrietado.
+2 Each piece has a small relief and its own inclination, so each one reflects the light differently. | Cada trozo tiene un relieve pequeño y su propia inclinación, así que cada uno refleja la luz de forma distinta.
+1 Where there is ice. The noise leaves some gaps and the `Ice` control closes them. | Dónde hay hielo. El ruido deja algunos huecos y el control `Ice` los cierra.
+# Rust and ice | Óxido y hielo
+1 The original truck with light and a little blue. | El camión original con luz y un poco de azul.
+1 A pattern below the surface, which gives thickness to the ice. | Un dibujo por debajo de la superficie, que da grosor al hielo.
+1 62% blue over the darkened rust: the material underneath is still visible. | Un 62 % de azul sobre el óxido oscurecido: el material de debajo se sigue viendo.
+1 Strong highlights and light in the cracks between pieces. | Brillos marcados y luz en las grietas entre trozos.
+1 The ice only where the mask indicates. | El hielo solo donde indica la máscara.
+2 A light that crosses the truck inside the ice once per loop. | Una luz que cruza el camión por dentro del hielo una vez por bucle.
+# The snow | La nieve
+1 A fine noise: the grain of the snow. | Un ruido fino: el grano de la nieve.
+1 `n.Y` is 1 on the faces that look up. The noise breaks the edge and `Snow` increases the amount. | `n.Y` vale 1 en las caras que miran hacia arriba. El ruido rompe el borde y `Snow` aumenta la cantidad.
+1 Tiny crystals that shine in 1% of the cells. | Cristales diminutos que brillan en el 1 % de las celdas.
+1 The snow covers the ice. It is matte, so it only receives the simple light. | La nieve cubre el hielo. Es mate, así que solo recibe la luz sencilla.
+=== Displace 1
+? Creates the icicles and gives thickness to the ice. | Crea los carámbanos y da grosor al hielo.
+1 1 on the faces that look down. | 1 en las caras que miran hacia abajo.
+1 A noise that does not depend on the height, so each icicle is a vertical column. The exponent 4 separates them. | Un ruido que no depende de la altura, así que cada carámbano es una columna vertical. El exponente 4 los separa.
+1 A noise for the thickness of the ice. | Un ruido para el grosor del hielo.
+1 Stretches the lower faces downwards and moves the rest slightly outwards. | Estira hacia abajo las caras inferiores y mueve el resto un poco hacia fuera.

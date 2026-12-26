@@ -1,0 +1,53 @@
+summary: Clothing crossed by neon circuit lines with pulses of light that travel along them. | Ropa recorrida por líneas de circuito de neón, con pulsos de luz que viajan por ellas.
+idea: A circuit has straight segments that turn at right angles and join at points. That is achieved with a grid: in each cell it is decided at random which of its four sides has a segment, and neighboring cells use the same number for the side they share, so the segments always connect. | Un circuito tiene tramos rectos que giran en ángulo recto y se unen en puntos. Eso se logra con una cuadrícula: en cada celda se decide al azar cuáles de sus cuatro lados tienen un tramo, y las celdas vecinas usan el mismo número para el lado que comparten, así que los tramos siempre conectan.
+idea: The circuits must only appear on the clothing. The skin, the head and the solar panel are found by color and height, and are left out. | Los circuitos solo deben aparecer en la ropa. La piel, la cabeza y el panel solar se encuentran por color y altura, y quedan fuera.
+=== Arm 1
+? The distance from a point to a straight segment. | La distancia de un punto a un tramo recto.
+1 `clamp` finds the closest position of the segment in the direction of its length, and the subtraction gives how far away it is. | `clamp` encuentra la posición más cercana del tramo en la dirección de su largo, y la resta da a qué distancia está.
+1 The distance in both directions, with the Pythagorean theorem. | La distancia en las dos direcciones, con el teorema de Pitágoras.
+=== Trace 1
+? The distance from a point to the nearest line of the circuit, on a plane. | La distancia de un punto a la línea más cercana del circuito, en un plano.
+# Locate the cell | Situar la celda
+2 The column and the row of the cell. | La columna y la fila de la celda.
+2 The position inside the cell, with 0 in the center. | La posición dentro de la celda, con 0 en el centro.
+# Decide which segments exist | Decidir qué tramos existen
+? The left side of a cell is the right side of its neighbor. That is why `left` uses `i - 1`: both cells ask for the same number and get the same answer. | El lado izquierdo de una celda es el lado derecho de su vecina. Por eso `left` usa `i - 1`: las dos celdas piden el mismo número y obtienen la misma respuesta.
+2 Horizontal segments, with a probability of 50%. `plane` changes the drawing on each plane. | Tramos horizontales, con una probabilidad del 50 %. `plane` cambia el dibujo en cada plano.
+2 Vertical segments, with 45%. The +17 makes them independent of the horizontal ones. | Tramos verticales, con un 45 %. El +17 los hace independientes de los horizontales.
+# Keep the smallest distance | Quedarse con la distancia menor
+1 Starts with a large distance: no line nearby. | Empieza con una distancia grande: ninguna línea cerca.
+4 For each segment that exists, the distance to it is calculated and `min` keeps the smallest. The vertical ones swap `x` and `y`. | Para cada tramo que existe se calcula la distancia hasta él, y `min` conserva la menor. Los verticales intercambian `x` e `y`.
+# Add the connections | Añadir las conexiones
+1 How many segments arrive at the center of the cell. | Cuántos tramos llegan al centro de la celda.
+1 If only one arrives, the line ends there and a ring is drawn. | Si llega uno solo, la línea termina ahí y se dibuja un anillo.
+1 If three or four arrive, a filled dot is drawn. | Si llegan tres o cuatro, se dibuja un punto relleno.
+1 Returns the distance. The thickness of the line is decided later. | Devuelve la distancia. El grosor de la línea se decide después.
+=== Surface 1
+# Find the clothing | Encontrar la ropa
+1 The average brightness of the texture. | La claridad media de la textura.
+1 The skin: more red than blue, and enough red. | La piel: más rojo que azul, y suficiente rojo.
+1 The head, by its height. | La cabeza, por su altura.
+1 The clothing is what remains after removing both. | La ropa es lo que queda al quitar ambas.
+1 The solar panel: green and blue higher than red. | El panel solar: verde y azul por encima del rojo.
+# Draw the circuit from the correct side | Dibujar el circuito desde el lado correcto
+? The circuit is flat and the model is not. The plane that the surface faces most is used, so the drawing is not stretched. | El circuito es plano y el modelo no. Se usa el plano al que más mira la superficie, para que el dibujo no se estire.
+1 How many cells there are per unit, with the `Density` control. | Cuántas celdas hay por unidad, con el control `Density`.
+3 How much the surface points to each axis, without the sign. | Cuánto apunta la superficie a cada eje, sin el signo.
+1 A large starting distance. | Una distancia inicial grande.
+3 Chooses the plane perpendicular to the main axis and draws the circuit with the other two coordinates. | Elige el plano perpendicular al eje principal y dibuja el circuito con las otras dos coordenadas.
+1 Returns the distance to the units of the model, so the thickness does not change with the density. | Devuelve la distancia a las unidades del modelo, para que el grosor no cambie con la densidad.
+2 With the same distance two things are drawn: the thin line and a wide halo around it. | Con la misma distancia se dibujan dos cosas: la línea fina y un halo ancho a su alrededor.
+# Color and movement | Color y movimiento
+2 Large areas chosen with noise: some cyan and others magenta. | Zonas grandes elegidas con ruido: unas cian y otras magenta.
+1 A noise to make the front of the pulses irregular. | Un ruido para que el frente de los pulsos sea irregular.
+2 A value that goes from 0 to 1 in space and moves three times per loop. The exponent 6 leaves a bright front with a tail. | Un valor que va de 0 a 1 en el espacio y se mueve tres veces por bucle. El exponente 6 deja un frente brillante con una cola.
+# Add everything to the clothing | Sumarlo todo a la ropa
+1 The circuits go on the clothing, except on the panel. | Los circuitos van en la ropa, menos en el panel.
+1 The texture darkens a little under the circuits so that they are more visible. | La textura se oscurece un poco bajo los circuitos para que se vean más.
+2 The lines replace the texture and the halo is added to it. The halo is stronger where a pulse passes. | Las líneas sustituyen a la textura y el halo se le suma. El halo es más fuerte donde pasa un pulso.
+2 The pulse is almost white on the line, and the outline of the clothing also gets neon light. | El pulso es casi blanco sobre la línea, y el contorno de la ropa también recibe luz de neón.
+# The solar panel | El panel solar
+1 A pulse that beats twice per loop. | Un pulso que late dos veces por bucle.
+1 A diagonal band of light that crosses the panel twice per loop. | Una franja de luz diagonal que cruza el panel dos veces por bucle.
+1 The strength on the panel, with the `Shine` control. | La fuerza en el panel, con el control `Shine`.
+2 The panel takes the cyan color and receives the band and the pulse. | El panel toma el color cian y recibe la franja y el pulso.

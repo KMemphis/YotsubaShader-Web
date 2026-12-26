@@ -1,0 +1,28 @@
+summary: A carbon fiber car with luminous hexagons, light strips and wheels with moving blades. | Un coche de fibra de carbono con hexágonos luminosos, tiras de luz y ruedas con aspas en movimiento.
+idea: The base is realistic (carbon fiber) and the light is invented. So that they belong together, all the lights use a single color that changes from cyan to pink along the car. | La base es realista (fibra de carbono) y la luz es inventada. Para que combinen, todas las luces usan un solo color que cambia de cian a rosa a lo largo del coche.
+=== Surface 1
+# Carbon fiber | Fibra de carbono
+1 The fabric of the carbon: a chessboard of small rectangles, twice as long as they are wide. | El tejido del carbono: un tablero de rectángulos pequeños, el doble de largos que de anchos.
+1 Two very dark tones, with strong white highlights. | Dos tonos muy oscuros, con brillos blancos marcados.
+# The common color | El color común
+1 Cyan at the back and pink at the front. The limit moves with the time. | Cian detrás y rosa delante. El límite se mueve con el tiempo.
+# The hexagons | Los hexágonos
+2 The hexagonal cell and its random number. | La celda hexagonal y su número aleatorio.
+1 A pulse that goes through the car twice per loop. The random number makes each hexagon light up a little before or after. | Un pulso que recorre el coche dos veces por bucle. El número aleatorio hace que cada hexágono se encienda un poco antes o después.
+2 The border of the hexagon, and which ones also light up inside. | El borde del hexágono, y cuáles se encienden también por dentro.
+1 Adds borders and interiors, with the `Hexes` control. | Suma los bordes y los interiores, con el control `Hexes`.
+# Joints and light strip | Juntas y tira de luz
+1 The joints of the bodywork take the same light. | Las juntas de la carrocería toman la misma luz.
+2 A strip at the bottom of the car, with a white center. | Una tira en la parte baja del coche, con el centro blanco.
+# The wheels | Las ruedas
+4 The center of the nearest wheel, the distance to it and its disc. | El centro de la rueda más cercana, la distancia hasta él y su disco.
+1 Seven blades: the angle multiplied by 7. The distance bends them and the time turns them. | Siete aspas: el ángulo multiplicado por 7. La distancia las curva y el tiempo las hace girar.
+1 A thin ring near the edge. | Un anillo fino cerca del borde.
+1 The wheel is painted black, with blades and ring of light. | La rueda se pinta de negro, con aspas y anillo de luz.
+# The headlights | Los faros
+1 A light that decreases with the distance to the headlight. `abs(p.X)` creates both. | Una luz que baja con la distancia al faro. `abs(p.X)` crea los dos.
+1 Adds the headlights and the light of the outline. | Suma los faros y la luz del contorno.
+=== Displace 1
+? A minimal push where the pulse passes. | Un empuje mínimo por donde pasa el pulso.
+1 The same pulse, narrower. | El mismo pulso, más estrecho.
+1 Up to 0.006 along the normal. | Hasta 0.006 en la dirección de la normal.

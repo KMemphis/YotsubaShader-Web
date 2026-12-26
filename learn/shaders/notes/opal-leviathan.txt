@@ -1,0 +1,17 @@
+summary: A creature of milky opal, with colored flashes that change when it turns and gold in its joints. | Una criatura de ópalo lechoso, con destellos de colores que cambian al girar y oro en sus juntas.
+idea: An opal is white and slightly transparent, and inside it has patches that shine in a different color according to the angle. That is reproduced with cells whose brightness depends on the direction of the view. | Un ópalo es blanco y algo transparente, y dentro tiene parches que brillan de un color distinto según el ángulo. Eso se reproduce con celdas cuyo brillo depende de la dirección de la mirada.
+=== Surface 1
+# Two layers of patches | Dos capas de parches
+2 Two sets of cells with different sizes. Adding the view with different weights places them at different depths. | Dos conjuntos de celdas con tamaños distintos. Sumar la mirada con pesos distintos los sitúa a profundidades distintas.
+2 The brightness of each patch. It depends on the time, on its random number and on the direction of the view. | El brillo de cada parche. Depende del tiempo, de su número aleatorio y de la dirección de la mirada.
+# The milky base | La base lechosa
+1 From bluish gray to white according to the light, with the drawing of the texture. | De gris azulado a blanco según la luz, con el dibujo de la textura.
+# The colored flashes | Los destellos de color
+2 Each patch takes a random color of the palette, with darker edges. | Cada parche toma un color aleatorio de la paleta, con los bordes más oscuros.
+1 Adds them to the base, with the `Fire` control. | Los suma a la base, con el control `Fire`.
+# Polished surface | Superficie pulida
+3 White highlights with the smooth normal, and light at the outline. | Brillos blancos con la normal lisa, y luz en el contorno.
+# The gold | El oro
+1 The reflection with the relief of the texture, for the metal. | El reflejo con el relieve de la textura, para el metal.
+3 The dark lines of the texture are filled with gold. | Las líneas oscuras de la textura se rellenan de oro.
+2 The green eyes, painted in a light color. | Los ojos verdes, pintados de un color claro.

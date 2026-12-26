@@ -1,0 +1,48 @@
+summary: A character with a broken video signal: separated colors, displaced strips and blocks of wrong pixels. | Un personaje con la señal de vídeo rota: colores separados, tiras desplazadas y bloques de píxeles erróneos.
+idea: The failures of a video signal are not smooth. They appear suddenly, last an instant and affect complete rows. So the time is divided into 12 steps, and in each step the random numbers change completely. | Los fallos de una señal de vídeo no son suaves. Aparecen de golpe, duran un instante y afectan a filas completas. Por eso el tiempo se divide en 12 pasos, y en cada paso los números aleatorios cambian por completo.
+=== Surface 1
+# Decide which rows fail | Decidir qué filas fallan
+1 The time in 12 steps per loop. | El tiempo en 12 pasos por bucle.
+1 A random number per row and per step. | Un número aleatorio por fila y por paso.
+1 28% of the rows fail in each step. | El 28 % de las filas falla en cada paso.
+1 How much the colors separate: always a little, and four times more in the rows that fail. | Cuánto se separan los colores: siempre un poco, y mucho más en las filas que fallan.
+# Separate the color channels | Separar los canales de color
+? A screen forms the color with red, green and blue. If each one is read at a different position, colored edges appear. | Una pantalla forma el color con rojo, verde y azul. Si cada uno se lee en una posición distinta, aparecen bordes de color.
+3 Red is read displaced to one side, green in its place and blue on the other side. | El rojo se lee desplazado hacia un lado, el verde en su sitio y el azul hacia el otro.
+2 Joins the three channels again, with the light. | Vuelve a unir los tres canales, con la luz.
+2 The difference in brightness between both sides marks the edges of the drawing. One side is colored red and the other cyan. | La diferencia de claridad entre los dos lados marca los bordes del dibujo. Un lado se colorea de rojo y el otro de cian.
+# Blocks of wrong pixels | Bloques de píxeles erróneos
+1 A grid with 20 cells per unit. | Una cuadrícula con 20 celdas por unidad.
+1 The areas with blocks, which change in each step. `Blocks` increases them. | Las zonas con bloques, que cambian en cada paso. `Blocks` las aumenta.
+2 A random number per block and another, finer one for the pixels inside. | Un número aleatorio por bloque y otro más fino para los píxeles de dentro.
+1 `floor` leaves only five values: the five colors of the palette, without intermediate ones. | `floor` deja solo cinco valores: los cinco colores de la paleta, sin intermedios.
+1 The blocks replace the image. | Los bloques sustituyen a la imagen.
+# The lines of the screen | Las líneas de la pantalla
+1 Very thin horizontal lines. | Líneas horizontales muy finas.
+1 A wide band that moves once per loop. | Una franja ancha que se mueve una vez por bucle.
+1 Applies the lines and adds the band and a few white rows. | Aplica las líneas y suma la franja y unas pocas filas blancas.
+1 The outline is red on the right and cyan on the left. | El contorno es rojo a la derecha y cian a la izquierda.
+=== Displace 1
+? Moves whole strips of the model sideways. | Mueve tiras enteras del modelo hacia los lados.
+1 The same 12 steps. | Los mismos 12 pasos.
+1 A noise that only depends on the height and the step, so the whole strip moves together. | Un ruido que solo depende de la altura y del paso, así que toda la tira se mueve junta.
+1 There are failures in a little more than half of the steps. | Hay fallos en algo más de la mitad de los pasos.
+1 The direction and the distance change in each step. | La dirección y la distancia cambian en cada paso.
+=== Surface 2
+# The red copy | La copia roja
+? This layer is a copy of the model in a single color, displaced to the right. Together with the cyan one it forms the double image. | Esta capa es una copia del modelo en un solo color, desplazada a la derecha. Junto con la cian forma la imagen doble.
+1 A fixed color of the palette. | Un color fijo de la paleta.
+1 The opacity: almost only the outline, with the horizontal lines of the screen. | La opacidad: casi solo el contorno, con las líneas horizontales de la pantalla.
+=== Displace 2
+? Moves the red copy to the right. | Mueve la copia roja a la derecha.
+1 The same 12 steps. | Los mismos 12 pasos.
+1 A fixed separation plus a random part in each step. | Una separación fija más una parte aleatoria en cada paso.
+=== Surface 3
+# The cyan copy | La copia cian
+? The same as the red copy, with another palette. | Igual que la copia roja, con otra paleta.
+1 A fixed color of the palette. | Un color fijo de la paleta.
+1 The outline with the lines of the screen. | El contorno con las líneas de la pantalla.
+=== Displace 3
+? Moves the cyan copy to the left. | Mueve la copia cian a la izquierda.
+1 The same 12 steps. | Los mismos 12 pasos.
+1 The values are negative, and the random number is different from the red one so that they do not move equally. | Los valores son negativos, y el número aleatorio es distinto del de la roja para que no se muevan igual.

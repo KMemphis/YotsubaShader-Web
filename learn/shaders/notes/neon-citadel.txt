@@ -1,0 +1,24 @@
+summary: A fortress turned into a city at night, with thousands of windows, neon rails and holographic flags. | Una fortaleza convertida en una ciudad de noche, con miles de ventanas, raíles de neón y banderas holográficas.
+idea: The model has no windows. They are created with a grid projected on the walls: each cell is a window, a random number decides whether it is lit and another decides its color. | El modelo no tiene ventanas. Se crean con una cuadrícula proyectada sobre las paredes: cada celda es una ventana, un número aleatorio decide si está encendida y otro decide su color.
+=== Surface 1
+# Separate the parts | Separar las partes
+2 The blue areas (crystals) and the red ones (flags). | Las zonas azules (cristales) y las rojas (banderas).
+1 Dark stone with reflections, pink on one side and cyan on the other. | Piedra oscura con reflejos, rosas a un lado y cian al otro.
+# The windows | Las ventanas
+1 The grid, with cells that are a little taller than they are wide. | La cuadrícula, con celdas un poco más altas que anchas.
+2 The number of the cell and its random number. The depth is included so that two parallel walls do not have the same windows. | El número de la celda y su número aleatorio. Se incluye la profundidad para que dos paredes paralelas no tengan las mismas ventanas.
+2 A rectangle inside the cell, only on vertical walls. | Un rectángulo dentro de la celda, solo en paredes verticales.
+1 38% of the windows are lit, and some change during the loop. | El 38 % de las ventanas está encendido, y algunas cambian durante el bucle.
+1 One of three colors at random: `floor` gives 0, 1 or 2. | Uno de tres colores al azar: `floor` da 0, 1 o 2.
+1 Adds the windows to the stone. | Suma las ventanas a la piedra.
+# The neon rails | Los raíles de neón
+2 A thin horizontal line every 0.2 units of height, only on the walls. | Una línea horizontal fina cada 0.2 unidades de altura, solo en las paredes.
+1 Lights that turn around the building. Each floor has a different start. | Luces que giran alrededor del edificio. Cada piso tiene un inicio distinto.
+1 The floors alternate between pink and cyan. | Los pisos alternan entre rosa y cian.
+# Flags and crystals | Banderas y cristales
+2 The flags are screens: two colors that rise with very thin horizontal lines. | Las banderas son pantallas: dos colores que suben con líneas horizontales muy finas.
+1 The crystals shine in cyan with a wave. | Los cristales brillan en cian con una onda.
+=== Displace 1
+? Makes the highest elements float. | Hace flotar los elementos más altos.
+1 The high part on the right side of the model. | La parte alta del lado derecho del modelo.
+1 They go up and down once per loop. | Suben y bajan una vez por bucle.

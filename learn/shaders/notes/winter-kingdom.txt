@@ -1,0 +1,30 @@
+summary: A fortress covered in snow, with lit windows and the northern lights on its walls. | Una fortaleza cubierta de nieve, con ventanas encendidas y la aurora boreal en sus muros.
+idea: Snow accumulates on what looks up. The vertical component of the normal gives exactly that information, so with it the snow falls in the correct place in any model. | La nieve se acumula en lo que mira hacia arriba. La componente vertical de la normal da justo esa información, así que con ella la nieve queda en el sitio correcto en cualquier modelo.
+=== Surface 1
+# Stone and flags | Piedra y banderas
+2 The blue parts (crystals) and the red ones (flags). | Las partes azules (cristales) y las rojas (banderas).
+1 The light, with a minimum so that nothing is black. | La luz, con un mínimo para que nada quede negro.
+1 Bluish stone with a little of the original texture. | Piedra azulada con un poco de la textura original.
+1 The red flags. | Las banderas rojas.
+# The snow | La nieve
+1 A fine noise, for an irregular edge. | Un ruido fino, para un borde irregular.
+1 There is snow where the surface looks up. `Snow` allows more inclination. | Hay nieve donde la superficie mira hacia arriba. `Snow` permite más inclinación.
+1 White in the light and blue in the shadow, which is how snow is seen outdoors. | Blanca en la luz y azul en la sombra, que es como se ve la nieve al aire libre.
+1 A few grains, 1.2%, that shine at certain moments. | Unos pocos granos, el 1.2 %, que brillan en ciertos momentos.
+1 Places the snow and its grains. | Coloca la nieve y sus granos.
+# The northern lights | La aurora boreal
+2 A large noise that is compared with 0.5: a wide band that moves. | Un ruido grande que se compara con 0.5: una franja ancha que se mueve.
+1 Green below and violet above. `Aurora` sets the strength. | Verde abajo y violeta arriba. `Aurora` indica la fuerza.
+# The windows | Las ventanas
+2 A grid on the walls, and a random number per cell. | Una cuadrícula sobre las paredes, y un número aleatorio por celda.
+1 A rectangle inside the cell, only on vertical walls. | Un rectángulo dentro de la celda, solo en paredes verticales.
+1 A slight flicker: the light of a fire. | Un parpadeo leve: la luz de un fuego.
+1 40% of the windows are lit, and not where there is snow. | El 40 % de las ventanas está encendido, y no donde hay nieve.
+# The crystals | Los cristales
+2 Ice with cracks, in the blue parts. | Hielo con grietas, en las partes azules.
+=== Displace 1
+? Creates icicles below the roofs. | Crea carámbanos bajo los tejados.
+1 The faces that look down. | Las caras que miran hacia abajo.
+1 A noise that does not depend on the height, raised to the fifth: isolated points. | Un ruido que no depende de la altura, elevado a la quinta: puntos aislados.
+1 1 on the floating elements, which are left out. | 1 en los elementos que flotan, que quedan fuera.
+1 Lowers those points up to 0.2: each one is an icicle. | Baja esos puntos hasta 0.2: cada uno es un carámbano.

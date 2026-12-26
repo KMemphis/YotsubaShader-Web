@@ -1,0 +1,390 @@
+# Explanations that several tutorials share. English | Spanish.
+# "=== Name" starts the notes of a function ("has:" picks one of several with the same name).
+# "?" is why the function exists. A line that starts with a number explains that many lines of code, in order.
+
+=== params
+1 The next four values are the rows of the matrix that takes a point of the model to its place on the screen. Your program sends model × view × projection here, one row per value. This is the first row. | Los cuatro valores siguientes son las filas de la matriz que lleva un punto del modelo a su sitio en la pantalla. Tu programa envía aquí modelo × vista × proyección, una fila por valor. Esta es la primera fila.
+3 The second, third and fourth rows of the same matrix. | La segunda, la tercera y la cuarta fila de la misma matriz.
+1 The position of the camera, measured in the coordinates of the model. The shader needs it to know from which side each point is being seen. | La posición de la cámara, medida en las coordenadas del modelo. El shader la necesita para saber desde qué lado se ve cada punto.
+5 The palette of the effect: five colors from the darkest to the brightest. The rest of the code never writes a color directly; it asks for a position in this palette. That way you can recolor the whole effect by changing these five values. | La paleta del efecto: cinco colores, del más oscuro al más claro. El resto del código nunca escribe un color directamente; pide una posición de esta paleta. Así puedes cambiar los colores de todo el efecto con estos cinco valores.
+1 The moment of the animation, from 0 to 1. Your program raises it from 0 to 1 during the loop and then starts again at 0. | El momento de la animación, de 0 a 1. Tu programa lo sube de 0 a 1 durante el bucle y después vuelve a empezar en 0.
+
+=== vertexInput
+1 The position of the vertex, as it is stored in the model file. | La posición del vértice, tal como está guardada en el archivo del modelo.
+1 The normal: the direction that the surface faces at that vertex. | La normal: la dirección hacia la que mira la superficie en ese vértice.
+1 The texture coordinates: which point of the image belongs to this vertex. | Las coordenadas de textura: qué punto de la imagen le corresponde a este vértice.
+
+=== vertexOutput
+1 The final position on the screen. The graphics card reads this field to know where to draw the triangle, which is why it has a special attribute. | La posición final en la pantalla. La tarjeta gráfica lee este campo para saber dónde dibujar el triángulo; por eso lleva un atributo especial.
+1 The texture coordinates, passed on without changes. | Las coordenadas de textura, que pasan sin cambios.
+1 The original position in the model. The colors are calculated from it, so the pattern stays attached to the model when the model or the camera moves. | La posición original en el modelo. Los colores se calculan a partir de ella, así que el dibujo queda fijo al modelo cuando se mueven el modelo o la cámara.
+1 The normal after the surface has been moved. | La normal después de mover la superficie.
+
+=== fragmentInput
+3 The same three values that the vertex stage wrote, with the same numbers. The graphics card interpolates them between the three vertices of each triangle, so every pixel receives its own values. The screen position is not repeated because the fragment stage does not use it. | Los mismos tres valores que escribió la etapa de vértices, con los mismos números. La tarjeta gráfica los interpola entre los tres vértices de cada triángulo, así que cada píxel recibe los suyos. La posición en pantalla no se repite porque la etapa de píxeles no la usa.
+
+=== resources
+1 {texture} The texture that came with the model. | La textura que venía con el modelo.
+1 {sampler} The sampler: the settings that say how to read the texture between two texels. | El sampler: los ajustes que dicen cómo leer la textura entre dos téxeles.
+1 {params} The structure of the previous step, received from your program. From here on, `P.Phase` or `P.Intensity` read those values. | La estructura del paso anterior, recibida desde tu programa. Desde aquí, `P.Phase` o `P.Intensity` leen esos valores.
+
+=== Vertex has:Displace
+1 The structure that this stage has to fill in. | La estructura que esta etapa tiene que rellenar.
+1 `normalize` makes the normal exactly 1 long. The calculations that follow assume that length. | `normalize` deja la normal con longitud 1 exacta. Los cálculos que siguen cuentan con esa longitud.
+1 The original position plus the movement that `Displace` returns for this point. This line is what changes the shape of the model. | La posición original más el movimiento que devuelve `Displace` para este punto. Esta línea es la que cambia la forma del modelo.
+2 Moving the surface also changes the direction it faces, so the normal must be calculated again. For that you need two directions that lie on the surface. `side` is any direction that is not parallel to the normal: vertical in general, and horizontal when the normal is already vertical. | Mover la superficie también cambia la dirección hacia la que mira, así que hay que calcular otra vez la normal. Para eso hacen falta dos direcciones que estén sobre la superficie. `side` es una dirección cualquiera que no sea paralela a la normal: vertical en general, y horizontal cuando la normal ya es vertical.
+2 `cross` returns a direction perpendicular to the two it receives. The first call gives one direction on the surface, and the second gives another one perpendicular to the first. | `cross` devuelve una dirección perpendicular a las dos que recibe. La primera llamada da una dirección sobre la superficie y la segunda da otra perpendicular a la primera.
+2 Two neighbors of the point, at a distance of 0.01 in each direction. | Dos vecinos del punto, a una distancia de 0.01 en cada dirección.
+1 The neighbors are moved with the same function and the moved point is subtracted from them. That gives two directions on the new surface, and their `cross` is the new normal. | Los vecinos se mueven con la misma función y se les resta el punto ya movido. Eso da dos direcciones sobre la superficie nueva, y su `cross` es la normal nueva.
+1 The length of that result. It is needed to divide by it, and to detect the case in which it is almost 0. | La longitud de ese resultado. Hace falta para dividir entre ella y para detectar el caso en que es casi 0.
+1 The moved position with a fourth component equal to 1, which is what lets the matrix add its translation. | La posición movida con un cuarto componente igual a 1, que es lo que permite a la matriz sumar su desplazamiento.
+1 The multiplication of matrix by position, written as four dot products, one per row. The result is the position on the screen. | La multiplicación de matriz por posición, escrita como cuatro productos escalares, uno por fila. El resultado es la posición en la pantalla.
+2 The texture coordinates and the original position, for the next stage. | Las coordenadas de textura y la posición original, para la etapa siguiente.
+2 By default the original normal is sent. If the calculation gave a valid length, the new normal replaces it, divided by its length so that it measures 1. | Por defecto se envía la normal original. Si el cálculo dio una longitud válida, la nueva la sustituye, dividida entre su longitud para que mida 1.
+1 The structure goes to the graphics card. | La estructura pasa a la tarjeta gráfica.
+
+=== Vertex has:VertexOutput
+1 The structure that this stage has to fill in. | La estructura que esta etapa tiene que rellenar.
+1 The position of the vertex with a fourth component equal to 1, which is what lets the matrix add its translation. | La posición del vértice con un cuarto componente igual a 1, que es lo que permite a la matriz sumar su desplazamiento.
+1 The multiplication of matrix by position, written as four dot products, one per row. The result is the position on the screen. | La multiplicación de matriz por posición, escrita como cuatro productos escalares, uno por fila. El resultado es la posición en la pantalla.
+3 The texture coordinates, the original position and the normal, for the next stage. `normalize` makes the normal exactly 1 long. | Las coordenadas de textura, la posición original y la normal, para la etapa siguiente. `normalize` deja la normal con longitud 1 exacta.
+1 The structure goes to the graphics card. | La estructura pasa a la tarjeta gráfica.
+
+=== Fragment
+1 Calls the function that you wrote in the previous steps. The normal is normalized again because the interpolation between vertices makes it slightly shorter than 1. | Llama a la función que escribiste en los pasos anteriores. La normal se vuelve a normalizar porque la interpolación entre vértices la deja un poco más corta que 1.
+1 The fourth component is the opacity. It is limited to the range from 0 to 1. | El cuarto componente es la opacidad. Se limita al rango de 0 a 1.
+1 `discard` throws the pixel away. An almost transparent pixel would not be seen, but it would still write its depth and hide what is behind it. | `discard` descarta el píxel. Un píxel casi transparente no se vería, pero aun así escribiría su profundidad y taparía lo que tiene detrás.
+1 The color of the pixel. | El color del píxel.
+
+=== BaseColor
+? Returns the original color of the model at a texture coordinate. The effect uses it to find out which part of the model it is painting. | Devuelve el color original del modelo en una coordenada de textura. El efecto lo usa para saber qué parte del modelo está pintando.
+1 Reads the image at the coordinate `uv`. The level 0 is the full-size image. It is written explicitly because the automatic choice of level only works in the fragment stage, and this function has to work in both. | Lee la imagen en la coordenada `uv`. El nivel 0 es la imagen a tamaño completo. Se escribe de forma explícita porque la elección automática del nivel solo funciona en la etapa de píxeles, y esta función tiene que servir en las dos.
+
+=== Rotate
+? Turns a vector around an axis. It is used to rotate positions before calculating a pattern on them. | Gira un vector alrededor de un eje. Se usa para girar posiciones antes de calcular un dibujo sobre ellas.
+2 The cosine and the sine of the angle. The formula uses both several times, so they are stored. | El coseno y el seno del ángulo. La fórmula usa los dos varias veces, así que se guardan.
+1 Rodrigues' formula: the part of the vector that is perpendicular to the axis turns, and the part that is parallel to the axis stays the same. | La fórmula de Rodrigues: la parte del vector perpendicular al eje gira, y la parte paralela al eje se queda igual.
+
+=== Wrap
+? Returns the remainder of a division, always positive. It makes a pattern repeat every `period` units, and that is what lets the animation end exactly where it started. | Devuelve el resto de una división, siempre positivo. Hace que un dibujo se repita cada `period` unidades, y eso es lo que permite que la animación termine justo donde empezó.
+1 `floor(value / period)` counts how many complete periods fit in the value. Subtracting them leaves the remainder. | `floor(value / period)` cuenta cuántos periodos completos caben en el valor. Al restarlos queda el resto.
+
+=== Hash
+? Receives a point and returns a number between 0 and 1 that looks random, but is always the same for the same point. The noise is built with it. It avoids `sin`, because its precision changes from one graphics card to another and the pattern would change too. | Recibe un punto y devuelve un número entre 0 y 1 que parece aleatorio, pero que siempre es el mismo para el mismo punto. Con él se construye el ruido. Evita `sin`, porque su precisión cambia de una tarjeta gráfica a otra y el dibujo cambiaría también.
+3 Each coordinate is multiplied by a different small number and only the decimals are kept. Close points give very different decimals. | Cada coordenada se multiplica por un número pequeño distinto y se conservan solo los decimales. Puntos cercanos dan decimales muy distintos.
+1 The three results are mixed, so that a change in one coordinate affects the whole result. | Los tres resultados se mezclan, para que un cambio en una coordenada afecte a todo el resultado.
+1 One last multiplication, and again only the decimals: a number between 0 and 1. | Una última multiplicación y, otra vez, solo los decimales: un número entre 0 y 1.
+
+=== Noise3
+? Smooth noise: a value between 0 and 1 that changes gradually through space, without repeating visibly. It is the base of the fire, the smoke, the veins and the irregular edges. The `periodY` parameter makes it repeat in height, which is needed to close the animation loop. | Ruido suave: un valor entre 0 y 1 que cambia poco a poco en el espacio, sin que se note una repetición. Es la base del fuego, el humo, las vetas y los bordes irregulares. El parámetro `periodY` hace que se repita en altura, algo necesario para cerrar el bucle de la animación.
+3 Space is divided into cubes that are 1 unit wide. `floor` gives the corner of the cube that contains the point. | El espacio se divide en cubos de 1 unidad de lado. `floor` da la esquina del cubo que contiene al punto.
+3 The position inside the cube, from 0 to 1 on each axis. | La posición dentro del cubo, de 0 a 1 en cada eje.
+3 The curve 3x² − 2x³. It still goes from 0 to 1, but it starts and ends with no slope. Without it, the borders between cubes would be visible. | La curva 3x² − 2x³. Sigue yendo de 0 a 1, pero empieza y termina sin pendiente. Sin ella se verían los bordes entre cubos.
+2 The height of the lower and the upper corner, wrapped to the period. The corners of the last row receive the same numbers as the first. | La altura de la esquina de abajo y de la de arriba, ajustada al periodo. Las esquinas de la última fila reciben los mismos números que las de la primera.
+4 Each cube has eight corners and each corner has its random number. These lines blend the corners in pairs along the X axis, and four values remain. | Cada cubo tiene ocho esquinas y cada esquina tiene su número aleatorio. Estas líneas mezclan las esquinas por parejas a lo largo del eje X, y quedan cuatro valores.
+1 Those four are blended along Y and the two results along Z. One value remains, and it changes smoothly from cube to cube. | Esos cuatro se mezclan a lo largo de Y, y los dos resultados a lo largo de Z. Queda un solo valor, que cambia de forma suave de un cubo a otro.
+
+=== Fbm3
+? Adds four layers of noise, each with twice the detail and half the strength of the previous one. A single layer only has large shapes; the sum has large shapes with small details on top. | Suma cuatro capas de ruido, cada una con el doble de detalle y la mitad de fuerza que la anterior. Una sola capa solo tiene formas grandes; la suma tiene formas grandes con detalles pequeños encima.
+3 `sum` accumulates the noise, `weight` accumulates the strengths, and `amp` is the strength of the current layer. | `sum` acumula el ruido, `weight` acumula las fuerzas y `amp` es la fuerza de la capa actual.
+1 Repeats the block four times, one per layer. | Repite el bloque cuatro veces, una por capa.
+2 Adds the noise of this layer, multiplied by its strength, and records that strength. | Suma el ruido de esta capa, multiplicado por su fuerza, y anota esa fuerza.
+2 Doubles the coordinates, which makes the next pattern half the size. The period is doubled too, so the next layer also closes the loop. | Duplica las coordenadas, con lo que el siguiente dibujo mide la mitad. El periodo también se duplica, para que la siguiente capa cierre igualmente el bucle.
+1 The next layer has half the strength. | La siguiente capa tiene la mitad de fuerza.
+1 Dividing by the total of the strengths leaves the result between 0 and 1. | Al dividir entre el total de las fuerzas, el resultado queda entre 0 y 1.
+
+=== Mix
+? Blends two colors. With `t` = 0 it returns the first, with 1 the second, and in between a proportional mixture. | Mezcla dos colores. Con `t` = 0 devuelve el primero, con 1 el segundo y, en medio, una mezcla proporcional.
+1 Starts from color `a` and adds the part `t` of the difference with `b`. | Parte del color `a` y le suma la parte `t` de la diferencia con `b`.
+
+=== Ramp
+? Converts a number from 0 to 1 into a color of the palette. Position 0 is the darkest color, 1 is the brightest, and the positions in between are blended. | Convierte un número de 0 a 1 en un color de la paleta. La posición 0 es el color más oscuro, la 1 el más claro, y las posiciones intermedias se mezclan.
+1 There are five colors and therefore four sections between them. The value is limited to 0–1 and multiplied by 4. | Hay cinco colores y, por tanto, cuatro tramos entre ellos. El valor se limita a 0–1 y se multiplica por 4.
+3 Each condition checks one section and blends the two colors at its ends. The subtraction leaves the position inside that section, from 0 to 1. | Cada condición comprueba un tramo y mezcla los dos colores de sus extremos. La resta deja la posición dentro de ese tramo, de 0 a 1.
+1 The last section, between the fourth and the fifth color. | El último tramo, entre el cuarto color y el quinto.
+
+=== Light
+? A simple light: the faces that point up and to the right receive more light than the others. | Una luz sencilla: las caras que apuntan arriba y a la derecha reciben más luz que las demás.
+1 `dot` compares the normal with the direction of the light: 1 if they match and negative if the face points away. `max` removes the negatives. The minimum of 0.35 keeps the faces in shadow from being completely black. | `dot` compara la normal con la dirección de la luz: 1 si coinciden y negativo si la cara apunta al otro lado. `max` quita los negativos. El mínimo de 0.35 evita que las caras en sombra queden totalmente negras.
+
+=== Fresnel
+? Finds the outline of the model as the camera sees it: 0 on the faces that look at the camera and 1 at the edge. | Encuentra el contorno del modelo tal como lo ve la cámara: 0 en las caras que miran a la cámara y 1 en el borde.
+1 The direction from the point to the camera, with length 1. | La dirección desde el punto hasta la cámara, con longitud 1.
+1 `dot` is 1 when the face looks at the camera and 0 when it is seen from the side. Subtracting it from 1 inverts that. | `dot` vale 1 cuando la cara mira a la cámara y 0 cuando se ve de lado. Al restarlo de 1 se invierte.
+1 Multiplying it by itself keeps the edge bright and darkens the rest. | Al multiplicarlo por sí mismo, el borde sigue claro y el resto se oscurece.
+
+=== Eye
+? The direction from a point of the model to the camera. Reflections and outlines depend on it. | La dirección desde un punto del modelo hasta la cámara. De ella dependen los reflejos y los contornos.
+1 The position of the camera minus the position of the point gives the direction, and `normalize` leaves it with length 1. | La posición de la cámara menos la del punto da la dirección, y `normalize` la deja con longitud 1.
+
+=== Lum has:0.59f
+? How light or dark the texture is at a point, as a single number. With it you can separate the light areas of the model from the dark ones. | Lo clara u oscura que es la textura en un punto, en un solo número. Con él se pueden separar las zonas claras del modelo de las oscuras.
+1 The original color at that point. | El color original en ese punto.
+1 A weighted sum of red, green and blue. Green counts more because the eye perceives it as brighter. | Una suma ponderada de rojo, verde y azul. El verde cuenta más porque el ojo lo percibe más luminoso.
+
+=== Tint
+? Multiplies a color by a brightness without changing its opacity by accident. | Multiplica un color por un brillo sin cambiar la opacidad por accidente.
+1 Red, green and blue are multiplied; the opacity is fixed at 1. | El rojo, el verde y el azul se multiplican; la opacidad se deja en 1.
+
+=== RoomLight
+? Polished materials need something to reflect. This function describes an invisible set of lights around the model and returns how much light arrives from a direction. It costs much less than an environment image. | Los materiales pulidos necesitan algo que reflejar. Esta función describe un conjunto invisible de luces alrededor del modelo y devuelve cuánta luz llega desde una dirección. Cuesta mucho menos que una imagen del entorno.
+1 A soft light that is stronger the higher the direction points. | Una luz suave que es más fuerte cuanto más arriba apunta la dirección.
+1 A large main light, up and to the right. `dot` measures how closely the direction points to it. | Una luz principal grande, arriba a la derecha. `dot` mide cuánto apunta la dirección hacia ella.
+1 A narrow vertical light on the left. The second factor removes its lower part. | Una luz vertical y estrecha a la izquierda. El segundo factor le quita la parte de abajo.
+1 A weak horizontal light below. | Una luz horizontal y débil por debajo.
+1 The sum of the four lights, each with its strength. | La suma de las cuatro luces, cada una con su fuerza.
+
+=== Carve has:cross
+? The model has few polygons, so its real surface is smooth. This function tilts the normal according to the drawing of the texture. The reflections then show the scales, hair or engravings that are only painted. | El modelo tiene pocos polígonos, así que su superficie real es lisa. Esta función inclina la normal según el dibujo de la textura. Así los reflejos muestran las escamas, el pelo o los grabados que solo están pintados.
+1 The distance between the texture samples that will be compared. | La distancia entre las muestras de textura que se van a comparar.
+2 The brightness on one side minus the brightness on the other, horizontally and vertically. The result is 0 where the drawing does not change. | El brillo de un lado menos el del otro, en horizontal y en vertical. El resultado es 0 donde el dibujo no cambia.
+2 Two directions that lie on the surface. They are needed to tilt the normal sideways. | Dos direcciones que están sobre la superficie. Hacen falta para inclinar la normal hacia los lados.
+1 The normal is tilted in proportion to those differences. `amount` sets how deep the relief looks. | La normal se inclina en proporción a esas diferencias. `amount` indica lo profundo que se ve el relieve.
+
+=== Edge has:sqrt(a * a + b * b)
+? Detects the lines drawn on the texture: it returns a high number where the brightness changes abruptly and 0 on flat areas. | Detecta las líneas dibujadas en la textura: devuelve un número alto donde el brillo cambia de golpe y 0 en las zonas planas.
+2 The change in brightness between two samples on opposite sides, horizontally and vertically. | El cambio de brillo entre dos muestras a lados opuestos, en horizontal y en vertical.
+1 The length of both changes together. It does not depend on the direction of the line. | La longitud de los dos cambios juntos. No depende de la dirección de la línea.
+
+=== Embers
+? Draws separate glowing particles. Space is divided into cells, a few cells are chosen at random, and one round particle is drawn in each chosen cell. | Dibuja partículas brillantes separadas. El espacio se divide en celdas, se eligen unas pocas al azar y en cada celda elegida se dibuja una partícula redonda.
+2 `c` is the cell that contains the point and `f` is the position inside it, from 0 to 1. | `c` es la celda que contiene al punto y `f` es la posición dentro de ella, de 0 a 1.
+1 A random number for the cell. The height is wrapped so that the cells repeat and the loop closes. | Un número aleatorio para la celda. La altura se ajusta al periodo para que las celdas se repitan y el bucle cierre.
+1 Only the cells whose number is below `amount` have a particle. The rest return 0 and the function ends. | Solo tienen partícula las celdas cuyo número es menor que `amount`. Las demás devuelven 0 y la función termina.
+1 The number is stretched to the range 0–1, to reuse it as a source of variation. | El número se estira al rango 0–1, para reutilizarlo como fuente de variación.
+1 The center of the particle inside its cell. Three different multiplications give three independent values. They stay between 0.28 and 0.72 so that the particle is not cut by the edge of the cell. | El centro de la partícula dentro de su celda. Tres multiplicaciones distintas dan tres valores independientes. Se quedan entre 0.28 y 0.72 para que el borde de la celda no corte la partícula.
+1 The radius, also different for each one. | El radio, también distinto en cada una.
+1 The distance from the point to that center. | La distancia desde el punto hasta ese centro.
+1 A bright core with a soft edge, plus a wider and weaker glow around it. | Un núcleo brillante de borde suave, más un resplandor más ancho y débil a su alrededor.
+
+=== Voro
+? Divides space into irregular cells (a Voronoi diagram). It returns three numbers: the distance to the center of the cell, the distance to its border, and a random number that is different in each cell. Plates, crystals, scales and cracks are made with it. | Divide el espacio en celdas irregulares (un diagrama de Voronoi). Devuelve tres números: la distancia al centro de la celda, la distancia a su borde y un número aleatorio distinto en cada celda. Con ella se hacen placas, cristales, escamas y grietas.
+2 The regular cube that contains the point and the position inside it. | El cubo regular que contiene al punto y la posición dentro de él.
+3 The smallest distance found, the second smallest, and the number of the nearest cell. They start with a value higher than any possible distance. | La menor distancia encontrada, la segunda menor y el número de la celda más cercana. Empiezan con un valor mayor que cualquier distancia posible.
+1 Each cube has one center at a random place. The nearest one can be in this cube or in any of its 26 neighbors, so 27 cubes are checked. | Cada cubo tiene un centro en un lugar aleatorio. El más cercano puede estar en este cubo o en cualquiera de sus 26 vecinos, así que se revisan 27 cubos.
+3 The number `i` is split into three indexes from 0 to 2, one per axis. A single loop replaces three nested ones. | El número `i` se separa en tres índices de 0 a 2, uno por eje. Un solo bucle sustituye a tres anidados.
+2 Subtracting 1 leaves the offsets −1, 0 and 1. Adding them to the current cube gives the neighbor that is being checked. | Al restar 1 quedan los desplazamientos −1, 0 y 1. Sumados al cubo actual dan el vecino que se está revisando.
+1 The random number of that neighbor. | El número aleatorio de ese vecino.
+1 The vector from the point to the center of the neighbor. The multiplications obtain three different coordinates from the same random number. | El vector desde el punto hasta el centro del vecino. Las multiplicaciones sacan tres coordenadas distintas del mismo número aleatorio.
+1 The distance squared. It is enough to compare, and it avoids 27 square roots. | La distancia al cuadrado. Basta para comparar y evita 27 raíces cuadradas.
+4 If this center is nearer than the best one so far, the old best becomes the second, and the number of this cell is stored. | Si este centro está más cerca que el mejor hasta ahora, el mejor anterior pasa a ser el segundo y se guarda el número de esta celda.
+1 If it is not the nearest but it is nearer than the second, it takes the second place. | Si no es el más cercano pero sí está más cerca que el segundo, ocupa el segundo lugar.
+1 The square root converts the smallest value into a real distance. | La raíz cuadrada convierte el valor menor en una distancia real.
+1 On the border between two cells both distances are equal, so their difference is 0. That is how the border is found. | En el borde entre dos celdas las dos distancias son iguales, así que su diferencia es 0. Así se encuentra el borde.
+
+=== Facet
+? Gives each cell its own inclination. The reflection then changes abruptly from one cell to the next, and the surface looks cut into flat faces. | Le da a cada celda su propia inclinación. El reflejo cambia entonces de golpe de una celda a otra, y la superficie se ve cortada en caras planas.
+1 Three values between −0.5 and 0.5 obtained from the number of the cell. | Tres valores entre −0.5 y 0.5 obtenidos del número de la celda.
+1 They are added to the normal, and the result is normalized. | Se suman a la normal y el resultado se normaliza.
+
+=== Planar
+? Gives two coordinates to draw flat patterns on the model without using its texture coordinates, which usually have cuts and different scales. | Da dos coordenadas para dibujar patrones planos sobre el modelo sin usar sus coordenadas de textura, que suelen tener cortes y escalas distintas.
+3 The size of each component of the normal. The largest one tells which axis the face points to. | El tamaño de cada componente de la normal. El mayor dice hacia qué eje apunta la cara.
+1 If the face points up or down, the pattern is drawn with X and Z. | Si la cara apunta arriba o abajo, el dibujo se hace con X y Z.
+1 If it points to a side, with Z and Y. | Si apunta a un lado, con Z e Y.
+1 If it points to the front or the back, with X and Y. | Si apunta al frente o atrás, con X e Y.
+
+=== Hexa
+? Divides a plane into hexagons. It returns the distance to the border of the hexagon and the position of its center. | Divide un plano en hexágonos. Devuelve la distancia al borde del hexágono y la posición de su centro.
+2 Hexagon centers form two rectangular grids, one shifted half a cell from the other. These lines measure the position with respect to the nearest center of the first grid. 1.732 is the square root of 3, the proportion of a regular hexagon. | Los centros de los hexágonos forman dos cuadrículas rectangulares, una desplazada media celda respecto a la otra. Estas líneas miden la posición respecto al centro más cercano de la primera. 1.732 es la raíz cuadrada de 3, la proporción del hexágono regular.
+2 The same with the second grid. | Lo mismo con la segunda cuadrícula.
+2 The first center is assumed to be the nearest. | Se supone que el centro más cercano es el primero.
+3 If the second one is nearer, its values are used. The squared distances are compared. | Si el segundo está más cerca, se usan sus valores. Se comparan las distancias al cuadrado.
+1 The distance measured with hexagonal shape: 0 at the center and 0.5 on all the border. | La distancia medida con forma hexagonal: 0 en el centro y 0.5 en todo el borde.
+1 The distance to the border, and the center of the hexagon in the same coordinates as `q`. | La distancia al borde y el centro del hexágono en las mismas coordenadas que `q`.
+
+=== Bolt has:q.X * 1.7f
+? Calculates the distance to an irregular, moving filament. The electricity is drawn with it: very bright where the distance is 0 and darker as it grows. | Calcula la distancia a un filamento irregular que se mueve. Con ella se dibuja la electricidad: muy brillante donde la distancia es 0 y más oscura según crece.
+1 A slow noise with large shapes, centered on 0. It will bend the filament. | Un ruido lento de formas grandes, centrado en 0. Doblará el filamento.
+1 A second noise, smaller and faster, that moves in the opposite direction. It adds the small breaks. | Un segundo ruido, más pequeño y rápido, que se mueve en sentido contrario. Añade los quiebros pequeños.
+1 A third noise, read at a position shifted by the first two. | Un tercer ruido, leído en una posición desplazada por los dos primeros.
+1 The noise goes from 0 to 1. The places where it is worth exactly 0.5 form thin continuous lines, so the distance to 0.5 is the distance to the filament. | El ruido va de 0 a 1. Los lugares donde vale justo 0.5 forman líneas finas y continuas, así que la distancia a 0.5 es la distancia al filamento.
+
+=== Skin
+? Detects the skin of a person in the texture: 1 on skin and 0 on hair, clothes and metal. It lets the effect leave the face natural. | Detecta la piel de una persona en la textura: 1 en la piel y 0 en el pelo, la ropa y el metal. Permite que el efecto deje la cara natural.
+1 Skin has more red than blue and at least as much red as green. | La piel tiene más rojo que azul y al menos tanto rojo como verde.
+1 It is also light and not very saturated. The division measures the saturation and `max` avoids dividing by 0. | Además es clara y poco saturada. La división mide la saturación y `max` evita dividir entre 0.
+1 Both conditions must be met, which is why they are multiplied. | Se tienen que cumplir las dos condiciones; por eso se multiplican.
+
+=== Bump
+? Adds small relief to the light without needing a texture: it tilts the normal following a noise. | Añade un relieve pequeño a la luz sin necesitar una textura: inclina la normal siguiendo un ruido.
+2 The noise at this point. `freq` sets the size of the relief. | El ruido en este punto. `freq` indica el tamaño del relieve.
+3 How much the noise changes when moving a little along each axis. | Cuánto cambia el ruido al moverse un poco en cada eje.
+1 The normal is tilted against that change, as on a real slope. | La normal se inclina en contra de ese cambio, igual que en una pendiente real.
+
+=== Stars
+? Draws stars that seem to be far away, inside the model. The pattern depends on the direction of the camera, so it slides when you turn the model. | Dibuja estrellas que parecen estar lejos, dentro del modelo. El dibujo depende de la dirección de la cámara, así que se desliza al girar el modelo.
+1 The coordinates come from the viewing direction plus a small part of the position. The more weight the direction has, the farther away the stars seem to be. | Las coordenadas salen de la dirección de la mirada más una parte pequeña de la posición. Cuanto más peso tiene la dirección, más lejos parecen estar las estrellas.
+2 The cell of the point and its random number. | La celda del punto y su número aleatorio.
+1 Only the cells with a number below `amount` have a star. | Solo tienen estrella las celdas con un número menor que `amount`.
+1 The number is stretched to 0–1 to reuse it. | El número se estira a 0–1 para reutilizarlo.
+1 The center of the star inside the cell. | El centro de la estrella dentro de la celda.
+1 Its radius. The random value is multiplied by itself, so there are many small stars and few large ones. | Su radio. El valor aleatorio se multiplica por sí mismo, así que hay muchas estrellas pequeñas y pocas grandes.
+1 The distance to its center. | La distancia a su centro.
+1 The disc of the star, multiplied by a brightness that goes up and down between 0.1 and 1. `floor` gives a whole number of cycles per loop, so the twinkle also closes the loop. | El disco de la estrella, multiplicado por un brillo que sube y baja entre 0.1 y 1. `floor` da un número entero de ciclos por bucle, así que el parpadeo también cierra el bucle.
+
+=== Deep
+? Makes the material look translucent, with fog inside. It advances six steps from the surface to the interior and adds the fog found at each step. | Hace que el material se vea translúcido, con niebla dentro. Avanza seis pasos desde la superficie hacia el interior y suma la niebla que encuentra en cada paso.
+1 The direction of advance: away from the camera and into the body. | La dirección de avance: alejándose de la cámara y hacia dentro del cuerpo.
+1 The accumulated fog. | La niebla acumulada.
+1 Six steps are enough for a soft result. | Seis pasos bastan para un resultado suave.
+1 The point of this step. Each one is 0.035 deeper than the previous one. | El punto de este paso. Cada uno está 0.035 más adentro que el anterior.
+2 Two noises that rise with time, one large and one small. The first shifts the second, which gives curved shapes. | Dos ruidos que suben con el tiempo, uno grande y otro pequeño. El primero desplaza al segundo, lo que da formas curvas.
+1 Only the high values count as fog, and the deeper steps count less. | Solo los valores altos cuentan como niebla, y los pasos más profundos cuentan menos.
+1 The sum is scaled and limited to 0–1. | La suma se escala y se limita a 0–1.
+
+=== Away has:float3(0f
+? How far this layer is from the model. It is a separate function because the movement and the color must use exactly the same distance. | A qué distancia del modelo está esta capa. Es una función aparte porque el movimiento y el color tienen que usar exactamente la misma distancia.
+1 The first number moves the layer away along the normal, and the second one shifts it vertically. | El primer número aleja la capa en la dirección de la normal y el segundo la desplaza en vertical.
+
+=== Away has:return n * 0
+? How far this layer is from the model. It is a separate function because the movement and the color must use exactly the same distance. | A qué distancia del modelo está esta capa. Es una función aparte porque el movimiento y el color tienen que usar exactamente la misma distancia.
+1 The layer moves away along the normal, the same distance at every point. | La capa se aleja en la dirección de la normal, la misma distancia en todos los puntos.
+
+=== Displace has:return Away
+? This layer is a copy of the model, a little larger. The particles are drawn on it, so they appear to float around the body. | Esta capa es una copia del modelo, un poco más grande. Las partículas se dibujan sobre ella, así que se ven flotando alrededor del cuerpo.
+1 Moves each vertex by the distance that `Away` returns. | Mueve cada vértice la distancia que devuelve `Away`.
+
+=== Surface has:float mist = Fbm3 & float4 c = Ramp {halo}
+# The glow around the body | El resplandor alrededor del cuerpo
+? A glow must be stronger near the body and disappear outwards. This layer draws the back faces of the enlarged copy: the ones seen through the center are hidden by the model, and the ones around the outline are visible. | Un resplandor debe ser más fuerte cerca del cuerpo y desaparecer hacia fuera. Esta capa dibuja las caras traseras de la copia agrandada: las que se verían por el centro las tapa el modelo, y las que rodean el contorno se ven.
+1 `t` is the moment of the loop, from 0 to 1. `frac` keeps only the decimals, in case your program sends a larger number. | `t` es el momento del bucle, de 0 a 1. `frac` conserva solo los decimales, por si tu programa envía un número mayor.
+1 How much this back face looks away from the camera. It is 1 next to the body and 0 at the outer edge. The minus sign is there because back faces point the other way. | Cuánto le da la espalda a la cámara esta cara trasera. Vale 1 junto al cuerpo y 0 en el borde exterior. El signo menos está porque las caras traseras apuntan al otro lado.
+1 A noise that rises with time, so that the glow is not uniform. | Un ruido que sube con el tiempo, para que el resplandor no sea uniforme.
+1 The first part makes the glow fade towards the outside; the exponent controls how fast. The second part breaks it up with the noise. Both are multiplied, so it is only visible where both are high. | La primera parte hace que el resplandor se apague hacia fuera; el exponente controla lo rápido que ocurre. La segunda lo rompe con el ruido. Se multiplican, así que solo se ve donde las dos son altas.
+1 The stronger the glow, the brighter the palette color. | Cuanto más fuerte es el resplandor, más claro es el color de la paleta.
+1 The same value is used as opacity, multiplied by the `Intensity` control. | El mismo valor se usa como opacidad, multiplicado por el control `Intensity`.
+1 The color of the layer at this pixel. | El color de la capa en este píxel.
+
+=== Displace has:P.Size
+? Enlarges the copy of the model that carries the glow, with an irregular edge that moves. | Agranda la copia del modelo que lleva el resplandor, con un borde irregular que se mueve.
+1 The moment of the loop. | El momento del bucle.
+1 A noise that rises with time. It gives each point a different distance. | Un ruido que sube con el tiempo. Le da a cada punto una distancia distinta.
+1 Each point moves away along the normal, more where the noise is high, and also goes up a little. The last factor connects the size with the `Size` control. | Cada punto se aleja en la dirección de la normal, más donde el ruido es alto, y además sube un poco. El último factor conecta el tamaño con el control `Size`.
+
+=== Surface has:Embers( & Away(p, n) & spark {motes}
+# The particles | Las partículas
+? The particles are not separate objects: they are dots drawn on the enlarged copy of the model, and everything else in that copy is transparent. That is why the whole layer needs a single draw call. | Las partículas no son objetos aparte: son puntos dibujados sobre la copia agrandada del modelo, y todo lo demás de esa copia es transparente. Por eso la capa entera se dibuja con una sola llamada.
+1 The moment of the loop, from 0 to 1. | El momento del bucle, de 0 a 1.
+1 The position of the point once it has been moved, multiplied by the number of cells per unit. A larger number gives more and smaller particles. | La posición del punto ya movido, multiplicada por el número de celdas por unidad. Un número mayor da más partículas y más pequeñas.
+1 The cells move vertically with time, and the sine shifts them sideways depending on their height, so the path is not a straight line. The last argument is the proportion of cells with a particle, connected to the `Amount` control. | Las celdas se mueven en vertical con el tiempo, y el seno las desplaza hacia los lados según su altura, así que el recorrido no es una línea recta. El último argumento es la proporción de celdas con partícula, conectada al control `Amount`.
+1 A twinkle: the brightness goes up and down three times per loop, at a different moment in each place because the position is added. | Un parpadeo: el brillo sube y baja tres veces por bucle, en un momento distinto en cada lugar porque se suma la posición.
+1 The center of the particle takes a brighter color than its edge. | El centro de la partícula toma un color más claro que su borde.
+1 Outside the particles the opacity is 0, so the rest of the copy is not visible. | Fuera de las partículas la opacidad es 0, así que el resto de la copia no se ve.
+1 The color of the layer at this pixel. | El color de la capa en este píxel.
+
+=== Surface has:Embers( & Away(p, n) {motes}
+# The particles | Las partículas
+? The particles are not separate objects: they are dots drawn on the enlarged copy of the model, and everything else in that copy is transparent. That is why the whole layer needs a single draw call. | Las partículas no son objetos aparte: son puntos dibujados sobre la copia agrandada del modelo, y todo lo demás de esa copia es transparente. Por eso la capa entera se dibuja con una sola llamada.
+1 The moment of the loop, from 0 to 1. | El momento del bucle, de 0 a 1.
+1 The position of the point once it has been moved, multiplied by the number of cells per unit. A larger number gives more and smaller particles. | La posición del punto ya movido, multiplicada por el número de celdas por unidad. Un número mayor da más partículas y más pequeñas.
+1 The cells move vertically with time, and the sine shifts them sideways depending on their height, so the path is not a straight line. The last argument is the proportion of cells with a particle, connected to the `Amount` control. | Las celdas se mueven en vertical con el tiempo, y el seno las desplaza hacia los lados según su altura, así que el recorrido no es una línea recta. El último argumento es la proporción de celdas con partícula, conectada al control `Amount`.
+1 The center of the particle takes a brighter color than its edge. | El centro de la partícula toma un color más claro que su borde.
+1 Outside the particles the opacity is 0, so the rest of the copy is not visible. | Fuera de las partículas la opacidad es 0, así que el resto de la copia no se ve.
+1 The color of the layer at this pixel. | El color de la capa en este píxel.
+
+=== Surface has:float warp = Noise3 & float side = 1f & float4 c = Ramp {flames}
+# The flames | Las llamas
+? A flame has a hot, defined base and broken tips that rise. Two noises are enough: the first one shifts the second, and the result is cut with a threshold to leave separate tongues. | Una llama tiene una base caliente y definida y unas puntas rotas que suben. Bastan dos ruidos: el primero desplaza al segundo, y el resultado se corta con un umbral para dejar lenguas separadas.
+1 The moment of the loop, from 0 to 1. | El momento del bucle, de 0 a 1.
+1 The first noise, with large shapes. Subtracting `t` from the height makes it rise. | El primer ruido, de formas grandes. Restarle `t` a la altura lo hace subir.
+1 The second noise, with more detail. The first one is added to its coordinates, which bends the shapes. The vertical scale is smaller than the horizontal one, so they come out taller than they are wide. | El segundo ruido, con más detalle. A sus coordenadas se les suma el primero, lo que curva las formas. La escala vertical es menor que la horizontal, así que salen más altas que anchas.
+1 The faces that look straight at the camera become more transparent. The model stays visible and the fire concentrates on the outline. | Las caras que miran de frente a la cámara se vuelven más transparentes. El modelo se sigue viendo y el fuego se concentra en el contorno.
+1 The threshold turns the noise into tongues, the second factor sets the height at which the fire starts, and the third is the previous line. | El umbral convierte el ruido en lenguas, el segundo factor indica a partir de qué altura hay fuego, y el tercero es la línea anterior.
+1 The densest part of the flame takes the brightest color. | La parte más densa de la llama toma el color más claro.
+1 The opacity follows the same shape, multiplied by `Intensity`. | La opacidad sigue la misma forma, multiplicada por `Intensity`.
+1 The color of the layer at this pixel. | El color de la capa en este píxel.
+
+=== Displace has:P.Height
+? Gives volume to the flames: the copy of the model is stretched upwards at irregular points. | Da volumen a las llamas: la copia del modelo se estira hacia arriba en puntos irregulares.
+1 The moment of the loop. | El momento del bucle.
+1 A noise that rises at the same speed as the drawing of the flames. | Un ruido que sube a la misma velocidad que el dibujo de las llamas.
+1 First, a small separation along the normal. Then, a sideways swing and a rise that depends on the noise. The noise is multiplied by itself so that only the high points rise a lot, and those are the tips. The `Height` control scales the whole movement. | Primero, una separación pequeña en la dirección de la normal. Después, un vaivén lateral y una subida que depende del ruido. El ruido se multiplica por sí mismo para que solo suban mucho los puntos altos, que son las puntas. El control `Height` escala todo el movimiento.
+
+=== Surface has:P.Density & facing & float4 c = Ramp {smoke}
+# The smoke | El humo
+? Smoke has soft edges and no outline. It is made like the flames, with two noises, but with a wider threshold and with the edge of the copy faded out. | El humo tiene bordes suaves y no tiene contorno. Se hace como las llamas, con dos ruidos, pero con un umbral más ancho y con el borde de la copia desvanecido.
+1 The moment of the loop, from 0 to 1. | El momento del bucle, de 0 a 1.
+1 The first noise, with large shapes that move with time. | El primer ruido, de formas grandes que se mueven con el tiempo.
+1 The second noise. Adding the first one to its coordinates bends it. | El segundo ruido. Sumar el primero a sus coordenadas lo curva.
+1 How much the face looks at the camera: 1 from the front and 0 at the outline. | Cuánto mira la cara a la cámara: 1 de frente y 0 en el contorno.
+1 The threshold leaves separate clouds, the second factor fades the outline so that no hard edge is seen, and the third limits the height. | El umbral deja nubes separadas, el segundo factor desvanece el contorno para que no se vea un borde duro, y el tercero limita la altura.
+1 The densest areas take a different color from the thin ones. | Las zonas más densas toman un color distinto al de las finas.
+1 The opacity, with the `Density` and `Intensity` controls. | La opacidad, con los controles `Density` e `Intensity`.
+1 The color of the layer at this pixel. | El color de la capa en este píxel.
+
+=== Displace has:3.5f
+? Separates the smoke from the body in an irregular way, so that it has volume. | Separa el humo del cuerpo de forma irregular, para que tenga volumen.
+1 The moment of the loop. | El momento del bucle.
+1 A noise that moves with the smoke. | Un ruido que se mueve con el humo.
+1 Each point moves away along the normal according to the noise. The second part shifts it vertically: up if the number is positive and down if it is negative. | Cada punto se aleja en la dirección de la normal según el ruido. La segunda parte lo desplaza en vertical: hacia arriba si el número es positivo y hacia abajo si es negativo.
+
+=== Surface has:Bolt(q & P.Density & beat {bolts}
+# The lightning | Los rayos
+? Each filament is a very thin bright line with a weaker glow around it. In addition, lightning does not stay on: it appears and disappears in jumps, at different places. | Cada filamento es una línea muy fina y brillante con un resplandor más débil alrededor. Además, un rayo no se queda encendido: aparece y desaparece a saltos, en lugares distintos.
+1 The moment of the loop, from 0 to 1. | El momento del bucle, de 0 a 1.
+1 The scale of the pattern: a larger number gives more filaments, closer together. | La escala del dibujo: un número mayor da más filamentos y más juntos.
+1 The distance from this point to the nearest filament. | La distancia desde este punto hasta el filamento más cercano.
+1 `floor` turns the continuous time into 12 steps per loop. | `floor` convierte el tiempo continuo en 12 saltos por bucle.
+1 Each area of the model draws a random number at each step, and it is lit only if the number is high enough. The `Density` control lowers that requirement. | Cada zona del modelo saca un número aleatorio en cada salto, y se enciende solo si el número es bastante alto. El control `Density` baja esa exigencia.
+1 The first `exp` is the thin core and the second is the wide glow. The areas that are off keep 12% so that they do not disappear completely. | El primer `exp` es el núcleo fino y el segundo es el resplandor ancho. Las zonas apagadas conservan un 12 % para que no desaparezcan del todo.
+1 The core takes the brightest colors. | El núcleo toma los colores más claros.
+1 The opacity: only the filaments and their glow are visible. | La opacidad: solo se ven los filamentos y su resplandor.
+1 The color of the layer at this pixel. | El color de la capa en este píxel.
+
+=== Displace has:Noise3(p * 5f, 64f)
+? Separates the lightning from the surface, at a different distance at each point. | Separa los rayos de la superficie, a una distancia distinta en cada punto.
+1 The distance is the base number multiplied by a value between 0.6 and 1.4 that depends on a fixed noise. | La distancia es el número base multiplicado por un valor entre 0.6 y 1.4 que depende de un ruido fijo.
+
+=== Surface has:P.Amount & float lit {threads}
+# The threads of light | Las hebras de luz
+? The threads are two sets of thin lines that cross each other. Each set is made by repeating a coordinate and lighting only the center of each repetition. | Las hebras son dos conjuntos de líneas finas que se cruzan. Cada conjunto se hace repitiendo una coordenada y encendiendo solo el centro de cada repetición.
+1 The moment of the loop, from 0 to 1. | El momento del bucle, de 0 a 1.
+1 A noise centered on 0 that will curve the lines. | Un ruido centrado en 0 que curvará las líneas.
+1 `frac` repeats the coordinate, and the subtraction with `abs` leaves the distance to the center of each repetition. Mixing height and width tilts the lines. | `frac` repite la coordenada, y la resta con `abs` deja la distancia al centro de cada repetición. Mezclar la altura y el ancho inclina las líneas.
+1 The second set, tilted the other way and with another spacing. | El segundo conjunto, inclinado hacia el otro lado y con otra separación.
+1 A brightness that travels along the body twice per loop. | Un brillo que recorre el cuerpo dos veces por bucle.
+1 `exp` turns each distance into a thin line. The sum is multiplied by the traveling brightness, by the `Amount` control and by a factor that keeps the front of the model clear. | `exp` convierte cada distancia en una línea fina. La suma se multiplica por el brillo que se desplaza, por el control `Amount` y por un factor que deja despejado el frente del modelo.
+1 The brightest part of the thread takes the brightest color. | La parte más brillante de la hebra toma el color más claro.
+1 Between the threads the opacity is 0. | Entre las hebras la opacidad es 0.
+1 The color of the layer at this pixel. | El color de la capa en este píxel.
+
+=== Displace has:0.07f * (0.7f
+? Separates the threads from the body and makes them swell and shrink. | Separa las hebras del cuerpo y hace que se hinchen y se encojan.
+1 The moment of the loop. | El momento del bucle.
+1 The distance changes with a wave that travels through the height of the model. | La distancia cambia con una onda que recorre la altura del modelo.
+
+=== Displace has:hem & sway, & p.X
+? Moves only the lower part of the dress, so that the fabric seems to have wind while the body stays still. | Mueve solo la parte baja del vestido, para que la tela parezca tener viento mientras el cuerpo se queda quieto.
+1 The moment of the loop. | El momento del bucle.
+1 A mask with the height range of the skirt: it is 0 on the body and at the feet. | Una máscara con el rango de altura de la falda: vale 0 en el cuerpo y en los pies.
+1 Two waves of different size and speed added together. With only one, the movement would look mechanical. | Dos ondas de distinto tamaño y velocidad sumadas. Con una sola, el movimiento se vería mecánico.
+1 The movement goes sideways and also a little forward, multiplied by the mask. | El movimiento va hacia los lados y también un poco hacia delante, multiplicado por la máscara.
+
+=== Displace has:float arm = smoothstep(0.3f, 0.65f
+? Moves the tentacles up and down without moving the head. | Mueve los tentáculos arriba y abajo sin mover la cabeza.
+1 The moment of the loop. | El momento del bucle.
+1 The distance to the vertical axis separates the tentacles, which are far from it, from the body, which is near. | La distancia al eje vertical separa los tentáculos, que están lejos de él, del cuerpo, que está cerca.
+1 A vertical wave that travels from the center outwards, multiplied by that mask and by `Intensity`. | Una onda vertical que viaja desde el centro hacia fuera, multiplicada por esa máscara y por `Intensity`.
+
+=== Displace has:0.014f * P.Intensity
+? A small swelling that changes with time, so that the body does not look rigid. | Una hinchazón pequeña que cambia con el tiempo, para que el cuerpo no se vea rígido.
+1 The moment of the loop. | El momento del bucle.
+1 The noise minus 0.5 goes from −0.5 to 0.5, so some areas move out and others move in. The factor keeps the movement very small. | El ruido menos 0.5 va de −0.5 a 0.5, así que unas zonas salen y otras entran. El factor mantiene el movimiento muy pequeño.
+
+=== Displace has:1.42f & p.X * 0.8f - t
+? Makes the open part of the fan wave, while the handle stays still. | Hace ondear la parte abierta del abanico, mientras el mango se queda quieto.
+1 The moment of the loop. | El momento del bucle.
+1 The distance to the pivot of the fan, from 0 at the handle to 1 at the outer edge. | La distancia al eje del abanico, de 0 en el mango a 1 en el borde exterior.
+1 A wave that travels sideways and pushes forwards and backwards. Multiplying by `reach` twice leaves the handle still and concentrates the movement at the edge. | Una onda que viaja hacia los lados y empuja adelante y atrás. Multiplicar dos veces por `reach` deja quieto el mango y concentra el movimiento en el borde.
+
+=== Displace has:0.0035f
+? A very slight pulse, just enough so that the figure is not completely still. | Un latido muy leve, solo lo justo para que la figura no esté completamente quieta.
+1 The moment of the loop. | El momento del bucle.
+1 A wave that travels vertically twice per loop and pushes the surface along the normal. | Una onda que recorre la altura dos veces por bucle y empuja la superficie en la dirección de la normal.
+
+=== Displace has:float back & * (back * P.Intensity) & 1.2f + t
+? Moves only the cape, which is behind and below. | Mueve solo la capa, que está detrás y abajo.
+1 The moment of the loop. | El momento del bucle.
+1 A mask that is 1 behind the body and in the lower half, and 0 elsewhere. | Una máscara que vale 1 detrás del cuerpo y en la mitad de abajo, y 0 en el resto.
+1 A sideways wave that travels through the height, multiplied by the mask. | Una onda lateral que recorre la altura, multiplicada por la máscara.

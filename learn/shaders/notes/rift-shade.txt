@@ -1,0 +1,22 @@
+summary: A shadow that burns from inside in pale blue and whose body jumps in strips. | Una sombra que arde por dentro en azul pálido y cuyo cuerpo salta en tiras.
+idea: Two movements with a different character are combined. The fire is continuous and the cuts are sudden, because they change only 12 times per loop. | Se combinan dos movimientos de carácter distinto. El fuego es continuo y los cortes son bruscos, porque solo cambian 12 veces por bucle.
+=== Surface 1
+# The cuts | Los cortes
+1 The time in 12 steps. | El tiempo en 12 pasos.
+2 A random number per horizontal strip and step. 10% of the strips jump. | Un número aleatorio por tira horizontal y paso. El 10 % de las tiras salta.
+1 The position with the jump applied. The fire is read there, so it is cut in those strips. | La posición con el salto aplicado. El fuego se lee ahí, así que queda cortado en esas tiras.
+# The fire | El fuego
+2 A noise that rises, shifted by another. | Un ruido que sube, desplazado por otro.
+1 1 near the chest: there the fire is stronger. | 1 cerca del pecho: ahí el fuego es más fuerte.
+1 The interior of the fire. | El interior del fuego.
+1 Its edge: a line where the sum equals the threshold. | Su borde: una línea donde la suma es igual al umbral.
+# The dark body | El cuerpo oscuro
+1 Almost black, with bluish highlights. | Casi negro, con brillos azulados.
+1 The fire replaces the body, with light at its edge. | El fuego sustituye al cuerpo, con luz en su borde.
+# The outline | El contorno
+1 A flicker per strip, which changes at each step. | Un parpadeo por tira, que cambia en cada paso.
+1 The outline with that flicker, and light on the strips that jump. | El contorno con ese parpadeo, y luz en las tiras que saltan.
+=== Displace 1
+? The shape trembles and waves. | La forma tiembla y ondea.
+1 A noise that rises, centered on 0. | Un ruido que sube, centrado en 0.
+1 The noise pushes in and out, and a wave moves the body sideways. `Tear` sets the strength. | El ruido empuja hacia dentro y hacia fuera, y una onda mueve el cuerpo hacia los lados. `Tear` indica la fuerza.

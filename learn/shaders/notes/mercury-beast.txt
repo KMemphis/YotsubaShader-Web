@@ -1,0 +1,23 @@
+summary: A beast of liquid metal that reflects a cold light and a warm one that turn around it. | Una bestia de metal líquido que refleja una luz fría y otra cálida que giran a su alrededor.
+idea: Mercury is a perfect mirror whose surface moves. So there is no material to design: you design what is around it, which is a dark ground, a light sky and two colored lights. | El mercurio es un espejo perfecto cuya superficie se mueve. Por eso no hay un material que diseñar: se diseña lo que hay alrededor, que es un suelo oscuro, un cielo claro y dos luces de color.
+=== Surface 1
+# A surface that moves | Una superficie que se mueve
+1 The position scaled and with movement. | La posición escalada y con movimiento.
+1 Three noises, one per axis, centered on 0. | Tres ruidos, uno por eje, centrados en 0.
+1 They tilt the normal, and the reflection deforms with it. `Ripples` sets how much. | Inclinan la normal, y el reflejo se deforma con ella. `Ripples` indica cuánto.
+# Two lights that turn | Dos luces que giran
+1 The angle of the lights: one turn per loop. | El ángulo de las luces: una vuelta por bucle.
+2 A light is seen where the reflection points to it. The second one is on the opposite side, because its cosine and its sine have the sign changed. | Una luz se ve donde el reflejo apunta hacia ella. La segunda está en el lado contrario, porque su coseno y su seno llevan el signo cambiado.
+# The environment | El entorno
+1 The height of the direction of the reflection. | La altura de la dirección del reflejo.
+1 From black below to gray above. | De negro abajo a gris arriba.
+1 A light area above and a line at the horizon. | Una zona clara arriba y una línea en el horizonte.
+1 More brightness at the edges, as in all metals. | Más brillo en los bordes, que es lo que ocurre en todos los metales.
+1 Adds the two lights, with the `Lights` control. | Suma las dos luces, con el control `Lights`.
+# Dark areas and eyes | Zonas oscuras y ojos
+2 The darkest lines of the texture reduce the reflection, so that the shape of the model is still understood. | Las líneas más oscuras de la textura reducen el reflejo, para que se siga entendiendo la forma del modelo.
+2 The red areas, such as the eyes, stay lit with a pulse. | Las zonas rojas, como los ojos, quedan encendidas con un pulso.
+=== Displace 1
+? The metal swells and sinks slowly. | El metal se hincha y se hunde despacio.
+1 A large noise that rises. | Un ruido grande que sube.
+1 Subtracting 0.45 makes some areas go inwards and others outwards. | Restar 0.45 hace que unas zonas vayan hacia dentro y otras hacia fuera.

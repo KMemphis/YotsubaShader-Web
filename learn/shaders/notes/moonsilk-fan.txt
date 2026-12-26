@@ -1,0 +1,25 @@
+summary: A fan of silk and mother-of-pearl that changes color as you turn it, with rose gold engravings. | Un abanico de seda y nácar que cambia de color al girarlo, con grabados de oro rosa.
+idea: Mother-of-pearl has very thin transparent layers, and the light that bounces on each one adds up differently according to the angle. The result is that the hue depends on the angle and on the thickness, so both are added within a sine. | El nácar tiene capas transparentes muy finas, y la luz que rebota en cada una se suma de forma distinta según el ángulo. El resultado es que el tono depende del ángulo y del grosor, así que ambos se suman dentro de un seno.
+=== Surface 1
+# Measure from the pivot | Medir desde el eje
+2 The position with respect to the pivot of the fan and the distance from 0 to 1. | La posición respecto al eje del abanico y la distancia de 0 a 1.
+# Relief and angle | Relieve y ángulo
+1 A soft relief, so that the color is not uniform on the flat parts. | Un relieve suave, para que el color no sea uniforme en las partes planas.
+2 How much the surface faces the camera, and the reflection. | Cuánto mira la superficie a la cámara, y el reflejo.
+# The color of the mother-of-pearl | El color del nácar
+1 A slow noise: the variation in the thickness of the layers. | Un ruido lento: la variación en el grosor de las capas.
+1 The sum of the angle, the thickness, the distance and the time. | La suma del ángulo, el grosor, la distancia y el tiempo.
+1 The sine converts it into bands that repeat. | El seno la convierte en bandas que se repiten.
+1 Mixes two sections of the palette. With `Sheen` at 0 there are only soft tones and at 1 all the colors appear. | Mezcla dos tramos de la paleta. Con `Sheen` en 0 solo hay tonos suaves y en 1 aparecen todos los colores.
+1 The folds of the fabric: a sine of the angle, with as many folds as the fan has. | Los pliegues de la tela: un seno del ángulo, con tantos pliegues como tiene el abanico.
+1 Applies the light and the folds, and adds a soft highlight. | Aplica la luz y los pliegues, y suma un brillo suave.
+# The rose gold | El oro rosa
+3 The lines of the texture become metal, with the `Carving` control. | Las líneas de la textura se convierten en metal, con el control `Carving`.
+# Light that crosses | Luz que cruza
+1 A thin ray that goes from one side of the fan to the other. | Un rayo fino que va de un lado a otro del abanico.
+1 Adds the ray and a turquoise light at the outline. | Suma el rayo y una luz turquesa en el contorno.
+=== Displace 1
+? The fabric waves in the air. | La tela ondea en el aire.
+1 The distance to the pivot. | La distancia al eje.
+1 A large slow wave and a small fast one. | Una onda grande y lenta y otra pequeña y rápida.
+1 The movement grows towards the edge; the handle stays still. | El movimiento crece hacia el borde; el mango se queda quieto.

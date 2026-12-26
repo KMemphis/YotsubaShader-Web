@@ -1,0 +1,28 @@
+summary: An orrery with a real star at its center that boils and heats the rings around it. | Un planetario con una estrella real en el centro que hierve y calienta los anillos que la rodean.
+idea: The surface of the Sun has three visible elements: small cells that boil, dark spots and bright arcs. Each one is a different noise, and their sum is the temperature. | La superficie del Sol tiene tres elementos visibles: celdas pequeñas que hierven, manchas oscuras y arcos brillantes. Cada uno es un ruido distinto, y su suma es la temperatura.
+idea: The metal does not shine by itself. It receives the light of the star, so it depends on two things: how close it is and whether it looks at the star. | El metal no brilla por sí mismo. Recibe la luz de la estrella, así que depende de dos cosas: lo cerca que está y si mira hacia la estrella.
+=== Surface 1
+# Locate the star | Situar la estrella
+1 The position with respect to the center of the globe. | La posición respecto al centro del globo.
+1 1 on the globe. `step` leaves out the parts of the model that are inside it. | 1 en el globo. `step` deja fuera las piezas del modelo que están dentro de él.
+1 How much the surface looks at the camera. | Cuánto mira la superficie a la cámara.
+# The surface of the star | La superficie de la estrella
+2 The cells that boil: a fine noise shifted by another. | Las celdas que hierven: un ruido fino desplazado por otro.
+1 The arcs: the ninth power leaves only the thin line where the noise is worth 0.5. | Los arcos: la potencia novena deja solo la línea fina donde el ruido vale 0.5.
+1 The spots: the lowest values of a noise that does not move. | Las manchas: los valores más bajos de un ruido que no se mueve.
+1 The temperature: cells minus spots. `Boil` increases the difference between areas. | La temperatura: celdas menos manchas. `Boil` aumenta la diferencia entre zonas.
+1 The temperature chooses the color. The arcs are added, and also an orange edge. | La temperatura elige el color. Se suman los arcos, y también un borde naranja.
+# The metal that receives the light | El metal que recibe la luz
+1 The closeness to the star. | La cercanía a la estrella.
+1 1 on the faces that look at the star. | 1 en las caras que miran a la estrella.
+1 Golden metal with reflections. | Metal dorado con reflejos.
+1 Adds the light received, which is lighter the closer it is. `Heat` sets the strength. | Suma la luz recibida, más clara cuanto más cerca. `Heat` indica la fuerza.
+1 A wave that moves away from the star twice per loop. | Una onda que se aleja de la estrella dos veces por bucle.
+1 The engravings light up when the wave passes. | Los grabados se encienden cuando pasa la onda.
+1 The star in the globe and the metal in the rest, with light at the outline. | La estrella en el globo y el metal en el resto, con luz en el contorno.
+=== Displace 1
+? The surface of the star rises and sinks. | La superficie de la estrella sube y baja.
+1 The position with respect to the center. | La posición respecto al centro.
+1 Only the globe moves. | Solo se mueve el globo.
+1 A noise that rises five times per loop. | Un ruido que sube cinco veces por bucle.
+1 Pushes outwards, with the `Boil` control. | Empuja hacia fuera, con el control `Boil`.

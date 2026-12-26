@@ -1,0 +1,58 @@
+summary: A blue projection with scan lines, a bright band that rises and moments of interference in which the image is displaced. | Una proyección azul con líneas de barrido, una franja brillante que sube y momentos de interferencia en los que la imagen se desplaza.
+idea: A hologram is recognized by four things: a single color, horizontal lines, transparency and failures in the signal. Each one is a separate line of calculation, and at the end they are added into a brightness and an opacity. | Un holograma se reconoce por cuatro cosas: un solo color, líneas horizontales, transparencia y fallos en la señal. Cada una es un cálculo aparte, y al final se suman en un brillo y una opacidad.
+idea: The failures must affect the shape and the color at the same moment and at the same height. That is why there is a `Tear` function that both stages call. | Los fallos tienen que afectar a la forma y al color en el mismo momento y a la misma altura. Por eso hay una función `Tear` a la que llaman las dos etapas.
+=== Burst 1
+? Returns 1 at a specific moment of the loop and 0 the rest of the time. | Devuelve 1 en un momento concreto del bucle y 0 el resto del tiempo.
+1 `abs(t - moment)` is the time that separates us from that moment. Dividing by the duration and subtracting from 1 gives a peak, and `smoothstep` flattens its top. | `abs(t - moment)` es el tiempo que nos separa de ese momento. Dividir entre la duración y restar de 1 da un pico, y `smoothstep` le aplana la punta.
+=== Band 1
+? The same with height: returns 1 in a horizontal band and 0 outside it. | Lo mismo con la altura: devuelve 1 en una franja horizontal y 0 fuera de ella.
+1 The same formula as `Burst`, with height instead of time. | La misma fórmula que `Burst`, con la altura en lugar del tiempo.
+=== Tear 1
+? How much the image is displaced at this height and at this moment. There are four failures per loop. | Cuánto se desplaza la imagen a esta altura y en este momento. Hay cuatro fallos por bucle.
+4 Each failure is a moment multiplied by a band. They go in pairs very close in time, because a real interference usually repeats quickly. | Cada fallo es un momento multiplicado por una franja. Van por parejas muy juntas en el tiempo, porque una interferencia real suele repetirse enseguida.
+1 Some are added and others subtracted, so that the image moves to both sides. | Unos se suman y otros se restan, para que la imagen se mueva a los dos lados.
+=== Surface 1
+# From the model to a single brightness | Del modelo a un solo brillo
+1 The original color converted to a gray value. | El color original convertido en un valor de gris.
+1 More contrast, so that the drawing of the texture is still visible in a single color. | Más contraste, para que el dibujo de la textura se siga viendo en un solo color.
+1 The base brightness, with the texture and the light. | El brillo base, con la textura y la luz.
+# The horizontal lines | Las líneas horizontales
+2 A cosine of the height gives repeated bands, and the threshold sharpens their edges. `Lines` sets how many there are. They move 8 positions per loop. | Un coseno de la altura da bandas repetidas, y el umbral les define el borde. `Lines` indica cuántas hay. Se mueven 8 posiciones por bucle.
+# The band that rises | La franja que sube
+2 The center of the band goes from −1.5 to 1.5 during the loop, so it starts and ends outside the model. Multiplying by itself makes the edges softer. | El centro de la franja va de −1.5 a 1.5 durante el bucle, así que empieza y termina fuera del modelo. Al multiplicarla por sí misma los bordes quedan más suaves.
+# The failures in the signal | Los fallos de la señal
+1 The strength of the failure at this height, without sign. | La fuerza del fallo a esta altura, sin signo.
+1 A random number per horizontal strip that changes 48 times per loop: the noise of the interference. | Un número aleatorio por tira horizontal que cambia 48 veces por bucle: el ruido de la interferencia.
+1 A flicker of 6% that repeats 11 times per loop (69.115 is 11 full turns). | Un parpadeo del 6 % que se repite 11 veces por bucle (69.115 son 11 vueltas completas).
+# Add everything | Sumarlo todo
+2 The brightness: the base with the lines, the outline, the band and the noise of the failures. | El brillo: la base con las líneas, el contorno, la franja y el ruido de los fallos.
+1 The brightness becomes a blue of the palette. | El brillo se convierte en un azul de la paleta.
+4 The opacity follows the same logic: more opaque where there is detail, in the lines, at the outline and in the band, and with gaps where there is a failure. `Opacity` sets the base. | La opacidad sigue la misma lógica: más opaca donde hay detalle, en las líneas, en el contorno y en la franja, y con huecos donde hay un fallo. `Opacity` indica la base.
+3 The original model with light. The last line blends it with the hologram according to `Intensity`. | El modelo original con luz. La última línea lo mezcla con el holograma según `Intensity`.
+=== Displace 1
+? Moves the model sideways exactly where the color shows the failure. | Mueve el modelo hacia los lados justo donde el color muestra el fallo.
+1 The displacement of the failure, with the `Glitch` control. | El desplazamiento del fallo, con el control `Glitch`.
+1 The same rising band as in the color. | La misma franja que sube en el color.
+1 A constant, very small undulation. | Una ondulación constante y muy pequeña.
+1 The sideways movement plus a slight thickening where the band passes. | El movimiento lateral más un leve engrosamiento donde pasa la franja.
+=== Burst 2
+? Returns 1 at a specific moment of the loop. It is the same function as in the first layer. | Devuelve 1 en un momento concreto del bucle. Es la misma función que en la primera capa.
+1 The time that separates us from that moment, converted into a peak with a flat top. | El tiempo que nos separa de ese momento, convertido en un pico con la punta plana.
+=== Signal 2
+? The four moments of failure of the first layer, without the height. This copy moves whole. | Los cuatro momentos de fallo de la primera capa, sin la altura. Esta copia se mueve entera.
+2 The two pairs of failures. The moments are the same as in `Tear`, with a slightly longer duration. | Las dos parejas de fallos. Los momentos son los mismos que en `Tear`, con una duración un poco mayor.
+1 The first pair displaces to one side and the second to the other. | La primera pareja desplaza hacia un lado y la segunda hacia el otro.
+=== Surface 2
+# The echo of light | El eco de luz
+? A second copy of the model, almost invisible, that separates from the first during the failures. The displaced double image appears then. | Una segunda copia del modelo, casi invisible, que se separa de la primera durante los fallos. Entonces aparece la imagen doble desplazada.
+1 The strength of the failure at this moment. | La fuerza del fallo en este momento.
+1 Wide horizontal lines that move more slowly than those of the first layer. | Líneas horizontales anchas que se mueven más despacio que las de la primera capa.
+1 The same rising band. | La misma franja que sube.
+2 The opacity: the outline with lines, the band and, during the failures, the whole copy. | La opacidad: el contorno con líneas, la franja y, durante los fallos, toda la copia.
+1 The color, lighter at the outline and in the band. | El color, más claro en el contorno y en la franja.
+1 The opacity with the `Intensity` control. | La opacidad con el control `Intensity`.
+=== Displace 2
+? Separates this copy from the first one. | Separa esta copia de la primera.
+1 The displacement at this moment. | El desplazamiento en este momento.
+1 A variation with height, so that the copy bends. | Una variación con la altura, para que la copia se curve.
+1 The copy is always 0.014 outside the model, and during the failures it moves to the opposite side of the first layer. | La copia está siempre 0.014 por fuera del modelo, y durante los fallos se mueve al lado contrario que la primera capa.

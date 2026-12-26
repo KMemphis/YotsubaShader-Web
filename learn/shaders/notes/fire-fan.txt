@@ -1,0 +1,48 @@
+summary: A charred fan with fire that starts at the pivot and follows the ribs to the edge. | Un abanico carbonizado con un fuego que nace en el eje y sigue las varillas hasta el borde.
+idea: If the noise is read with X and Y, the fire goes straight up. For it to follow the ribs, the noise is read with the angle and the distance to the pivot: the tongues become long in the direction of the distance. | Si el ruido se lee con X e Y, el fuego sube recto. Para que siga las varillas, el ruido se lee con el ángulo y la distancia al eje: las lenguas quedan alargadas en la dirección de la distancia.
+=== Flame 1
+? The strength of the fire at a point, measured in angle and distance. | La fuerza del fuego en un punto, medida en ángulo y distancia.
+2 The position with respect to the pivot of the fan, which is 0.45 below the center. | La posición respecto al eje del abanico, que está 0.45 por debajo del centro.
+1 The angle with respect to the vertical. | El ángulo respecto a la vertical.
+1 A noise that moves outwards, centered on 0. | Un ruido que se mueve hacia fuera, centrado en 0.
+1 The fire: many divisions in the angle and few in the distance. Subtracting the time from the distance moves it outwards. | El fuego: muchas divisiones en el ángulo y pocas en la distancia. Restar el tiempo a la distancia lo mueve hacia fuera.
+=== Surface 1
+# Calculate the heat | Calcular el calor
+1 The strength of the fire here. | La fuerza del fuego aquí.
+1 Increases the contrast. The `Char` control raises the value from which there is fire, so more charcoal remains. | Aumenta el contraste. El control `Char` sube el valor a partir del cual hay fuego, así que queda más carbón.
+1 The brightness of the texture, to keep the drawing of the fan. | El brillo de la textura, para conservar el dibujo del abanico.
+# The charcoal | El carbón
+1 Almost black, with the drawing of the texture. | Casi negro, con el dibujo de la textura.
+2 Small embers: a fine noise of which only the highest values remain. | Brasas pequeñas: un ruido fino del que solo quedan los valores más altos.
+# The fire | El fuego
+2 The heat chooses the color, and the texture changes its brightness a little. | El calor elige el color, y la textura cambia un poco su brillo.
+1 Where there is fire, with the strength of `Intensity`. | Dónde hay fuego, con la fuerza de `Intensity`.
+3 In order: the original fan, the charcoal over it, and the fire over the charcoal. | En orden: el abanico original, el carbón encima, y el fuego sobre el carbón.
+=== Displace 1
+? The hot air makes the fabric tremble. | El aire caliente hace temblar la tela.
+1 A noise that rises, centered on 0. | Un ruido que sube, centrado en 0.
+1 0 in the handle and 1 in the upper part. | 0 en el mango y 1 en la parte de arriba.
+1 Moves the surface sideways and upwards. | Mueve la superficie hacia los lados y hacia arriba.
+=== Tongue 2
+? The tongues of fire of the outer layer. It is similar to `Flame`, with longer shapes. | Las lenguas de fuego de la capa exterior. Es parecida a `Flame`, con formas más largas.
+2 The position with respect to the pivot. | La posición respecto al eje.
+1 The angle. | El ángulo.
+1 A sideways movement. | Un movimiento lateral.
+1 The noise with a small scale in the distance (1.3), which makes long tongues. | El ruido con una escala pequeña en la distancia (1.3), que hace lenguas largas.
+1 Removes the low values and increases the contrast, so that the tongues are separate. | Quita los valores bajos y aumenta el contraste, para que las lenguas queden separadas.
+=== Surface 2
+# Color and opacity of the tongues | Color y opacidad de las lenguas
+1 The heat of the tongue at this point. | El calor de la lengua en este punto.
+2 The position with respect to the pivot. | La posición respecto al eje.
+1 The heat chooses the color. | El calor elige el color.
+1 There are no tongues near the handle or below the pivot. | No hay lenguas cerca del mango ni por debajo del eje.
+1 The opacity: only where there is a tongue. As this layer is added to what is behind, 0 is invisible. | La opacidad: solo donde hay lengua. Como esta capa se suma a lo que hay detrás, 0 es invisible.
+=== Displace 2
+? Pushes the layer outwards where there is a tongue, so that the fire goes beyond the edge of the fan. | Empuja la capa hacia fuera donde hay una lengua, para que el fuego salga del borde del abanico.
+1 The same heat as in the color. That is why the shape and the drawing coincide. | El mismo calor que en el color. Por eso la forma y el dibujo coinciden.
+2 The position with respect to the pivot. | La posición respecto al eje.
+1 The movement grows towards the edge of the fan. | El movimiento crece hacia el borde del abanico.
+1 The direction: outwards from the pivot, and more upwards than sideways. | La dirección: hacia fuera desde el eje, y más hacia arriba que hacia los lados.
+1 How far it moves, with the `Height` control. | Cuánto se mueve, con el control `Height`.
+1 A fast sideways tremor, three times per loop. | Un temblor lateral rápido, tres veces por bucle.
+1 Adds the three movements. The last one separates the layer from the fan so that they do not overlap. | Suma los tres movimientos. El último separa la capa del abanico para que no se superpongan.

@@ -1,0 +1,29 @@
+summary: A robot that becomes invisible and visible with a line of light that goes through its height. | Un robot que se vuelve invisible y visible con una línea de luz que recorre su altura.
+idea: There are two states of the same robot: the real one and a transparent one that bends the light. A line that goes up and down separates them, and everything is calculated with the distance to that line. | Hay dos estados del mismo robot: el real y otro transparente que desvía la luz. Una línea que sube y baja los separa, y todo se calcula con la distancia a esa línea.
+idea: This effect also needs to write the opacity, because making something invisible is not a matter of color. | Este efecto necesita además escribir la opacidad, porque volver algo invisible no es cuestión de color.
+=== Surface 1
+# Divide the surface into cells | Dividir la superficie en celdas
+2 Hexagonal cells and a random number for each one. | Celdas hexagonales y un número aleatorio para cada una.
+# The line that goes up and down | La línea que sube y baja
+1 The height of the line. The cosine makes it go up and come back down in one loop, without jumps. | La altura de la línea. El coseno la hace subir y volver a bajar en un bucle, sin saltos.
+1 The distance to the line. The random number makes each cell change a little before or after. | La distancia a la línea. El número aleatorio hace que cada celda cambie un poco antes o después.
+2 `shown` is 1 below the line, where the robot is visible. `scan` is a light around the line. | `shown` es 1 por debajo de la línea, donde el robot se ve. `scan` es una luz alrededor de la línea.
+# The transparent state | El estado transparente
+1 The reflection on a surface with a soft relief. | El reflejo en una superficie con un relieve suave.
+1 Bands calculated with the direction of the reflection. They imitate the light bent by a transparent material. | Bandas calculadas con la dirección del reflejo. Imitan la luz desviada por un material transparente.
+1 Little color inside, a lot of light at the outline and strong highlights. | Poco color dentro, mucha luz en el contorno y brillos marcados.
+1 The border of the hexagons. | El borde de los hexágonos.
+1 7% of the cells fail and light up, and which ones they are changes during the loop. | El 7 % de las celdas falla y se enciende, y cuáles son cambia durante el bucle.
+1 Adds the borders, stronger near the line, and the cells that fail. | Suma los bordes, más fuertes cerca de la línea, y las celdas que fallan.
+# The real state | El estado real
+1 The original robot with light at the outline. | El robot original con luz en el contorno.
+1 One state or the other, plus the light of the line and a thin, almost white line at its center. | Un estado o el otro, más la luz de la línea y una raya fina y casi blanca en su centro.
+1 With `Intensity` at 0 only the original robot remains. | Con `Intensity` en 0 queda solo el robot original.
+# The opacity | La opacidad
+1 What must be seen in the transparent state: the outline, the highlights, the borders and very little of the texture. | Lo que debe verse en el estado transparente: el contorno, los brillos, los bordes y muy poco de la textura.
+1 Below the line the opacity is 1. Above it, the previous value is used, with the strength of `Clear`. | Por debajo de la línea la opacidad es 1. Por encima se usa el valor anterior, con la fuerza de `Clear`.
+1 Writes the opacity and respects the one of the texture. | Escribe la opacidad y respeta la de la textura.
+=== Displace 1
+? Thickens the robot where the line passes. | Engrosa el robot por donde pasa la línea.
+1 The same height of the line as in the color. | La misma altura de la línea que en el color.
+1 A push of 0.022 that decreases on both sides of the line. | Un empuje de 0.022 que baja a los dos lados de la línea.

@@ -1,0 +1,23 @@
+summary: A tiger painted with ink on paper, with stripes that spread and gold leaf. | Un tigre pintado con tinta sobre papel, con rayas que se corren y pan de oro.
+idea: Ink on paper has four tones: the paper, a diluted wash, a denser wash and the pure line. They are placed in that order, from the lightest to the darkest, which is how an ink painting is made. | La tinta sobre papel tiene cuatro tonos: el papel, una aguada muy diluida, otra más densa y el trazo puro. Se colocan en ese orden, del más claro al más oscuro, que es como se pinta con tinta.
+idea: The edges are never clean because the paper absorbs the ink. That is why all the thresholds have a fiber noise added. | Los bordes nunca son limpios porque el papel absorbe la tinta. Por eso a todos los umbrales se les suma un ruido de fibra.
+=== Surface 1
+# Displace the texture | Desplazar la textura
+2 Two noises form a displacement of the texture coordinates, one that moves and one that does not. `Bleed` sets its size. | Dos ruidos forman un desplazamiento de las coordenadas de la textura, uno que se mueve y otro que no. `Bleed` indica su tamaño.
+2 The brightness read with that displacement, and the average of three neighbors, which gives a blurred version. | El brillo leído con ese desplazamiento, y la media de tres vecinos, que da una versión difuminada.
+# The paper | El papel
+2 A fine noise stretched horizontally: the fibers of the paper. | Un ruido fino y alargado en horizontal: las fibras del papel.
+# The washes | Las aguadas
+1 The amount of shadow. | La cantidad de sombra.
+2 The light wash covers the shadow, with an edge altered by the fibers. | La aguada clara cubre la sombra, con un borde alterado por las fibras.
+1 The denser wash, only in the darkest shadow. | La aguada más densa, solo en la sombra más oscura.
+# The stripes | Las rayas
+2 The same stripes twice: `bleed` with the blurred texture and `brush` with the sharp one. | Las mismas rayas dos veces: `bleed` con la textura difuminada y `brush` con la nítida.
+1 Small gaps, which a brush with little ink leaves. | Huecos pequeños, los que deja un pincel con poca tinta.
+2 First the stain that has spread and then the black line on top. | Primero la mancha que se ha corrido y después el trazo negro encima.
+1 A brush line at the outline. | Un trazo de pincel en el contorno.
+# The gold leaf | El pan de oro
+1 Small irregular pieces. | Trozos pequeños e irregulares.
+1 Only 18% of them have gold, in areas chosen with noise and with a separation between pieces. | Solo el 18 % tiene oro, en zonas elegidas con ruido y con una separación entre trozos.
+1 Each piece has a different inclination, so it shines at a different angle. | Cada trozo tiene una inclinación distinta, así que brilla con un ángulo distinto.
+2 A light that goes through the gold once per loop. | Una luz que recorre el oro una vez por bucle.

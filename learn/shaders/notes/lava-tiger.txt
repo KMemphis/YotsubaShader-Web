@@ -1,0 +1,48 @@
+summary: A tiger of dark rock whose stripes are lava, with more lava on its belly and legs. | Un tigre de roca oscura cuyas rayas son lava, con más lava en el vientre y en las patas.
+idea: The tiger must still be recognized, and what identifies it are its stripes. So the lava goes exactly in the stripes of the original texture. | El tigre tiene que seguir reconociéndose, y lo que lo identifica son sus rayas. Por eso la lava va justo en las rayas de la textura original.
+idea: The lower part of the body has no stripes. There, rivers of lava are drawn with noise, and both networks are treated as a single mask from then on. | La parte baja del cuerpo no tiene rayas. Ahí se dibujan ríos de lava con ruido, y a partir de ese momento las dos redes se tratan como una sola máscara.
+=== Rivers 1
+? The distance to the center of a river of lava. | La distancia al centro de un río de lava.
+1 A small noise to curve the rivers. | Un ruido pequeño para curvar los ríos.
+2 A noise read at the curved position. Its distance to 0.5 is 0 along continuous lines. | Un ruido leído en la posición curvada. Su distancia a 0.5 es 0 a lo largo de líneas continuas.
+=== LowBody 1
+? 1 on the legs and 0 on the back. | 1 en las patas y 0 en el lomo.
+1 A threshold by height. | Un umbral por altura.
+=== Beat 1
+? A pulse with two cycles per loop, delayed along the body. | Un pulso con dos ciclos por bucle, retrasado a lo largo del cuerpo.
+1 The sine converted to a value from 0 to 1. | El seno convertido en un valor de 0 a 1.
+=== Surface 1
+# Prepare the search for stripes | Preparar la búsqueda de rayas
+1 The brightness of this pixel. | El brillo de este píxel.
+3 The variables where the neighbors will be accumulated: two sums and the darkest value. | Las variables donde se acumularán los vecinos: dos sumas y el valor más oscuro.
+1 The distance at which they are read. `Width` increases it and widens the stripes. | La distancia a la que se leen. `Width` la aumenta y ensancha las rayas.
+# Read eight neighbors | Leer ocho vecinos
+? A single pixel gives thin, irregular stripes. With its neighbors, the stripe can be widened and its glow calculated. | Un solo píxel da rayas finas e irregulares. Con sus vecinos se puede ensanchar la raya y calcular su resplandor.
+1 Repeats the block for eight directions. | Repite el bloque para ocho direcciones.
+2 Each direction is 45° from the previous one (0.785 radians). | Cada dirección está a 45° de la anterior (0.785 radianes).
+3 The near neighbor is added, and the darkest of all is kept. | El vecino cercano se suma, y se conserva el más oscuro de todos.
+1 The far neighbor, at 2.5 times the distance, is added separately. | El vecino lejano, a 2.5 veces la distancia, se suma aparte.
+1 A mixture between the average and the darkest: the stripe grows without becoming a blot. | Una mezcla entre la media y el más oscuro: la raya crece sin convertirse en un borrón.
+2 The stripe is where the texture is dark. The far average gives a wider and softer area for the glow. | La raya está donde la textura es oscura. La media lejana da una zona más ancha y suave para el resplandor.
+# Rivers in the lower part | Ríos en la parte baja
+2 The areas where there will be rivers: the legs and the faces that look down. | Las zonas donde habrá ríos: las patas y las caras que miran hacia abajo.
+2 The distance to the river and its thickness. | La distancia al río y su grosor.
+2 The river and its glow, only in those areas. | El río y su resplandor, solo en esas zonas.
+# Join both networks | Unir las dos redes
+2 `max` keeps the stronger of the two: one mask for the lava and another for its glow. | `max` se queda con la más fuerte de las dos: una máscara para la lava y otra para su resplandor.
+1 The pulse, with an amplitude that depends on the `Pulse` control. | El pulso, con una amplitud que depende del control `Pulse`.
+# The temperature of the lava | La temperatura de la lava
+2 A noise shifted by another. Adding the time to the height makes the lava go down. | Un ruido desplazado por otro. Sumar el tiempo a la altura hace que la lava baje.
+1 Increases the contrast between hot and cold areas. | Aumenta el contraste entre zonas calientes y frías.
+2 The temperature: a base, the noise and the pulse. It decreases at the edges of the stripe, where the lava is colder. | La temperatura: una base, el ruido y el pulso. Baja en los bordes de la raya, donde la lava está más fría.
+# The rock | La roca
+2 A fine noise with contrast: the relief of the rock. | Un ruido fino con contraste: el relieve de la roca.
+2 The first color of the palette with that relief, and a little of the original texture. | El primer color de la paleta con ese relieve, y un poco de la textura original.
+2 The rock near the lava receives its light, and so does the outline. | La roca cercana a la lava recibe su luz, y también el contorno.
+# Lava over rock | La lava sobre la roca
+2 The temperature chooses the color, and the lava replaces the rock where the mask indicates. | La temperatura elige el color, y la lava sustituye a la roca donde indica la máscara.
+=== Displace 1
+? The body swells with the pulse, more on the rivers. | El cuerpo se hincha con el pulso, más en los ríos.
+2 The same rivers and the same pulse as in the color. | Los mismos ríos y el mismo pulso que en el color.
+1 A large noise that moves slowly. | Un ruido grande que se mueve despacio.
+2 The sum of the three movements, along the normal. | La suma de los tres movimientos, en la dirección de la normal.

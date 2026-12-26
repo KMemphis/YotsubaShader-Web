@@ -15,6 +15,7 @@ import { SITE, LANGS, SECTIONS, ENGINES, UI, ROUTES, ROUTE_TEXT } from './site.c
 import { applyRoute } from './lib/routes.mjs';
 import { hashBlocks } from './lib/tts.mjs';
 import { loadStages, resolveStage } from './lib/stage.mjs';
+import { examplePages, exampleFiles } from './lib/shader-pages.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
@@ -62,6 +63,15 @@ function build() {
   for (const lang of Object.keys(LANGS)) {
     data[lang] = {};
     for (const s of SECTIONS) {
+      if (s.examples) {
+        // pages made from learn/shaders (lib/shader-pages.mjs) instead of Markdown files
+        let pages = [];
+        try { pages = examplePages(lang, UI[lang]); } catch (e) { errors.push(`shaders (${lang}): ${e.message}`); }
+        pages = pages.map((p, n) => ({ ...p, id: p.slug, file: '', rel: `${s.id}/${p.slug}.md`, route: null, status: 'current', num: n + 1, url: urlOf(lang, s.id, p.slug), path: `${s.id}${p.slug === 'index' ? '' : '/' + p.slug}` }));
+        sets.push({ lang, section: s.id, route: null, pages });
+        data[lang][s.id] = pages;
+        continue;
+      }
       const dir = path.join(CONTENT, lang, s.id);
       const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')) : [];
       if (!files.includes('index.md')) errors.push(`content/${lang}/${s.id}/index.md is missing (it is the section overview)`);
@@ -146,12 +156,14 @@ function build() {
             return '/' + clean;
           },
         };
-        const r = renderMarkdown(page.body, ctx);
+        let r;
+        try { r = page.render ? page.render() : renderMarkdown(page.body, ctx); }
+        catch (e) { errors.push(`${lang}/${page.rel}: ${e.message}`); r = { html: '', headings: [], text: '', usesStyles: false }; }
         Object.assign(page, { html: r.html, headings: r.headings, usesStyles: r.usesStyles, text: r.text });
         page.minutes = Math.max(1, Math.round(r.text.split(/\s+/).length / 200));
         if (!page.redirect) searchIndex[lang].push({
           u: page.url, t: page.title, s: UI[lang].sections[s.id].short + (routeName ? ' · ' + routeName : ''),
-          h: r.headings.map((h) => [h.id, h.text]), x: (page.summary + ' ' + r.text).slice(0, 4000),
+          h: r.headings.map((h) => [h.id, h.text]), x: (page.summary + ' ' + r.text).slice(0, page.render ? 600 : 4000),
         });
       }
       if (!set.route || set.route === defaultRoute.id) sectionInfo[s.id] = { count: pages.length, minutes: pages.reduce((a, p) => a + p.minutes, 0) };
@@ -197,7 +209,7 @@ function build() {
           for (const c of cues) if (!r.scenes.some((x) => x.id === c)) errors.push(`${lang}/${page.rel}: [!SCENE] ${c} has no scene in stage/${set.section}/${page.slug}.mjs`);
           stage = r.scenes.filter((x) => cues.includes(x.id));
         }
-        outputs.push([page.url.slice(1) + 'index.html', chapterPage({ lang, section: set.section, pages, page, index, alt: altFor(page), speech, routes: routesFor(page), stage })]);
+        outputs.push([page.url.slice(1) + 'index.html', chapterPage({ lang, section: set.section, pages, page, index, alt: altFor(page), speech: page.render ? null : speech, routes: routesFor(page), stage })]);
       });
     }
     outputs.push([`${lang}/404.html`, notFoundPage(lang)]);
@@ -213,6 +225,8 @@ function build() {
       [...allUrls].filter((u) => u !== '/').map((u) => `<url><loc>${SITE.url}${u}</loc></url>`).join('') + '</urlset>',
   );
   copyDir(STATIC, DIST);
+  for (const [f, code] of exampleFiles()) write(f, code);
+  fs.copyFileSync(path.join(ROOT, 'lib/highlight.mjs'), path.join(DIST, 'js/highlight.js')); // colors the files that a tutorial loads on demand
   copyDir(path.join(CONTENT, 'assets'), path.join(DIST, 'assets'));
   copyDir(AUDIO, path.join(DIST, 'audio'));
   copyDir(VIDEOS, path.join(DIST, 'videos'));
@@ -246,7 +260,7 @@ if (args.has('--serve')) {
   const run = async () => { try { stages = await loadStages(STAGE); build(); } catch (e) { console.error(e); } };
   run();
   let timer;
-  for (const d of [CONTENT, STATIC, STAGE, path.join(ROOT, 'lib'), path.join(ROOT, 'site.config.mjs'), VIDEOS]) {
+  for (const d of [CONTENT, STATIC, path.join(ROOT, 'shaders'), STAGE, path.join(ROOT, 'lib'), path.join(ROOT, 'site.config.mjs'), VIDEOS]) {
     if (fs.existsSync(d)) fs.watch(d, { recursive: true }, () => { clearTimeout(timer); timer = setTimeout(run, 150); });
   }
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.xml': 'application/xml', '.txt': 'text/plain', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.vtt': 'text/vtt; charset=utf-8', '.jpg': 'image/jpeg' };

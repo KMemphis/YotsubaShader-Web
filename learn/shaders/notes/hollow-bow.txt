@@ -1,0 +1,20 @@
+summary: A bone bow with holes that open onto a violet void and close again. | Un arco de hueso con agujeros que se abren a un vacío violeta y vuelven a cerrarse.
+idea: The holes are the areas where a noise is lower than a level. The edge of each hole is where the noise equals the level, so the same subtraction gives the hole, its edge and the light around it. | Los agujeros son las zonas donde un ruido es menor que un nivel. El borde de cada agujero está donde el ruido es igual al nivel, así que una misma resta da el agujero, su borde y la luz que lo rodea.
+=== Surface 1
+# The bone | El hueso
+1 Light tones that depend mainly on the texture, so that the carving is still visible. | Tonos claros que dependen sobre todo de la textura, para que se siga viendo el tallado.
+# The holes | Los agujeros
+1 The noise that decides where the bone disappears. | El ruido que decide dónde desaparece el hueso.
+1 The level: the higher `Decay` is, the more holes there are. The sine opens and closes them. | El nivel: cuanto mayor es `Decay`, más agujeros hay. El seno los abre y los cierra.
+1 1 where the noise is below the level. The narrow margin gives a clean edge. | 1 donde el ruido está por debajo del nivel. El margen estrecho da un borde limpio.
+2 The edge of the hole: a wide glow and a thin line. | El borde del agujero: un resplandor ancho y una línea fina.
+# The void | El vacío
+2 A pattern calculated below the surface, in dark violet. As it seems to be farther away, the hole looks deep. | Un dibujo calculado por debajo de la superficie, en violeta oscuro. Como parece estar más lejos, el agujero se ve profundo.
+1 Replaces the bone in the holes and adds both lights of the edge. | Sustituye al hueso en los agujeros y suma las dos luces del borde.
+# The string | La cuerda
+1 A thin, slightly tilted vertical line, found by its position. | Una línea vertical fina y un poco inclinada, que se encuentra por su posición.
+2 Points of light that go from the tips to the center, because the time is added to the distance. | Puntos de luz que van de las puntas al centro, porque el tiempo se suma a la distancia.
+=== Displace 1
+? Sinks the surface at the holes and raises the rest. | Hunde la superficie en los agujeros y levanta el resto.
+1 The same noise as in the color. | El mismo ruido que en el color.
+1 Where the noise is low the surface goes inwards, and where it is high it goes outwards. | Donde el ruido es bajo la superficie va hacia dentro, y donde es alto va hacia fuera.

@@ -1,0 +1,25 @@
+summary: A car drawn with lines of light that is built and dismantled as a wave passes through it. | Un coche dibujado con líneas de luz que se construye y se desmonta al paso de una onda.
+idea: There are two versions: the drawing with lines and the solid car. A wave that goes from one end to the other decides which one is seen at each point. | Hay dos versiones: el dibujo con líneas y el coche sólido. Una onda que va de un extremo al otro decide cuál se ve en cada punto.
+=== Surface 1
+# The construction wave | La onda de construcción
+1 The distance to the front of the wave along the car. The cosine makes it go and return in one loop. | La distancia al frente de la onda a lo largo del coche. El coseno la hace ir y volver en un bucle.
+2 `front` is the light at the front, and `built` is 1 where the wave has already passed. | `front` es la luz del frente, y `built` vale 1 por donde ya pasó la onda.
+# The three-dimensional grid | La cuadrícula en tres dimensiones
+1 The position with 10 divisions per unit. | La posición con 10 divisiones por unidad.
+3 A line in each division of each axis. The factor with the normal removes the lines on the faces perpendicular to that axis, where they would cover the whole surface. | Una línea en cada división de cada eje. El factor con la normal quita las líneas en las caras perpendiculares a ese eje, donde cubrirían toda la superficie.
+1 The three sets of lines together. | Los tres conjuntos de líneas juntos.
+1 The points where two lines cross. | Los puntos donde se cruzan dos líneas.
+# The two versions of the car | Las dos versiones del coche
+1 The lines of the texture: doors, windows and joints. | Las líneas de la textura: puertas, ventanas y juntas.
+2 The dark glass version, with the grid, the drawing and the outline in cyan. | La versión de cristal oscuro, con la cuadrícula, el dibujo y el contorno en cian.
+1 The solid version, with the drawing and the outline in amber and polished highlights. | La versión sólida, con el dibujo y el contorno en ámbar y brillos de superficie pulida.
+1 The solid version replaces the other where the wave has passed, with the `Build` control. | La versión sólida sustituye a la otra por donde pasó la onda, con el control `Build`.
+# Points and front | Puntos y frente
+1 20% of the cells of the grid are marked. Adding 0.5 centers the cell on the crossing. | El 20 % de las celdas de la cuadrícula queda marcado. Sumar 0.5 centra la celda en el cruce.
+1 A flicker, with a different moment in each area. | Un parpadeo, con un momento distinto en cada zona.
+1 Lights the crossings and the lines of the marked cells. | Enciende los cruces y las líneas de las celdas marcadas.
+1 The front of the wave: a wide light and a thin white line. | El frente de la onda: una luz ancha y una raya blanca fina.
+=== Displace 1
+? Thickens the car where the wave passes. | Engrosa el coche por donde pasa la onda.
+1 The same distance to the front as in the color. | La misma distancia al frente que en el color.
+1 A push of 0.03 that decreases on both sides. | Un empuje de 0.03 que baja a los dos lados.

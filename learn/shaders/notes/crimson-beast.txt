@@ -1,0 +1,32 @@
+summary: An armored beast with incandescent cracks that beat with the rhythm of a heart. | Una bestia acorazada con grietas incandescentes que laten al ritmo de un corazón.
+idea: The rhythm is the most important part. A heart gives two beats close together and then a pause, so a normal sine is not useful; two narrow peaks are added. The same value moves the shape, the cracks, the red areas and the outline. | El ritmo es lo más importante. Un corazón da dos golpes juntos y después una pausa, así que un seno normal no sirve; se suman dos picos estrechos. El mismo valor mueve la forma, las grietas, las zonas rojas y el contorno.
+=== Beat 1
+? The rhythm of the heart: a strong beat, a weaker one and a pause. | El ritmo del corazón: un golpe fuerte, uno más débil y una pausa.
+2 The distance in time to each of the two beats. The factor 11 makes them short. | La distancia en el tiempo a cada uno de los dos golpes. El factor 11 los hace cortos.
+1 `exp(-x²)` gives a smooth peak. The second beat has 70% of the strength. | `exp(-x²)` da un pico suave. El segundo golpe tiene el 70 % de la fuerza.
+=== Seams 1
+? The cracks: 1 in the center of a crack and 0 outside. `width` sets their thickness. | Las grietas: 1 en el centro de una grieta y 0 fuera. `width` indica su grosor.
+2 Three noises form a displacement, and the position is moved with it. Without this step the cracks would be too smooth. | Tres ruidos forman un desplazamiento, y con él se mueve la posición. Sin este paso las grietas serían demasiado suaves.
+2 The lines where each noise equals 0.5: one large network and one small. | Las líneas donde cada ruido vale 0.5: una red grande y una pequeña.
+2 Converts the distances into lines, wide in the first network and thin in the second. | Convierte las distancias en líneas, anchas en la primera red y finas en la segunda.
+1 The sum of both, with the thin ones weaker. | La suma de las dos, con las finas más débiles.
+=== Surface 1
+# The rhythm | El ritmo
+1 Each beat starts at the center and reaches the extremities later, because the distance is subtracted from the time. | Cada golpe empieza en el centro y llega más tarde a los extremos, porque la distancia se resta al tiempo.
+# The armor | La armadura
+1 A highlight on the faces that point towards the light. The exponent 20 makes it small. | Un brillo en las caras que apuntan hacia la luz. El exponente 20 lo hace pequeño.
+2 The original texture, a little darker so that the cracks stand out, with that highlight in red. | La textura original, un poco más oscura para que resalten las grietas, con ese brillo en rojo.
+# The cracks | Las grietas
+1 The cracks, with the thickness that the `Width` control asks for. | Las grietas, con el grosor que pide el control `Width`.
+1 A noise that rises: the movement of the molten material. | Un ruido que sube: el movimiento del material fundido.
+2 The temperature depends on that noise and on the beat, and it chooses the color. | La temperatura depende de ese ruido y del golpe, y elige el color.
+1 How much the crack covers the armor. | Cuánto cubre la grieta a la armadura.
+2 The same cracks, wider, light the armor that is next to them. | Las mismas grietas, más anchas, iluminan la armadura que tienen al lado.
+1 Places the molten material in the cracks. | Pone el material fundido en las grietas.
+# The red areas and the outline | Las zonas rojas y el contorno
+3 The red parts of the texture burn, and they shine more with each beat. | Las partes rojas de la textura arden, y brillan más con cada golpe.
+3 The outline, limited with a threshold so that it is a band, in a color that also follows the beat. | El contorno, limitado con un umbral para que sea una banda, en un color que también sigue el golpe.
+=== Displace 1
+? The body expands with each beat. | El cuerpo se expande con cada golpe.
+1 The same rhythm as in the color. | El mismo ritmo que en el color.
+1 Each point moves away from the center of the model. The small number avoids dividing by 0 at the origin. | Cada punto se aleja del centro del modelo. El número pequeño evita dividir entre 0 en el origen.

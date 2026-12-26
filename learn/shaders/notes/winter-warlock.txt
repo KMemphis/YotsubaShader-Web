@@ -1,0 +1,27 @@
+summary: A warlock with a starry velvet coat, a circle of magic at the feet and a light in the hand. | Un brujo con abrigo de terciopelo estrellado, un círculo de magia a los pies y una luz en la mano.
+idea: Three materials with a different response to the light make the clothing readable: velvet does not shine, silver shines a lot and ice is light even in shadow. | Tres materiales con una respuesta distinta a la luz hacen que la ropa se lea bien: el terciopelo no brilla, la plata brilla mucho y el hielo es claro incluso en sombra.
+=== Surface 1
+# Separate the parts | Separar las partes
+2 The red clothing and the white trims, by their color. | La ropa roja y los bordes blancos, por su color.
+1 A slow noise, for soft changes in the velvet. | Un ruido lento, para cambios suaves en el terciopelo.
+# The three materials | Los tres materiales
+1 The velvet: dark blue, without highlights and with a lighter outline. | El terciopelo: azul oscuro, sin brillos y con el contorno más claro.
+1 The stars, whose number depends on `Stars`. | Las estrellas, cuyo número depende de `Stars`.
+1 The ice: from light blue to white. | El hielo: de azul claro a blanco.
+1 The silver, which depends on the reflection. | La plata, que depende del reflejo.
+1 Ice on the white, velvet on the red and silver on the rest. | Hielo en lo blanco, terciopelo en lo rojo y plata en el resto.
+2 The skin, limited to the head and with a colder tone. | La piel, limitada a la cabeza y con un tono más frío.
+# The magic circle | El círculo de magia
+2 The distance to the vertical axis and the angle around it. | La distancia al eje vertical y el ángulo a su alrededor.
+1 Only at the feet. | Solo a los pies.
+1 Two thin rings. | Dos anillos finos.
+1 Between them, 40 sections that turn. 55% are lit, and that gives the appearance of writing. | Entre ellos, 40 tramos que giran. El 55 % está encendido, y eso da el aspecto de una escritura.
+1 Adds the circle, with the `Magic` control. | Suma el círculo, con el control `Magic`.
+# The light in the hand | La luz de la mano
+2 The closeness to a point in front of the hand. | La cercanía a un punto delante de la mano.
+1 A fast noise, so that the light is not uniform. | Un ruido rápido, para que la luz no sea uniforme.
+1 Adds that light. | Suma esa luz.
+1 The light of the outline. | La luz del contorno.
+=== Displace 1
+? A minimal breathing movement. | Un movimiento mínimo de respiración.
+1 A wave of 0.003, twice per loop. | Una onda de 0.003, dos veces por bucle.

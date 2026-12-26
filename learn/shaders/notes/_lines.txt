@@ -1,0 +1,46 @@
+# Lines that appear in many effects and always mean the same. "#" stands for any number.
+# code => English | Spanish
+float t = frac(P.Phase); => The moment of the loop, from 0 to 1. `frac` keeps only the decimals, in case your program sends a larger number. | El momento del bucle, de 0 a 1. `frac` conserva solo los decimales, por si tu programa envía un número mayor.
+float lum = Lum(uv); => How light the texture is at this point, from 0 to 1. The next lines use it to separate the parts of the model. | Lo clara que es la textura en este punto, de 0 a 1. Las líneas siguientes la usan para separar las partes del modelo.
+float4 tex = BaseColor(uv); => The original color of the model at this point. | El color original del modelo en este punto.
+float4 skin = BaseColor(uv); => The original color of the model at this point. | El color original del modelo en este punto.
+float3 eye = Eye(p); => The direction towards the camera. It is stored because several lines need it. | La dirección hacia la cámara. Se guarda porque la necesitan varias líneas.
+float4 plain = Tint(BaseColor(uv), Light(n)); => The original model with a simple light, without the effect. It is needed for the `Intensity` control. | El modelo original con una luz sencilla, sin el efecto. Hace falta para el control `Intensity`.
+made = Mix(plain, Tint(saturate(made), #), saturate(P.Intensity * #)); => Blends the original model with the effect. With `Intensity` at 0 you see the original, and from 0.8 upwards the complete effect. `saturate` limits the color to the range the screen can show. | Mezcla el modelo original con el efecto. Con `Intensity` en 0 se ve el original, y desde 0.8 el efecto completo. `saturate` limita el color al rango que la pantalla puede mostrar.
+made.W = BaseColor(uv).W; => Recovers the opacity of the texture, so that the transparent parts of the model stay transparent. | Recupera la opacidad de la textura, para que las partes transparentes del modelo sigan siéndolo.
+return made; => The final color of this point. | El color final de este punto.
+return color; => The final color of this point. | El color final de este punto.
+return c; => The final color of this point. | El color final de este punto.
+color.W = #; => Makes the surface completely opaque. | Deja la superficie totalmente opaca.
+color.W = skin.W; => Recovers the opacity of the texture. | Recupera la opacidad de la textura.
+color.W = tex.W; => Recovers the opacity of the texture. | Recupera la opacidad de la textura.
+float4 made = color; => The effect is finished. The following lines connect it with the `Intensity` control. | El efecto está terminado. Las líneas siguientes lo conectan con el control `Intensity`.
+float4 made = color + Ramp(#) * (pow(# - saturate(abs(dot(n, Eye(p)))), #) * #); => Adds light around the outline, so that the figure stands out from the background. | Suma luz en el contorno, para que la figura se separe del fondo.
+color = color + Ramp(#) * (pow(# - saturate(abs(dot(n, Eye(p)))), #) * #); => Adds light around the outline, so that the figure stands out from the background. | Suma luz en el contorno, para que la figura se separe del fondo.
+float4 made = Mix(color, face, skin); => Where the skin mask is 1, the natural face replaces the material of the effect. | Donde la máscara de piel vale 1, la cara natural sustituye al material del efecto.
+float4 face = tex * float4(#, #, #, #) * (Light(n) * #) + Ramp(#) * (pow(# - saturate(abs(dot(n, Eye(p)))), #) * #); => The natural face: the original texture with a slight color correction and light, plus a little of the palette at the outline so that it belongs to the scene. | La cara natural: la textura original con una leve corrección de color y luz, más un poco de la paleta en el contorno para que se integre con el resto.
+float skin = Skin(tex) * smoothstep(#, #, p.Y); => The skin mask, limited to the height of the head. Without that limit, light areas of the clothes with a similar color would also be marked. | La máscara de piel, limitada a la altura de la cabeza. Sin ese límite también se marcarían zonas claras de la ropa con un color parecido.
+float skin = Skin(tex); => The skin mask: 1 on the skin and 0 on everything else. | La máscara de piel: 1 en la piel y 0 en todo lo demás.
+float rim = Fresnel(p, n); => 1 at the outline of the model and 0 on the faces that look at the camera. | 1 en el contorno del modelo y 0 en las caras que miran a la cámara.
+float rim = pow(# - saturate(abs(dot(n, Eye(p)))), #); => 1 at the outline of the model and 0 on the faces that look at the camera. | 1 en el contorno del modelo y 0 en las caras que miran a la cámara.
+float edge = pow(# - saturate(abs(dot(n, Eye(p)))), #); => 1 at the outline of the model and 0 on the faces that look at the camera. | 1 en el contorno del modelo y 0 en las caras que miran a la cámara.
+float light = Light(n); => The simple light, stored because it is used several times. | La luz sencilla, guardada porque se usa varias veces.
+float power = P.Intensity; => A short name for the strength control. | Un nombre corto para el control de fuerza.
+float power = saturate(P.Intensity * #); => The strength of the effect. The multiplication makes it reach its maximum before the end of the control. | La fuerza del efecto. La multiplicación hace que llegue al máximo antes del final del control.
+float shine = RoomLight(reflect(-Eye(p), Carve(n, uv, #))); => The reflection. `Carve` tilts the normal with the drawing of the texture, `reflect` gives the direction in which the view bounces, and `RoomLight` tells how much light comes from there. | El reflejo. `Carve` inclina la normal con el dibujo de la textura, `reflect` da la dirección en la que rebota la mirada y `RoomLight` dice cuánta luz llega desde allí.
+float shine = RoomLight(reflect(-eye, Carve(n, uv, #))); => The reflection. `Carve` tilts the normal with the drawing of the texture, `reflect` gives the direction in which the view bounces, and `RoomLight` tells how much light comes from there. | El reflejo. `Carve` inclina la normal con el dibujo de la textura, `reflect` da la dirección en la que rebota la mirada y `RoomLight` dice cuánta luz llega desde allí.
+float3 c = Carve(n, uv, #); => The normal with the relief of the texture. The reflections will show the painted details. | La normal con el relieve de la textura. Los reflejos mostrarán los detalles pintados.
+float shine = RoomLight(reflect(-Eye(p), c)); => The reflection: `reflect` gives the direction in which the view bounces on that normal, and `RoomLight` tells how much light comes from there. | El reflejo: `reflect` da la dirección en la que rebota la mirada con esa normal y `RoomLight` dice cuánta luz llega desde allí.
+float3 r = reflect(-eye, c); => The direction in which the view bounces on the surface. | La dirección en la que rebota la mirada sobre la superficie.
+float shine = RoomLight(r); => How much light comes from that direction. | Cuánta luz llega desde esa dirección.
+float line = smoothstep(#, #, Edge(uv, #)); => The lines drawn on the texture: 1 on the line and 0 on the flat areas. | Las líneas dibujadas en la textura: 1 en la línea y 0 en las zonas planas.
+float seam = smoothstep(#, #, Edge(uv, #)); => The lines drawn on the texture: 1 on the line and 0 on the flat areas. | Las líneas dibujadas en la textura: 1 en la línea y 0 en las zonas planas.
+float r = length(q); => The distance to that center. | La distancia a ese centro.
+float r = sqrt(x * x + y * y); => The distance to that center. | La distancia a ese centro.
+float angle = atan2(d.X, d.Y); => The angle around that point. It is used to repeat a drawing in a circle. | El ángulo alrededor de ese punto. Sirve para repetir un dibujo en círculo.
+float3 side = normalize(cross(float3(#, #, #), eye)); => A horizontal direction perpendicular to the view. | Una dirección horizontal perpendicular a la mirada.
+float3 up = cross(eye, side); => A vertical direction perpendicular to the view. With both, the drawing can always face the camera. | Una dirección vertical perpendicular a la mirada. Con las dos, el dibujo puede mirar siempre a la cámara.
+float3 q = p * #; => Scales the position. A larger number makes the pattern smaller. | Escala la posición. Un número mayor hace el dibujo más pequeño.
+float3 f = Facet(n, cell.Z, #); => Tilts the normal differently in each cell, so that each one reflects the light in its own way. | Inclina la normal de forma distinta en cada celda, para que cada una refleje la luz a su manera.
+float2 g = Planar(p, n); => Two flat coordinates to draw the pattern on the model. | Dos coordenadas planas para dibujar el patrón sobre el modelo.
+return Away(p, n); => Moves each vertex by the distance that `Away` returns. | Mueve cada vértice la distancia que devuelve `Away`.

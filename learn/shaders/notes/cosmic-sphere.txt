@@ -1,0 +1,55 @@
+summary: A bronze orrery with energy in its engravings and a spiral galaxy inside its globe. | Un planetario de bronce con energía en sus grabados y una galaxia espiral dentro de su globo.
+idea: The globe and the bronze need different treatments. In the bronze, the engravings must light up; they are found by comparing each pixel with the average of its neighbors. In the globe, the galaxy is calculated in three dimensions and only its surface is seen. | El globo y el bronce necesitan tratamientos distintos. En el bronce se tienen que encender los grabados; se encuentran comparando cada píxel con la media de sus vecinos. En el globo, la galaxia se calcula en tres dimensiones y se ve lo que queda en su superficie.
+=== Around 1
+? The average brightness around a point of the texture. | El brillo medio alrededor de un punto de la textura.
+2 Adds the brightness of four samples at the distance `s`: right, left, up and down. | Suma el brillo de cuatro muestras a la distancia `s`: derecha, izquierda, arriba y abajo.
+1 Divides by four. | Divide entre cuatro.
+=== StarField 1
+? Draws stars that twinkle, one per cell of space at most. | Dibuja estrellas que parpadean, una por celda del espacio como máximo.
+2 The scaled position and its cell. | La posición escalada y su celda.
+3 Three random numbers for the cell. | Tres números aleatorios para la celda.
+2 The center of the star, away from the edges of the cell, and the distance to it. | El centro de la estrella, lejos de los bordes de la celda, y la distancia hasta él.
+2 The twinkle, with 1, 2 or 3 cycles per loop. | El parpadeo, con 1, 2 o 3 ciclos por bucle.
+1 The brightness decreases from the center to the radius 0.38. | El brillo baja desde el centro hasta el radio 0.38.
+1 Multiplying by itself concentrates the light. `step` leaves 45% of the cells without a star. | Multiplicarlo por sí mismo concentra la luz. `step` deja sin estrella el 45 % de las celdas.
+=== GalaxyColor 1
+? The color of the galaxy in a direction of the globe. | El color de la galaxia en una dirección del globo.
+3 Three perpendicular axes. The first is the axis of the galaxy, a little tilted, and the other two form the plane of its disc. | Tres ejes perpendiculares. El primero es el eje de la galaxia, un poco inclinado, y los otros dos forman el plano de su disco.
+3 The position measured on those axes. | La posición medida en esos ejes.
+1 The angle multiplied by 2 gives two arms, adding the distance curves them, and subtracting the time makes them turn. The small number avoids an undefined angle at the center. | El ángulo multiplicado por 2 da dos brazos, sumar la distancia los curva y restar el tiempo los hace girar. El número pequeño evita un ángulo indefinido en el centro.
+1 A position that turns with the arms. The noise is read there, so the clouds follow the spiral. | Una posición que gira con los brazos. El ruido se lee ahí, así que las nubes siguen la espiral.
+3 Three noises: the clouds, the areas of each hue and the fine filaments. | Tres ruidos: las nubes, las zonas de cada tono y los filamentos finos.
+1 The arm, with its edge altered by the clouds. | El brazo, con el borde alterado por las nubes.
+1 The amount of gas: the arm plus the densest clouds. | La cantidad de gas: el brazo más las nubes más densas.
+2 The color of the gas, between blue and violet, over the dark background. | El color del gas, entre azul y violeta, sobre el fondo oscuro.
+2 Bright threads where the third noise is close to 0.5, only inside the gas. They are added together with the light of the densest gas. | Hilos brillantes donde el tercer ruido está cerca de 0.5, solo dentro del gas. Se suman junto con la luz del gas más denso.
+2 The core of the galaxy: a light that decreases with the square of the distance. | El núcleo de la galaxia: una luz que baja con el cuadrado de la distancia.
+=== Surface 1
+# Find the engravings | Encontrar los grabados
+? An engraving is a point darker than its surroundings. Comparing with two different distances finds thin lines and wide ones. | Un grabado es un punto más oscuro que lo que lo rodea. Comparar con dos distancias distintas encuentra líneas finas y anchas.
+2 The average brightness very close and a little farther away. | El brillo medio muy cerca y un poco más lejos.
+2 How much darker the point is than that average, in proportion. | Cuánto más oscuro es el punto que esa media, en proporción.
+1 The strongest of the two, minus a margin so that the noise of the texture is ignored. | El más fuerte de los dos, menos un margen para ignorar el ruido de la textura.
+1 The relief: the raised parts receive more light and the sunken ones less. | El relieve: las partes salientes reciben más luz y las hundidas menos.
+# Separate the globe from the bronze | Separar el globo del bronce
+2 The bronze has much more red than blue. That difference, divided by the maximum, marks the warm colors. | El bronce tiene mucho más rojo que azul. Esa diferencia, dividida entre el máximo, marca los colores cálidos.
+1 There are two spheres: the large globe and a small ball above. `top` chooses which one belongs to this height. | Hay dos esferas: el globo grande y una bola pequeña arriba. `top` elige cuál corresponde a esta altura.
+2 The position from the center of that sphere, and its distance. | La posición desde el centro de esa esfera, y su distancia.
+2 Inside the radius and without a bronze color: it is the globe. | Dentro del radio y sin color de bronce: es el globo.
+# Energy in the bronze | Energía en el bronce
+1 The angle around the vertical axis. | El ángulo alrededor del eje vertical.
+2 Three bands that turn and rise. The cube makes them narrower. | Tres bandas que giran y suben. El cubo las estrecha.
+2 Thin veins that rise, where the noise is close to 0.5. | Vetas finas que suben, donde el ruido está cerca de 0.5.
+1 The energy at this point: a minimum, the bands and the veins. | La energía en este punto: un mínimo, las bandas y las vetas.
+1 The base of the model is darker; from there up it is bright bronze. | La base del modelo es más oscura; desde ahí hacia arriba es bronce brillante.
+2 How much the surface shines and how much the engravings shine. | Cuánto brilla la superficie y cuánto brillan los grabados.
+1 The strength, connected to the `Energy` control. | La fuerza, conectada al control `Energy`.
+4 The original bronze with light, plus the shine of the surface, the light of the engravings and the outline. | El bronce original con luz, más el brillo de la superficie, la luz de los grabados y el contorno.
+# The galaxy in the globe | La galaxia en el globo
+1 The direction from the center of the globe, with length 1. | La dirección desde el centro del globo, con longitud 1.
+2 The color of the galaxy, with light and the `Galaxy` control, and with a little of the relief of the texture. | El color de la galaxia, con luz y el control `Galaxy`, y con un poco del relieve de la textura.
+1 A blue light at the outline of the globe. | Una luz azul en el contorno del globo.
+2 Two sizes of stars, in a color close to white. | Dos tamaños de estrellas, en un color cercano al blanco.
+1 With `Galaxy` at 0 the original globe remains. | Con `Galaxy` en 0 queda el globo original.
+# Join both parts | Unir las dos partes
+1 The galaxy on the globe and the bronze on the rest. | La galaxia en el globo y el bronce en el resto.

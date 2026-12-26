@@ -2,7 +2,7 @@
 // Every entry below is a separate URL (no in-page "scroll to section" links).
 
 /** Documentation lives in its own site; pages write `__LEARN__/…` and the build sends every one to the learn home. */
-export const LEARN_URL = 'https://learn.yotsubashader.com';
+export const LEARN_URL = process.env.LEARN_URL ?? 'https://learn.yotsubashader.com'; // LEARN_URL=http://localhost:4174 to try both sites locally
 
 export const SITE = {
   name: 'Yotsuba Shader',

@@ -1,0 +1,22 @@
+summary: A tree of burnt wood with embers in its bark, pumpkins lit from inside and pale ghosts. | Un árbol de madera quemada con brasas en la corteza, calabazas iluminadas por dentro y fantasmas pálidos.
+idea: A lamp made with a pumpkin is brighter in the center than at the edge, because more light passes where the skin faces you. That is calculated with the angle between the surface and the view. | Una lámpara hecha con una calabaza es más brillante en el centro que en el borde, porque pasa más luz donde la piel está de frente. Eso se calcula con el ángulo entre la superficie y la mirada.
+=== Surface 1
+# Separate the parts by color | Separar las partes por su color
+1 The pumpkins: intense orange. | Las calabazas: naranja intenso.
+1 The leaves: green above red and blue. | Las hojas: verde por encima del rojo y del azul.
+1 The ghosts: light and without a warm hue. | Los fantasmas: claros y sin tono cálido.
+# The burnt bark | La corteza quemada
+1 Irregular cells taller than they are wide, because the bark breaks vertically. | Celdas irregulares más altas que anchas, porque la corteza se parte en vertical.
+2 A noise decides where it is hot, a little more in the lower part. | Un ruido decide dónde hace calor, un poco más en la parte baja.
+1 The crack is the border between two cells. | La grieta es el borde entre dos celdas.
+1 Dark wood with a warm highlight. | Madera oscura con un brillo cálido.
+1 The light of the cracks, and the wider glow that they leave on the wood. | La luz de las grietas, y el resplandor más ancho que dejan en la madera.
+# Pumpkins, leaves and ghosts | Calabazas, hojas y fantasmas
+1 How much the surface faces the camera. | Cuánto mira la superficie a la cámara.
+1 The pumpkin is lighter where it faces the camera, and its light changes with the noise. A polished highlight is added. | La calabaza es más clara donde mira a la cámara, y su luz cambia con el ruido. Se suma un brillo de superficie pulida.
+2 The pumpkins and the leaves replace the bark in their areas. | Las calabazas y las hojas sustituyen a la corteza en sus zonas.
+2 The ghosts are pale yellow, with little shadow so that they look lit. | Los fantasmas son de un amarillo pálido, con poca sombra para que parezcan iluminados.
+=== Displace 1
+? Moves only the crown of the tree. | Mueve solo la copa del árbol.
+1 0 below and 1 at the top. | 0 abajo y 1 arriba.
+1 A sine in X and a cosine in Z: the branches trace a small circle. | Un seno en X y un coseno en Z: las ramas trazan un círculo pequeño.

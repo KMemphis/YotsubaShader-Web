@@ -1,0 +1,26 @@
+summary: A machine kraken of steel and copper coils, with current that goes from the head to the tips. | Un kraken máquina de acero y bobinas de cobre, con corriente que va de la cabeza a las puntas.
+idea: A coil is a wire wound in turns. On the tentacles it is enough to divide the distance to the head into equal rings: each ring is a turn of the wire. | Una bobina es un cable enrollado en vueltas. En los tentáculos basta con dividir la distancia a la cabeza en anillos iguales: cada anillo es una vuelta del cable.
+=== Surface 1
+# Prepare the values | Preparar los valores
+1 The green parts of the texture: the eyes. | Las partes verdes de la textura: los ojos.
+1 The distance to the center of the head. It will be used by the coils and by the current. | La distancia al centro de la cabeza. La usarán las bobinas y la corriente.
+# Steel and copper | Acero y cobre
+1 Dark steel with strong highlights. | Acero oscuro con brillos marcados.
+1 13 rings per unit of distance: 1 at the center of each turn and 0 between two turns. | 13 anillos por unidad de distancia: 1 en el centro de cada vuelta y 0 entre dos vueltas.
+1 The copper goes on the light parts of the texture. | El cobre va en las partes claras de la textura.
+1 The color of copper, darker between turns. | El color del cobre, más oscuro entre vueltas.
+1 Mixes both with the `Copper` control. | Mezcla los dos con el control `Copper`.
+# The current | La corriente
+1 The same distance, but with a single value for the whole ring: that way each turn lights up complete. | La misma distancia, pero con un solo valor para todo el anillo: así cada vuelta se enciende entera.
+1 The wave of current, which moves away from the head twice per loop. | La onda de corriente, que se aleja de la cabeza dos veces por bucle.
+1 The space between two turns, where the light comes out. | El espacio entre dos vueltas, por donde sale la luz.
+1 The light in those spaces, white at the strongest moment. `Current` sets the strength. | La luz en esos espacios, blanca en el momento más fuerte. `Current` indica la fuerza.
+2 Lightning on the surface: a thin center and a glow. | Relámpagos en la superficie: un centro fino y un resplandor.
+# Head and eyes | Cabeza y ojos
+1 A light around the head, with a pulse. | Una luz alrededor de la cabeza, con un pulso.
+1 The eyes lit, and the light of the head and of the outline. | Los ojos encendidos, y la luz de la cabeza y del contorno.
+=== Displace 1
+? A bulge that goes along the tentacles with the current. | Un abultamiento que recorre los tentáculos con la corriente.
+1 The distance to the head. | La distancia a la cabeza.
+1 The same wave as in the color, with a soft end instead of a cut. | La misma onda que en el color, con un final suave en lugar de un corte.
+1 Up to 0.02 along the normal. | Hasta 0.02 en la dirección de la normal.

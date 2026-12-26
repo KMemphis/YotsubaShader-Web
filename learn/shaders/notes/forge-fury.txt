@@ -1,0 +1,61 @@
+summary: Armor heated from inside, with molten metal in its joints and a cape with embers. | Una armadura calentada desde dentro, con metal fundido en las juntas y una capa con brasas.
+idea: Hot metal changes color with temperature: dark red, orange, yellow and white. So all the lights of the armor are added into a single number, the heat, and the palette converts it into a color. | El metal caliente cambia de color con la temperatura: rojo oscuro, naranja, amarillo y blanco. Por eso todas las luces de la armadura se suman en un solo número, el calor, y la paleta lo convierte en color.
+idea: The face and the smoke must not change. They are excluded with masks before starting. | La cara y el humo no deben cambiar. Se excluyen con máscaras antes de empezar.
+=== Lum 1
+? How light a color is, with a single number. | Lo claro que es un color, en un solo número.
+1 The eye perceives green much more than blue, so each component has a different weight. | El ojo percibe mucho más el verde que el azul, así que cada componente tiene un peso distinto.
+=== Beat 1
+? The rhythm of the heat, which crosses the model diagonally. | El ritmo del calor, que cruza el modelo en diagonal.
+1 A wave with two cycles per loop, delayed according to the position. | Una onda con dos ciclos por bucle, retrasada según la posición.
+1 This formula makes the start and the end of the beat softer. | Esta fórmula suaviza el principio y el final del latido.
+=== Sparks 1
+? Sparks that rise through the cape. | Chispas que suben por la capa.
+1 A sideways movement that depends on the height. | Un movimiento lateral que depende de la altura.
+1 The scaled position, which rises 8 cells per loop. | La posición escalada, que sube 8 celdas por bucle.
+1 The cell that contains the point. | La celda que contiene el punto.
+1 `Wrap` repeats the cells every 8 in height. As they rise exactly 8, the end of the loop coincides with the start. | `Wrap` repite las celdas cada 8 en altura. Como suben exactamente 8, el final del bucle coincide con el principio.
+2 Two random numbers per cell. | Dos números aleatorios por celda.
+2 The center of the spark and the distance to it. | El centro de la chispa y la distancia hasta él.
+1 A flicker with two cycles per loop. | Un parpadeo con dos ciclos por bucle.
+1 The spark, in 55% of the cells. | La chispa, en el 55 % de las celdas.
+=== Surface 1
+# Measure the color of the texture | Medir el color de la textura
+1 The brightness. | La claridad.
+2 The highest and the lowest component. Their difference will indicate how much color there is. | El componente mayor y el menor. Su diferencia indicará cuánto color hay.
+2 `warm` separates orange, which has green, from pure red. The minimum of 0.02 avoids dividing by 0. | `warm` separa el naranja, que tiene verde, del rojo puro. El mínimo de 0.02 evita dividir entre 0.
+# Exclude the face and the smoke | Excluir la cara y el humo
+3 An ellipse around the head: 0 inside and 1 outside. Dividing each axis by its radius converts the ellipse into a circle. | Una elipse alrededor de la cabeza: 0 dentro y 1 fuera. Dividir cada eje entre su radio convierte la elipse en un círculo.
+1 The smoke of the cannon, by its position. | El humo del cañón, por su posición.
+# Separate metal, cape and lamps | Separar metal, capa y lámparas
+1 Metal has almost no color: the difference between components is small. | El metal casi no tiene color: la diferencia entre componentes es pequeña.
+1 The cape is pure red. | La capa es de un rojo puro.
+1 The lamps are orange and light. | Las lámparas son naranjas y claras.
+# Find the joints | Encontrar las juntas
+1 The distance at which the neighbors are read. | La distancia a la que se leen los vecinos.
+2 The sum of the brightness of four neighbors. | La suma del brillo de cuatro vecinos.
+1 A joint is darker than the average of its neighbors. | Una junta es más oscura que la media de sus vecinos.
+1 The very dark areas are also counted as joints. | Las zonas muy oscuras también se cuentan como juntas.
+# Calculate the heat | Calcular el calor
+2 The rhythm and a noise that rises. | El ritmo y un ruido que sube.
+2 The heat of the plates. The cannon, which is on the left, is hotter. | El calor de las placas. El cañón, que está a la izquierda, está más caliente.
+1 The plates get hotter with the rhythm. | Las placas se calientan con el ritmo.
+1 The joints add their own heat, with the `Seams` control. | Las juntas suman su propio calor, con el control `Seams`.
+1 `Intensity` raises or lowers the whole result. | `Intensity` sube o baja todo el resultado.
+# Color the metal | Dar color al metal
+1 The original model with light. | El modelo original con luz.
+1 The heat becomes a color, with some of the texture and the light. | El calor se convierte en color, con algo de la textura y de la luz.
+2 The hot metal replaces the original, and the outline receives a little more light. | El metal caliente sustituye al original, y el contorno recibe un poco más de luz.
+# The cape | La capa
+2 Two noises that rise: one for the lines and another for the areas where they appear. | Dos ruidos que suben: uno para las líneas y otro para las zonas donde aparecen.
+1 Thin threads where the first noise is worth 0.5. | Hilos finos donde el primer ruido vale 0.5.
+2 The sparks, and the strength of everything that happens in the cape. | Las chispas, y la fuerza de todo lo que ocurre en la capa.
+3 Adds the threads, the sparks and a soft red glow. | Suma los hilos, las chispas y un resplandor rojo suave.
+# The lamps | Las lámparas
+1 They beat with the same rhythm. | Laten con el mismo ritmo.
+=== Displace 1
+? Two movements: the cannon swells with the heat and the cape waves. | Dos movimientos: el cañón se hincha con el calor y la capa ondea.
+1 The mask of the cannon, on the left. | La máscara del cañón, a la izquierda.
+1 Each point moves away from the center of the cannon, with the same rhythm as the color. | Cada punto se aleja del centro del cañón, con el mismo ritmo que el color.
+1 The mask of the cape: behind and below. | La máscara de la capa: detrás y abajo.
+2 A wave through the fabric, mainly forwards and backwards. | Una onda por la tela, sobre todo adelante y atrás.
+1 Adds both movements. | Suma los dos movimientos.

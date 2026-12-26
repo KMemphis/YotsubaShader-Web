@@ -1,0 +1,28 @@
+summary: A creature of cursed wood with vines that shine and eyes that open and blink. | Una criatura de madera maldita con enredaderas que brillan y ojos que se abren y parpadean.
+idea: The eyes are not in the model. A grid is projected on the wood, a third of the cells receive an eye and each one blinks at a different moment. | Los ojos no están en el modelo. Se proyecta una cuadrícula sobre la madera, un tercio de las celdas recibe un ojo y cada uno parpadea en un momento distinto.
+=== Surface 1
+# The wood | La madera
+1 The red parts of the texture. | Las partes rojas de la textura.
+1 Violet, almost black wood, with cold highlights. | Madera violeta, casi negra, con brillos fríos.
+# The vines | Las enredaderas
+1 A deformation, so that the vines are irregular. | Una deformación, para que las enredaderas sean irregulares.
+1 The distance to the vine: angle plus height gives a spiral around the body. | La distancia a la enredadera: ángulo más altura da una espiral alrededor del cuerpo.
+1 The width of the vine. | El ancho de la enredadera.
+1 A light that goes up twice per loop. | Una luz que sube dos veces por bucle.
+1 The stem, with a lit line at its center. | El tallo, con una línea encendida en su centro.
+1 Places the vines, with the `Vines` control. | Coloca las enredaderas, con el control `Vines`.
+# Place the eyes | Colocar los ojos
+3 The grid, the position inside the cell and a random number per cell. | La cuadrícula, la posición dentro de la celda y un número aleatorio por celda.
+1 The blink: 1 when open and 0 when closed, at a different moment in each eye. | El parpadeo: 1 abierto y 0 cerrado, en un momento distinto para cada ojo.
+1 The height of the opening. It decreases towards the sides, which gives the shape of an eyelid. | La altura de la apertura. Baja hacia los lados, lo que da la forma de un párpado.
+1 1 inside that opening, only in the chosen cells. | 1 dentro de esa apertura, solo en las celdas elegidas.
+# Draw each eye | Dibujar cada ojo
+2 The iris is a circle and the pupil a narrow vertical slot. | El iris es un círculo y la pupila una ranura vertical estrecha.
+1 Dark green outside and bright inside the iris. | Verde oscuro fuera y brillante dentro del iris.
+1 Places the eye and its glow, with the `Eyes` control. | Coloca el ojo y su resplandor, con el control `Eyes`.
+# The green fire | El fuego verde
+2 The red parts are painted with a noise that rises. | Las partes rojas se pintan con un ruido que sube.
+=== Displace 1
+? Moves the arms slowly. | Mueve los brazos despacio.
+1 1 on the arms: far from the center and not at the feet. | 1 en los brazos: lejos del centro y no en los pies.
+1 They go up and down and forwards and backwards, once per loop. | Van arriba y abajo y adelante y atrás, una vez por bucle.

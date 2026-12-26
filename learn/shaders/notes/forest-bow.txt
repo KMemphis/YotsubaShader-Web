@@ -1,0 +1,32 @@
+summary: A wooden bow through which green light travels from the grip to the tips, with a luminous string. | Un arco de madera por el que viaja luz verde desde la empuñadura hasta las puntas, con una cuerda luminosa.
+idea: The energy comes out of the hand that holds the bow. So everything is measured from the grip, and the wave moves towards the two tips at the same time because the distance is used without sign. | La energía sale de la mano que sujeta el arco. Por eso todo se mide desde la empuñadura, y la onda avanza hacia las dos puntas a la vez porque la distancia se usa sin signo.
+=== StringMask 1
+? Finds the string of the bow by its position. | Encuentra la cuerda del arco por su posición.
+1 The string is slightly tilted: this is its position in X for each height. | La cuerda está un poco inclinada: esta es su posición en X para cada altura.
+1 1 to the right of that line, except at the upper tip. | 1 a la derecha de esa línea, menos en la punta de arriba.
+=== Surface 1
+# The wave from the grip | La onda desde la empuñadura
+1 The vertical distance to the grip. | La distancia vertical a la empuñadura.
+1 A front of light that moves away from the grip twice per loop. The cube leaves a tail behind it. | Un frente de luz que se aleja de la empuñadura dos veces por bucle. El cubo deja una cola detrás.
+1 A pulse that beats twice per loop. | Un pulso que late dos veces por bucle.
+# The wood | La madera
+3 The original wood with light, plus a little green everywhere and more at the outline. | La madera original con luz, más un poco de verde en todas partes y más en el contorno.
+2 A noise that gives different tones to the wave. | Un ruido que da tonos distintos a la onda.
+1 The wood takes that color where the wave passes. | La madera toma ese color donde pasa la onda.
+# Veins of light | Vetas de luz
+2 A noise stretched vertically and shifted by another, similar to the grain of the wood. | Un ruido alargado en vertical y desplazado por otro, con la forma de la veta de la madera.
+1 The lines where the noise is worth 0.5. `Veins` makes them wider. | Las líneas donde el ruido vale 0.5. `Veins` las ensancha.
+2 They always have some light, and much more when the wave passes. | Siempre tienen algo de luz, y mucha más cuando pasa la onda.
+# The leaves | Las hojas
+1 Green above red and blue. | Verde por encima del rojo y del azul.
+3 A lighter color, which changes with the wave and the pulse, on the leaves. | Un color más claro, que cambia con la onda y el pulso, en las hojas.
+# Dust and string | Polvo y cuerda
+3 Points of light that rise: a fine noise of which only the highest values remain. | Puntos de luz que suben: un ruido fino del que solo quedan los valores más altos.
+1 The mask of the string. | La máscara de la cuerda.
+1 A faster pulse, three per loop, that also comes out of the grip. | Un pulso más rápido, tres por bucle, que también sale de la empuñadura.
+3 The string is gold and becomes white when the pulse passes. | La cuerda es dorada y se vuelve blanca cuando pasa el pulso.
+=== Displace 1
+? Moves the leaves, which are on the left side of the model. | Mueve las hojas, que están en el lado izquierdo del modelo.
+1 1 on the left side and 0 from the center. | 1 en el lado izquierdo y 0 desde el centro.
+1 A sine that changes with the height, so the leaves do not all move at the same time. | Un seno que cambia con la altura, para que las hojas no se muevan todas a la vez.
+1 A small movement, mainly forwards and backwards. | Un movimiento pequeño, sobre todo adelante y atrás.

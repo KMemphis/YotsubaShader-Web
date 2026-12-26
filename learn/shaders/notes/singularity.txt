@@ -1,0 +1,32 @@
+summary: An orrery whose globe is a black hole, with its ring of light, its disc and the metal that it illuminates. | Un planetario cuyo globo es un agujero negro, con su anillo de luz, su disco y el metal que ilumina.
+idea: A black hole looks the same from any side: a dark circle with a ring. So it must be drawn facing the camera. For each pixel, the distance at which the view passes from the center is calculated, and all its parts are drawn with it. | Un agujero negro se ve igual desde cualquier lado: un círculo oscuro con un anillo. Por eso se dibuja de cara a la cámara. Para cada píxel se calcula a qué distancia del centro pasa la mirada, y con ella se dibujan todas sus partes.
+=== Surface 1
+# Locate the globe | Situar el globo
+1 The position with respect to the center of the globe. | La posición respecto al centro del globo.
+1 1 inside the globe. | 1 dentro del globo.
+# The distance to the view | La distancia a la mirada
+? It is the most important value of the effect. It says how close to the center the straight line that goes from the camera to this pixel passes. | Es el valor más importante del efecto. Dice a qué distancia del centro pasa la línea recta que va de la cámara a este píxel.
+2 Removes from the position the part that goes in the direction of the view. What remains is perpendicular to it, and its length, divided by the radius, is that distance. | Quita a la posición la parte que va en la dirección de la mirada. Lo que queda es perpendicular a ella, y su longitud, dividida entre el radio, es esa distancia.
+2 The same as horizontal and vertical coordinates on the screen. | Lo mismo como coordenadas horizontal y vertical en la pantalla.
+# The gas that turns | El gas que gira
+1 The angle around the center, in turns. | El ángulo alrededor del centro, en vueltas.
+1 A noise read on a circle, so that there is no cut where the angle starts again. Adding `b * 3` to the angle bends the gas. | Un ruido leído sobre un círculo, para que no haya un corte donde el ángulo vuelve a empezar. Sumar `b * 3` al ángulo curva el gas.
+# The parts of the hole | Las partes del agujero
+1 A very thin ring: the light that turns around the hole. | Un anillo muy fino: la luz que gira alrededor del agujero.
+1 The gas that is seen around it, only outside that ring. | El gas que se ve alrededor, solo por fuera de ese anillo.
+1 The disc seen from the side: a horizontal band, slightly tilted. | El disco visto de lado: una banda horizontal, un poco inclinada.
+1 Lines of matter that move along the disc towards the center. | Líneas de materia que se mueven por el disco hacia el centro.
+1 One side is brighter than the other: the one that moves towards the camera, as in real images. | Un lado brilla más que el otro: el que se acerca a la cámara, que es lo que muestran las imágenes reales.
+2 Adds the gas, the ring and the disc. What receives nothing remains black. | Suma el gas, el anillo y el disco. Lo que no recibe nada queda negro.
+# The illuminated metal | El metal iluminado
+1 The closeness to the globe. | La cercanía al globo.
+1 1 on the faces that look at the globe: only they can receive its light. | 1 en las caras que miran al globo: solo ellas pueden recibir su luz.
+1 Dark metal with reflections. | Metal oscuro con reflejos.
+1 The light that arrives from the hole, with a pulse that turns. | La luz que llega del agujero, con un pulso que gira.
+1 Adds it to the metal, and also to the engravings that are nearby. | La suma al metal, y también a los grabados que están cerca.
+1 The hole in the globe and the metal in the rest. | El agujero en el globo y el metal en el resto.
+=== Displace 1
+? The rings approach the hole slightly and move away again. | Los anillos se acercan un poco al agujero y se vuelven a alejar.
+1 The position with respect to the center. | La posición respecto al centro.
+1 1 on the parts that are near the globe. | 1 en las partes que están cerca del globo.
+1 The minus sign makes the movement go towards the center. | El signo menos hace que el movimiento vaya hacia el centro.

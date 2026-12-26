@@ -13,6 +13,7 @@ export const LANGS = { en: { label: 'English', html: 'en' }, es: { label: 'Espa�
 export const SECTIONS = [
   { id: 'custom-engine', icon: 'cpu' },
   { id: 'engines', icon: 'puzzle' },
+  { id: 'examples', icon: 'image', examples: true },
   { id: 'get-started', icon: 'spark', routes: true },
   { id: 'reference', icon: 'book' },
   { id: 'api', icon: 'code' },
@@ -232,6 +233,7 @@ export const UI = {
     sections: {
       'custom-engine': { title: 'Implement in your own engine', short: 'Custom engine', blurb: 'Embed the compiler and the runtime contract in an engine you control.' },
       engines: { title: 'Use it in existing engines', short: 'Engines', blurb: 'Step-by-step integration for the engines your team already uses.' },
+      examples: { title: 'Shader examples', short: 'Examples', blurb: 'One hundred effects for 3D models, each with a tutorial that explains the shader line by line.' },
       'get-started': { title: 'Get Started', short: 'Get Started', blurb: 'Learn from scratch how to create shaders with Yotsuba Shader.' },
       reference: { title: 'Documentation', short: 'Documentation', blurb: 'Language, attributes, compiler and backends, in detail.' },
       'quick-setup': { title: 'Quick setup', short: 'Quick setup', blurb: 'Install the compiler and compile a test shader.' },
@@ -300,6 +302,7 @@ export const UI = {
     sections: {
       'custom-engine': { title: 'Implementar en tu propio motor', short: 'Motor propio', blurb: 'Integra el compilador y el contrato de ejecución en un motor que controlas.' },
       engines: { title: 'Usar en engines existentes', short: 'Engines', blurb: 'Integración paso a paso para los engines que tu equipo ya usa.' },
+      examples: { title: 'Ejemplos de shaders', short: 'Ejemplos', blurb: 'Cien efectos para modelos 3D, cada uno con un tutorial que explica el shader línea por línea.' },
       'get-started': { title: 'Get Started', short: 'Get Started', blurb: 'Aprende desde cero a crear shaders con Yotsuba Shader.' },
       reference: { title: 'Documentación', short: 'Documentación', blurb: 'Lenguaje, atributos, compilador y backends, en detalle.' },
       'quick-setup': { title: 'Configuración rápida', short: 'Configuración rápida', blurb: 'Instala el compilador y compila un shader de prueba.' },

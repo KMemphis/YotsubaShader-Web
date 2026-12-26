@@ -1,0 +1,27 @@
+summary: A black tiger whose stripes are open to a fire inside, with a solar corona around it. | Un tigre negro cuyas rayas dejan ver un fuego interior, con una corona solar a su alrededor.
+idea: In an eclipse the center is black and the light is at the edge. That is applied to the tiger: the body becomes almost black, and the light is only in the stripes and in the outline. | En un eclipse el centro es negro y la luz está en el borde. Eso se aplica al tigre: el cuerpo pasa a ser casi negro, y la luz solo está en las rayas y en el contorno.
+idea: The stripes already exist in the texture: they are its dark areas. By averaging the texture with different distances, a sharp mask for the fire and a blurred one for its glow are obtained. | Las rayas ya existen en la textura: son sus zonas oscuras. Al promediar la textura con distancias distintas se obtiene una máscara nítida para el fuego y otra difuminada para su resplandor.
+=== Stripe 1
+? The average brightness around a point of the texture. | El brillo medio alrededor de un punto de la textura.
+1 Adds four samples at the distance `r`. | Suma cuatro muestras a la distancia `r`.
+1 Divides by four. | Divide entre cuatro.
+=== Surface 1
+# Find the stripes | Encontrar las rayas
+1 1 in the dark areas. `min` between the pixel and the average keeps the thinnest stripes. | 1 en las zonas oscuras. `min` entre el píxel y la media conserva las rayas más finas.
+1 The same mask with a larger average: it extends beyond the stripe. | La misma máscara con una media más grande: se extiende más allá de la raya.
+# The black fur | El pelaje negro
+2 A fine relief over the surface and the direction of the reflection on it. | Un relieve fino sobre la superficie y la dirección del reflejo en él.
+1 The light areas of the texture. They will have more highlights. | Las zonas claras de la textura. Tendrán más brillo.
+1 An almost black color, with a weak reflection and a stronger highlight on the light fur. | Un color casi negro, con un reflejo débil y un brillo más fuerte en el pelo claro.
+# The fire of the stripes | El fuego de las rayas
+2 A noise that rises shifts a second one, which gives curved tongues of fire. | Un ruido que sube desplaza a otro, lo que da lenguas de fuego curvas.
+1 A wave that goes from the tail to the head, twice per loop. | Una onda que va de la cola a la cabeza, dos veces por bucle.
+1 The temperature: a base value, the noise, the wave and the `Heat` control. | La temperatura: un valor base, el ruido, la onda y el control `Heat`.
+1 The color for that temperature. | El color de esa temperatura.
+# The corona | La corona
+1 Tongues of light that rise, used to divide the outline. | Lenguas de luz que suben, usadas para dividir el contorno.
+1 Adds the glow around the stripes and the light of the outline. | Suma el resplandor alrededor de las rayas y la luz del contorno.
+1 The fire replaces the fur in the stripes. | El fuego sustituye al pelaje en las rayas.
+=== Displace 1
+? A breathing movement that goes through the body. | Un movimiento de respiración que recorre el cuerpo.
+1 A wave along the body moves the surface between −0.002 and 0.01. | Una onda a lo largo del cuerpo mueve la superficie entre −0.002 y 0.01.

@@ -1,0 +1,24 @@
+summary: A metal bow with charge windows that light up in order and a string made of electricity. | Un arco de metal con ventanas de carga que se encienden en orden y una cuerda hecha de electricidad.
+idea: The bow must look charged. That is shown with a row of small windows that light up from the tips to the center, where the arrow would be. | El arco tiene que parecer cargado. Eso se muestra con una fila de ventanas pequeñas que se encienden de las puntas al centro, donde iría la flecha.
+=== Surface 1
+# The metal | El metal
+1 The distance to the center of the bow. With `abs`, both halves are the same. | La distancia al centro del arco. Con `abs`, las dos mitades son iguales.
+1 Dark metal with strong reflections. | Metal oscuro con reflejos marcados.
+# The charge windows | Las ventanas de carga
+1 Divides each half into sections and gives the number of the section. | Divide cada mitad en tramos y da el número del tramo.
+1 The distance to the center of the section. | La distancia al centro del tramo.
+1 The window: the center of the section, only in the areas that a noise allows. | La ventana: el centro del tramo, solo en las zonas que permite un ruido.
+1 The moment when each window is lit. Adding the number of the section gives each one a different start. | El momento en que se enciende cada ventana. Sumar el número del tramo da a cada una un inicio distinto.
+1 The windows always have a minimum light, and they turn white at the maximum. `Charge` sets the strength. | Las ventanas tienen siempre una luz mínima, y se vuelven blancas en el máximo. `Charge` indica la fuerza.
+# The lightning | Los relámpagos
+1 The distance to the bolt. | La distancia al relámpago.
+1 A thin center and a weak glow, with the `Bolts` control. | Un centro fino y un resplandor débil, con el control `Bolts`.
+# The string | La cuerda
+1 The string of the model, located by its position: a thin line, slightly tilted. | La cuerda del modelo, localizada por su posición: una línea fina, un poco inclinada.
+1 A random brightness per section, which changes 18 times per loop. | Un brillo aleatorio por tramo, que cambia 18 veces por bucle.
+1 The string is painted almost white. | La cuerda se pinta casi blanca.
+=== Displace 1
+? Breaks the string into a zigzag. | Rompe la cuerda en zigzag.
+1 The same string, with the ends fixed: the movement decreases towards the tips. | La misma cuerda, con los extremos fijos: el movimiento baja hacia las puntas.
+1 A noise along the string, which jumps to another shape 14 times per loop. | Un ruido a lo largo de la cuerda, que salta a otra forma 14 veces por bucle.
+1 Moves only the string, sideways and in depth. | Mueve solo la cuerda, hacia los lados y en profundidad.

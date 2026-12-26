@@ -1,0 +1,24 @@
+summary: A black lacquered car with painted flames that move, hot joints and incandescent brakes. | Un coche de laca negra con llamas pintadas que se mueven, juntas calientes y frenos incandescentes.
+idea: The painted flames of this type of car start at the front and end in points towards the back. That is obtained with a noise stretched along the car to which the distance to the front is subtracted: the farther back, the harder it is for there to be flame. | Las llamas pintadas de este tipo de coches empiezan delante y terminan en punta hacia atrás. Eso se obtiene con un ruido alargado a lo largo del coche al que se le resta la distancia al frente: cuanto más atrás, más difícil es que haya llama.
+=== Surface 1
+# The black lacquer | La laca negra
+1 Almost black, with white highlights and a little red in the reflection. | Casi negro, con brillos blancos y un poco de rojo en el reflejo.
+# The shape of the flames | La forma de las llamas
+1 The distance to the front of the car. | La distancia al frente del coche.
+2 Two noises stretched along the car. The first moves and the second is still; the mixture changes without losing its shape. | Dos ruidos alargados a lo largo del coche. El primero se mueve y el segundo está quieto; la mezcla cambia sin perder su forma.
+1 A small undulation. | Una ondulación pequeña.
+1 The sum: noise, plus undulation, minus the distance to the front. `Flames` makes them longer. | La suma: el ruido, más la ondulación, menos la distancia al frente. `Flames` las alarga.
+2 The interior of the flame, and a line along its edge like the one painted by hand on these cars. | El interior de la llama, y una línea por su borde, que en estos coches se pinta a mano.
+2 The color goes from orange at the edge to yellow inside, and the flame replaces the lacquer. | El color va de naranja en el borde a amarillo dentro, y la llama sustituye a la laca.
+# Hot joints and brakes | Juntas y frenos calientes
+2 The joints of the bodywork give light where a noise is high. | Las juntas de la carrocería dan luz donde un ruido es alto.
+3 The distance to the center of the front wheel and of the rear one. The smaller one is used. | La distancia al centro de la rueda delantera y de la trasera. Se usa la menor.
+1 The disc of the wheel, only on the sides of the car. | El disco de la rueda, solo en los lados del coche.
+1 The heat: high in the center, plus a ring near the edge. | El calor: alto en el centro, más un anillo cerca del borde.
+1 Adds the light of the brakes. | Suma la luz de los frenos.
+# Light from below | Luz desde abajo
+1 The lower part of the car. | La parte baja del coche.
+1 It receives light from the ground, and the outline is also lit. | Recibe luz desde el suelo, y también se ilumina el contorno.
+=== Displace 1
+? The vibration of the engine. | La vibración del motor.
+1 A fast sine, six times per loop, that moves the bodywork 0.002. The wheels stay still. | Un seno rápido, seis veces por bucle, que mueve la carrocería 0.002. Las ruedas se quedan quietas.

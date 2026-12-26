@@ -1,0 +1,26 @@
+summary: A pilot covered from below by a black liquid in which magenta flowers open. | Una piloto cubierta desde abajo por un líquido negro en el que se abren flores magenta.
+idea: The liquid has a level, which is a height. Everything below it is liquid and everything above it is the original clothing. If the level is altered with noise and with time, the edge moves irregularly. | El líquido tiene un nivel, que es una altura. Todo lo que está por debajo es líquido y todo lo que está por encima es la ropa original. Si el nivel se altera con ruido y con el tiempo, el borde se mueve de forma irregular.
+=== Surface 1
+# The level of the liquid | El nivel del líquido
+1 The reflection on a surface with a liquid relief. | El reflejo en una superficie con relieve de líquido.
+1 A large noise that rises. | Un ruido grande que sube.
+1 The level: the `Tide` control, a slow rise and fall, and the noise. | El nivel: el control `Tide`, una subida y bajada lenta, y el ruido.
+1 The distance to the level. It is positive below it. | La distancia al nivel. Es positiva por debajo.
+2 `dark` is 1 where there is liquid, and `lip` is the light of the edge. | `dark` vale 1 donde hay líquido, y `lip` es la luz del borde.
+# Clothing and liquid | Ropa y líquido
+1 The original clothing with a slight light in its seams. | La ropa original con un poco de luz en las costuras.
+1 The liquid: almost black, with a colored reflection and strong highlights. | El líquido: casi negro, con un reflejo de color y brillos marcados.
+# The flowers | Las flores
+1 Irregular cells to place the flowers. | Celdas irregulares para colocar las flores.
+1 Each one opens and closes at its own moment. | Cada una se abre y se cierra en su momento.
+1 Rings around the center. Adding the distance to the border of the cell bends them, and they look like petals. | Anillos alrededor del centro. Sumar la distancia al borde de la celda los dobla y les da forma de pétalos.
+1 The size of the flower, and 45% of the cells without one. | El tamaño de la flor, y un 45 % de las celdas sin ninguna.
+1 Adds the petals and a lighter line on their edge. | Suma los pétalos y una línea más clara en su borde.
+# Join everything | Unirlo todo
+1 The liquid covers the clothing but not the skin, and its edge has a wide light and a thin line. | El líquido cubre la ropa pero no la piel, y su borde tiene una luz ancha y una línea fina.
+1 Light at the outline, weaker on the skin. | Luz en el contorno, más débil en la piel.
+=== Displace 1
+? Gives volume to the liquid in the lower part. | Da volumen al líquido en la parte baja.
+1 A noise that rises. | Un ruido que sube.
+1 1 below and 0 from the waist up. | 1 abajo y 0 desde la cintura hacia arriba.
+1 The squared noise leaves rounded lumps. | El ruido al cuadrado deja bultos redondeados.

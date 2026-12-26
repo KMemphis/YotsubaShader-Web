@@ -1,0 +1,24 @@
+summary: A forest at night with luminous threads in the bark, mushrooms that give light and pale spirits. | Un bosque de noche con hilos luminosos en la corteza, setas que dan luz y espíritus pálidos.
+idea: The mycelium is the network of threads of a fungus. It is drawn with the lines where a noise is worth 0.5, and a light travels along them so that the network looks alive. | El micelio es la red de hilos de un hongo. Se dibuja con las líneas donde un ruido vale 0.5, y una luz viaja por ellas para que la red parezca viva.
+=== Surface 1
+# Separate the parts by color | Separar las partes por su color
+1 The orange parts, which will be the mushrooms. | Las partes naranjas, que serán las setas.
+1 The leaves: green above red and blue. | Las hojas: verde por encima del rojo y del azul.
+1 The spirits: light and without a warm hue. | Los espíritus: claros y sin tono cálido.
+1 A pulse that rises twice per loop. | Un pulso que sube dos veces por bucle.
+# The bark and its threads | La corteza y sus hilos
+1 Dark violet wood with a slight turquoise shine. | Madera violeta oscura con un leve brillo turquesa.
+1 The distance to the thread: a noise stretched vertically compared with 0.5. | La distancia al hilo: un ruido alargado en vertical comparado con 0.5.
+1 A light that rises. Adding the distance to the thread makes its front curve. | Una luz que sube. Sumar la distancia al hilo hace que su frente se curve.
+1 The threads, violet when they are at rest and turquoise when the light passes. | Los hilos, violetas en reposo y turquesa cuando pasa la luz.
+# The mushrooms | Las setas
+1 Small round dots on the cap, at the center of irregular cells. | Puntos redondos pequeños en el sombrero, en el centro de celdas irregulares.
+1 The cap shines with the pulse, with the dots and a polished highlight. | El sombrero brilla con el pulso, con los puntos y un brillo de superficie pulida.
+1 Places the mushrooms, with the `Glow` control. | Coloca las setas, con el control `Glow`.
+# Leaves and spirits | Hojas y espíritus
+1 The leaves, with a little of the pulse. | Las hojas, con un poco del pulso.
+2 The spirits, very light and with little shadow. | Los espíritus, muy claros y con poca sombra.
+=== Displace 1
+? Moves the crown of the tree and makes everything swell slightly. | Mueve la copa del árbol y hace que todo se hinche un poco.
+1 0 below and 1 at the top. | 0 abajo y 1 arriba.
+1 The first part moves the crown sideways. The second follows the same pulse as the light. | La primera parte mueve la copa hacia los lados. La segunda sigue el mismo pulso que la luz.

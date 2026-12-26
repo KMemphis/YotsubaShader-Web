@@ -1,0 +1,40 @@
+summary: A jade dress with liquid gold filigree and waves of light, without changing the skin. | Un vestido de jade con filigrana de oro líquido y ondas de luz, sin cambiar la piel.
+idea: The most delicate part is to leave the skin intact. Its color is very similar to that of some fabrics, so the color is not enough: the function also uses the areas of the body where there can be skin. | La parte más delicada es no tocar la piel. Su color se parece mucho al de algunas telas, así que el color no basta: la función usa además las zonas del cuerpo donde puede haber piel.
+idea: Jade is a slightly transparent stone. It is drawn with greens that vary slowly, light at the outline and small, very white highlights. | El jade es una piedra algo transparente. Se dibuja con verdes que varían despacio, luz en el contorno y brillos pequeños y muy blancos.
+=== SkinMask 1
+? 1 on the skin and 0 on the clothing. | 1 en la piel y 0 en la ropa.
+# Recognize the color | Reconocer el color
+3 Green and blue divided by red. These proportions hardly change between light and shadow, unlike the color itself. | El verde y el azul divididos entre el rojo. Estas proporciones casi no cambian entre la luz y la sombra, a diferencia del propio color.
+1 The proportions of the skin: each pair of `smoothstep` accepts only one range. They are multiplied because all must be met. | Las proporciones de la piel: cada pareja de `smoothstep` acepta solo un rango. Se multiplican porque se tienen que cumplir todas.
+# Limit it to the possible areas | Limitarlo a las zonas posibles
+1 The head: a range of heights and near the vertical axis. | La cabeza: un rango de alturas y cerca del eje vertical.
+1 The hands when they are raised: far from the axis. | Las manos cuando están levantadas: lejos del eje.
+1 The hands when they rest on the lap. | Las manos cuando descansan en el regazo.
+# Make sure of the face | Asegurar la cara
+1 The face uses a wider range of colors, because the makeup changes its tone. | La cara usa un rango de colores más amplio, porque el maquillaje cambia su tono.
+1 It is skin if the color matches in one of the areas, or if it is the face. | Es piel si el color coincide en alguna de las zonas, o si es la cara.
+=== Surface 1
+# Keep the natural version | Guardar la versión natural
+2 The original character with light. It will be used for the skin. | El personaje original con luz. Se usará en la piel.
+1 The skin mask. | La máscara de piel.
+# Prepare the light | Preparar la luz
+1 How light the texture is. | Lo clara que es la textura.
+3 The highlight. `halfway` is the direction between the view and the light: where the normal matches it, the light bounces towards the camera. The exponent 40 makes it small. | El brillo. `halfway` es la dirección que queda entre la mirada y la luz: donde la normal coincide con ella, la luz rebota hacia la cámara. El exponente 40 lo hace pequeño.
+# The jade | El jade
+2 The depth of the color: the texture plus a slow noise. | La profundidad del color: la textura más un ruido lento.
+2 Three greens, from dark to light. | Tres verdes, del oscuro al claro.
+2 The light, the lit outline and the white highlights. | La luz, el contorno iluminado y los brillos blancos.
+# The filigree | La filigrana
+1 The gold that the texture already had: warm and light areas. | El oro que ya tenía la textura: zonas cálidas y claras.
+2 A noise displaced by another, which gives curved lines. | Un ruido desplazado por otro, que da líneas curvas.
+2 The lines where that noise is worth 0.5. `Filigree` sets the thickness, and `step` removes them if it is 0. | Las líneas donde ese ruido vale 0.5. `Filigree` indica el grosor, y `step` las quita si vale 0.
+1 Both golds together. | Los dos oros juntos.
+# The liquid gold | El oro líquido
+1 A noise that goes down: the movement inside the metal. | Un ruido que baja: el movimiento dentro del metal.
+3 Three tones of gold mixed with that noise, with light and highlights. | Tres tonos de oro mezclados con ese ruido, con luz y brillos.
+1 The gold replaces the jade on the lines. | El oro sustituye al jade en las líneas.
+# The waves of light | Las ondas de luz
+2 Bands that go down twice per loop, with an irregular edge. | Franjas que bajan dos veces por bucle, con un borde irregular.
+2 Their color is lighter on the gold, where they also have more strength. | Su color es más claro sobre el oro, donde también tienen más fuerza.
+# Respect the skin | Respetar la piel
+1 The dress is applied where there is no skin. | El vestido se aplica donde no hay piel.

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc } from './highlight.mjs';
 import { speakable } from './tts.mjs';
+import { MEDIA } from './shader-pages.mjs';
 import { SITE, LANGS, SECTIONS, ENGINES, ROUTES, SOURCE_LANGUAGES, UI } from '../site.config.mjs';
 
 /** Cloudflare Web Analytics (cookieless). Not emitted by the local dev server (`--serve`). */
@@ -29,6 +30,7 @@ const ICONS = {
   right: '<path d="M9 5l7 7-7 7"/>',
   dots: '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/>',
   plug: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
 };
 export const icon = (n, cls = '') =>
@@ -53,7 +55,7 @@ function shell({ lang, title, description, path, alt, body, bodyClass = '', sect
     .map((l) => `<a href="${alt?.[l] ?? url(l)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${LANGS[l].label}</a>`)
     .join('');
   return `<!doctype html>
-<html lang="${LANGS[lang].html}" data-lang="${lang}">
+<html lang="${LANGS[lang].html}" data-lang="${lang}" data-code="glsl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -63,9 +65,10 @@ function shell({ lang, title, description, path, alt, body, bodyClass = '', sect
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canon}">${alternates}`}
 <meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description || t.metaDescription)}"><meta property="og:type" content="website"><meta property="og:image" content="${SITE.url}/img/logo.png">
 <link rel="icon" href="/img/favicon.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<script>try{var th=localStorage.getItem('ys-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
+<script>try{var th=localStorage.getItem('ys-theme');if(th)document.documentElement.dataset.theme=th;var cs=localStorage.getItem('ys-style');if(cs)document.documentElement.dataset.code=cs}catch(e){}</script>
 <link rel="stylesheet" href="/css/learn.css">
 ${bodyClass === 'home' ? '<link rel="stylesheet" href="/css/banner.css">' : ''}
+${section === 'examples' ? '<link rel="stylesheet" href="/css/examples.css">' : ''}
 ${stage ? '<link rel="stylesheet" href="/css/stage.css">' : ''}
 ${ANALYTICS}
 </head>
@@ -98,6 +101,7 @@ ${body}
 <script>window.LEARN=${JSON.stringify({ lang, routes: routeAlt, ui: { copy: t.copy, copied: t.copied, noResults: t.noResults, progress: t.progress, routeNotice: t.routeNotice('{name}'), listen: t.listen, pause: t.listenPause, resume: t.listenResume, loading: t.listenLoading, error: t.listenError } })}</script>
 <script src="/js/learn.js" defer></script>
 ${bodyClass === 'home' ? '<script src="/js/banner.js" defer></script>' : ''}
+${section === 'examples' ? '<script src="/js/examples.js" defer></script>' : ''}
 ${stage ? '<script src="/js/stage.js" defer></script>' : ''}
 
 </body></html>`;
@@ -161,6 +165,7 @@ export function homePage({ lang, sections, alt }) {
       <h2>${copy.title}</h2>
       <p>${copy.blurb}</p>
       ${engines}
+      ${s.examples ? `<div class="tile-thumbs" aria-hidden="true">${['geode-ancient', 'dawn-valkyrie', 'cosmic-sphere', 'abyssal-kraken', 'phoenix-fan', 'galaxy-fox'].map((n) => `<img src="${MEDIA}/${n}.webp" alt="" width="600" height="800" loading="lazy">`).join('')}</div>` : ''}
       <div class="tile-foot"><span class="meta">${t.chapters(info.count)} · ${t.minutes(info.minutes)}</span><span class="open">${t.open}${icon('chevron')}</span></div>
     </article>`;
   }).join('');
@@ -206,7 +211,7 @@ export function chapterPage({ lang, section, pages, page, index, alt, speech, ro
       ${page.status === 'planned' ? `<aside class="callout planned" role="note"><div class="callout-title">${t.planned}</div><p>${t.planNote}</p></aside>` : ''}
       ${page.html}`;
   // every spoken word gets its own <span> so the player can light it up; speech.audioFor() says if matching audio exists
-  const spoken = speakable(rawArticle);
+  const spoken = speech ? speakable(rawArticle) : { html: rawArticle, blocks: [] };
   const audioSrc = speech ? speech.audioFor(spoken.blocks) : null;
   const listenBtn = audioSrc
     ? `<button class="listen" id="listen" type="button" data-src="${audioSrc}" aria-pressed="false" title="${t.listenTitle}">${icon('play', 'i-play')}${icon('pause', 'i-pause')}<span>${t.listen}</span></button>`

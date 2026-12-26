@@ -1,0 +1,23 @@
+summary: A steel fan whose blades discharge lightning from the handle to the edge. | Un abanico de acero cuyas varillas descargan relámpagos del mango al borde.
+idea: Here the lightning is not random: each bolt follows a rib of the fan. The ribs are divisions of the angle, and the zigzag is a deformation of that angle. | Aquí los relámpagos no caen en cualquier sitio: cada uno sigue una varilla del abanico. Las varillas son divisiones del ángulo, y el zigzag es una deformación de ese ángulo.
+=== Surface 1
+# Measure and base | Medir y base
+2 The position with respect to the pivot, and the distance from 0 to 1. | La posición respecto al eje, y la distancia de 0 a 1.
+1 Dark violet steel with strong highlights. | Acero violeta oscuro con brillos marcados.
+# A bolt per rib | Un relámpago por varilla
+1 The number of the discharge: 9 per loop. | El número de la descarga: 9 por bucle.
+1 The number of the rib, dividing the angle. | El número de la varilla, dividiendo el ángulo.
+1 The zigzag: a large deformation and a small one, different for each rib and discharge. | El zigzag: una deformación grande y otra pequeña, distintas para cada varilla y descarga.
+1 The distance to the center of the rib, with the zigzag added. | La distancia al centro de la varilla, con el zigzag sumado.
+1 Which ribs discharge this time. `Bolts` increases their number. | Qué varillas descargan esta vez. `Bolts` aumenta su número.
+1 The bolt grows from the handle to the edge during the discharge. | El relámpago crece del mango al borde durante la descarga.
+1 Thin center and glow, only on the active ribs and outside the handle. | Centro fino y resplandor, solo en las varillas activas y fuera del mango.
+1 A second, weaker set of bolts over the whole surface. | Un segundo conjunto de relámpagos, más débil, por toda la superficie.
+# The engravings | Los grabados
+1 Waves of light that move towards the edge three times per loop, with the `Charge` control. | Ondas de luz que van hacia el borde tres veces por bucle, con el control `Charge`.
+1 Lights the engravings and adds the weak bolts. | Enciende los grabados y suma los relámpagos débiles.
+1 Adds the main bolts, white at the center, and the outline. | Suma los relámpagos principales, blancos en el centro, y el contorno.
+=== Displace 1
+? The fan vibrates. | El abanico vibra.
+1 The distance to the pivot. | La distancia al eje.
+1 A small, fast wave: 4 times per loop, stronger at the edge. | Una onda pequeña y rápida: 4 veces por bucle, más fuerte en el borde.

@@ -1,0 +1,29 @@
+summary: A guardian in midnight armor with a starry cape and a shield of hexagons. | Un guardián con armadura de medianoche, capa estrellada y un escudo de hexágonos.
+idea: The shield is a separate layer around the body. That way the armor can be solid and the shield transparent, and each one is adjusted without touching the other. | El escudo es una capa aparte alrededor del cuerpo. Así la armadura puede ser sólida y el escudo transparente, y cada uno se ajusta sin tocar el otro.
+=== Surface 1
+# Separate the materials | Separar los materiales
+3 The plume, the cape and the skin, by position and by color. | El penacho, la capa y la piel, por su posición y por su color.
+# Armor and cape | Armadura y capa
+1 Dark metal with strong highlights. | Metal oscuro con brillos marcados.
+1 A slow noise: the nebula of the cape. | Un ruido lento: la nebulosa de la capa.
+1 The nebula, with stars on top. | La nebulosa, con estrellas encima.
+1 The cape replaces the metal where it corresponds. | La capa sustituye al metal donde corresponde.
+# The wave of energy | La onda de energía
+1 The edges of the armor, without the skin. | Los bordes de la armadura, sin la piel.
+1 A narrow wave that moves away from the shoulder twice per loop. | Una onda estrecha que se aleja del hombro dos veces por bucle.
+1 The edges light up with the wave, and the surface a little. The controls are `Trim` and `Energy`. | Los bordes se encienden con la onda, y la superficie un poco. Los controles son `Trim` y `Energy`.
+# Skin and lights | Piel y luces
+2 The skin with a violet tone, which also receives the wave. | La piel con un tono violeta, que también recibe la onda.
+2 The plume and the orange parts are lit. | El penacho y las partes naranjas quedan encendidos.
+=== Surface 2
+# The hexagons of the shield | Los hexágonos del escudo
+1 The hexagonal cell: distance to the edge and number of the cell. | La celda hexagonal: la distancia al borde y el número de la celda.
+1 The lines of the grid. | Las líneas de la cuadrícula.
+2 A random number per hexagon, and the moment when it lights up. | Un número aleatorio por hexágono, y el momento en que se enciende.
+1 A wave that rises once per loop. | Una onda que sube una vez por bucle.
+# How much is seen | Cuánto se ve
+1 The sum of the outline, the lines and the lit hexagons. The center is almost transparent, so that the character can be seen. | La suma del contorno, las líneas y los hexágonos encendidos. El centro es casi transparente, para que se vea el personaje.
+2 That sum chooses the color and is also the opacity. | Esa suma elige el color y es también la opacidad.
+=== Displace 2
+? Separates the shield from the body. | Separa el escudo del cuerpo.
+1 0.05 outwards, with a slight wave. | 0.05 hacia fuera, con una onda leve.

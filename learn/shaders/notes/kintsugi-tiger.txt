@@ -1,0 +1,23 @@
+summary: A porcelain tiger, white and blue, with its cracks repaired with gold. | Un tigre de porcelana blanca y azul, con las grietas reparadas con oro.
+idea: Kintsugi is the technique of repairing ceramics by joining the pieces with gold. So two materials are needed, porcelain and gold, and an irregular network that indicates where each one goes. | El kintsugi es la técnica de reparar cerámica uniendo los trozos con oro. Hacen falta por tanto dos materiales, porcelana y oro, y una red irregular que indique dónde va cada uno.
+=== Surface 1
+# The broken pieces | Los trozos rotos
+1 Three noises displace the position, so that the borders between cells are not straight. | Tres ruidos desplazan la posición, para que los bordes entre celdas no sean rectos.
+1 The irregular cells: each one is a piece of porcelain. | Las celdas irregulares: cada una es un trozo de porcelana.
+1 The thickness of the seam, with the `Seams` control. It is thinner on the face so as not to cover it. | El grosor de la unión, con el control `Seams`. Es más fina en la cara para no taparla.
+1 1 in the seams. | 1 en las uniones.
+# The porcelain | La porcelana
+1 The reflection with the original normal, because porcelain is smooth. | El reflejo con la normal original, porque la porcelana es lisa.
+1 The stripes of the tiger, with an edge that is a little irregular, like that of a brush. | Las rayas del tigre, con un borde un poco irregular, el que deja un pincel.
+1 White on the light areas and blue on the stripes. | Blanco en las zonas claras y azul en las rayas.
+1 The glaze: the painted color, with bluish-white highlights and a light at the outline. | El esmalte: el color pintado, con brillos de un blanco azulado y una luz en el contorno.
+# The gold | El oro
+2 The gold does have relief, and with it another reflection is calculated. | El oro sí tiene relieve, y con él se calcula otro reflejo.
+1 A light that goes through the seams once per loop. | Una luz que recorre las uniones una vez por bucle.
+1 The gold with its reflection and that light. | El oro con su reflejo y esa luz.
+# Join both | Unir los dos
+1 A shadow next to the seam, so that the gold seems to stand out. | Una sombra junto a la unión, para que el oro parezca sobresalir.
+1 The gold in the seams, and a little of its light on the porcelain. | El oro en las uniones, y un poco de su luz sobre la porcelana.
+=== Displace 1
+? A slow breathing movement. | Un movimiento lento de respiración.
+1 A wave along the body, of 0.004. | Una onda a lo largo del cuerpo, de 0.004.

@@ -1,0 +1,23 @@
+summary: A fan made of peacock feathers, each one with its colored eye. | Un abanico hecho de plumas de pavo real, cada una con su ojo de colores.
+idea: The feathers are placed in curved rows around the pivot. The farther the row, the more feathers fit, so the number of feathers increases with the row. | Las plumas se colocan en filas curvas alrededor del eje. Cuanto más lejos está la fila, más plumas caben, así que el número de plumas aumenta con la fila.
+idea: The eye of the feather is made of ovals inside one another. A single distance is enough, and four thresholds on it. | El ojo de la pluma son óvalos, unos dentro de otros. Basta una sola distancia y cuatro umbrales sobre ella.
+=== Surface 1
+# Measure from the pivot | Medir desde el eje
+2 The position with respect to the pivot and the distance along the ribs. | La posición respecto al eje y la distancia a lo largo de las varillas.
+# Place the feathers | Colocar las plumas
+2 The number of the row and the position inside it, with 0 at the center. | El número de la fila y la posición dentro de ella, con 0 en el centro.
+1 How many feathers there are in this row. | Cuántas plumas hay en esta fila.
+1 The horizontal position inside the feather. `row * 0.5` shifts each row by half a feather. | La posición horizontal dentro de la pluma. `row * 0.5` desplaza cada fila media pluma.
+1 Converts that position into a real width, because an angle covers more space the farther it is. | Convierte esa posición en un ancho real, porque un ángulo ocupa más espacio cuanto más lejos está.
+1 The distance to the center of the eye. The two factors make it oval. | La distancia al centro del ojo. Los dos factores lo hacen ovalado.
+1 A light that goes through the fan in a spiral. | Una luz que recorre el abanico en espiral.
+# The barbs | Las barbas
+1 Thin lines that come out of the center of the feather at an angle. | Líneas finas que salen en diagonal del centro de la pluma.
+1 The reflection with the normal curved in each feather, which gives volume to all of them. | El reflejo con la normal curvada en cada pluma, lo que les da volumen a todas.
+2 The color between blue and green, which changes with the light, the barbs and the reflection. | El color entre azul y verde, que cambia con la luz, las barbas y el reflejo.
+# The eye | El ojo
+4 Four ovals, from the largest to the smallest. | Cuatro óvalos, del más grande al más pequeño.
+4 They are painted from the outside to the inside: gold, turquoise, dark blue and a bright center. | Se pintan de fuera hacia dentro: dorado, turquesa, azul oscuro y un centro brillante.
+1 Places the eye on the feather, with the `Eyes` control. | Coloca el ojo sobre la pluma, con el control `Eyes`.
+# Engravings and outline | Grabados y contorno
+1 A little gold on the lines of the texture and light at the outline. | Un poco de oro en las líneas de la textura y luz en el contorno.

@@ -1,0 +1,19 @@
+summary: A titan of black volcanic glass, with cut faces and veins of gold that beat. | Un titán de vidrio volcánico negro, con caras talladas y vetas de oro que laten.
+idea: Obsidian breaks into smooth faces with very sharp edges. Each Voronoi cell receives its own inclination, and its border, which is where two faces meet, is filled with gold. | La obsidiana se rompe en caras lisas con bordes muy afilados. Cada celda de Voronoi recibe su propia inclinación, y su borde, que es donde se unen dos caras, se rellena de oro.
+=== Surface 1
+# The cut faces | Las caras talladas
+2 Irregular cells, with the position altered by noise. | Celdas irregulares, con la posición alterada por ruido.
+1 The normal combines the relief of the texture and the inclination of the cell. | La normal combina el relieve de la textura y la inclinación de la celda.
+1 Almost black, with a bluish reflection and very strong highlights: the characteristics of glass. | Casi negro, con un reflejo azulado y brillos muy marcados: las características del vidrio.
+# The gold veins | Las vetas de oro
+1 The border between two cells. `Veins` widens it. | El borde entre dos celdas. `Veins` lo ensancha.
+1 A beat that starts in the chest and moves away twice per loop. | Un latido que empieza en el pecho y se aleja dos veces por bucle.
+1 A fine noise that goes down: the liquid gold. | Un ruido fino que baja: el oro líquido.
+1 The gold with that noise, the reflection and the beat. | El oro con ese ruido, el reflejo y el latido.
+1 The gold in the veins, and a little of its light on the glass. | El oro en las vetas, y un poco de su luz sobre el vidrio.
+# The parts with fire | Las partes con fuego
+3 The orange areas of the texture are painted with molten gold. | Las zonas naranjas de la textura se pintan con oro fundido.
+=== Displace 1
+? The chest swells with the beat. | El pecho se hincha con el latido.
+1 A pulse with two cycles per loop. | Un pulso con dos ciclos por bucle.
+1 A push of 0.01 that decreases with the distance to the chest. | Un empuje de 0.01 que baja con la distancia al pecho.

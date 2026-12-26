@@ -1,0 +1,27 @@
+summary: A tiger that is being covered from below by dark ice crystals. | Un tigre al que cubren desde abajo unos cristales de hielo oscuro.
+idea: There is a front that separates the ice from the fur. As the shape and the color must agree, that front is a function that both stages call. | Hay un frente que separa el hielo del pelaje. Como la forma y el color tienen que coincidir, ese frente es una función a la que llaman las dos etapas.
+=== Front 1
+? 1 where there is already ice and 0 where the fur remains. | 1 donde ya hay hielo y 0 donde queda pelaje.
+1 A slow movement of the front, up and down. | Un movimiento lento del frente, arriba y abajo.
+1 Compares the height of the point with the height of the front. `Growth` raises it, the noise makes it irregular and the subtraction with Z delays it on the head, so that the face is seen. | Compara la altura del punto con la del frente. `Growth` lo sube, el ruido lo hace irregular y la resta con Z lo retrasa en la cabeza, para que se vea la cara.
+=== Surface 1
+# Prepare the masks | Preparar las máscaras
+1 The stripes: the dark areas of the texture. | Las rayas: las zonas oscuras de la textura.
+1 Irregular cells, long in height: the crystals. | Celdas irregulares, largas en altura: los cristales.
+1 Where there is ice. | Dónde hay hielo.
+# The dark crystal | El cristal oscuro
+1 The reflection with the inclination of each crystal. | El reflejo con la inclinación de cada cristal.
+1 A pattern calculated below the surface. | Un dibujo calculado por debajo de la superficie.
+1 The edge between two crystals. | El borde entre dos cristales.
+1 Dark blue, different in each crystal and lighter in the reflection. | Azul oscuro, distinto en cada cristal y más claro en el reflejo.
+1 The inner light, the edges and the strong highlights. | La luz interior, los bordes y los brillos marcados.
+2 The stripes are seen through the ice, lit by a wave that goes through the body. | Las rayas se ven a través del hielo, encendidas por una onda que recorre el cuerpo.
+# The fur | El pelaje
+2 Blue fur with frost on the parts that look up. | Pelaje azul con escarcha en las partes que miran hacia arriba.
+# The front | El frente
+1 This product is 1 where `grown` is 0.5 and 0 where it is 0 or 1: it marks only the transition. | Este producto vale 1 donde `grown` es 0.5 y 0 donde es 0 o 1: marca solo la transición.
+1 Fur or ice, with light at the front and at the outline. | Pelaje o hielo, con luz en el frente y en el contorno.
+=== Displace 1
+? The crystals come out of the body where there is ice. | Los cristales salen del cuerpo donde hay hielo.
+2 A noise raised to the cube: few points. | Un ruido elevado al cubo: pocas puntas.
+1 They go outwards and upwards, only behind the front of the ice and not on the head. | Van hacia fuera y hacia arriba, solo detrás del frente del hielo y no en la cabeza.

@@ -1,0 +1,34 @@
+summary: An ice fan on which frost grows in the shape of leaves, with a frozen edge. | Un abanico de hielo sobre el que crece escarcha con forma de hojas, con el borde helado.
+idea: Frost on a window has a stem, branches that come out at an angle and smaller branches on them. The three levels are drawn with the same two coordinates: the angle and the distance from the pivot of the fan. | La escarcha de una ventana tiene un tallo, ramas que salen en diagonal y ramas más pequeñas sobre ellas. Los tres niveles se dibujan con las mismas dos coordenadas: el ángulo y la distancia al eje del abanico.
+=== Fern 1
+? Draws a leaf of frost in each sector of the fan. | Dibuja una hoja de escarcha en cada sector del abanico.
+2 Divides the angle into sectors and gives the distance to the center of the sector. `abs` makes both halves equal. | Divide el ángulo en sectores y da la distancia al centro del sector. `abs` hace iguales las dos mitades.
+1 The stem: a thin line in the center. | El tallo: una línea fina en el centro.
+1 The branches: bands along the distance. Subtracting `side` tilts them, because the farther from the stem, the more the band is shifted. | Las ramas: bandas a lo largo de la distancia. Restar `side` las inclina, porque cuanto más lejos del tallo, más desplazada queda la banda.
+1 The small branches: the same with more repetitions and tilted the other way. | Las ramas pequeñas: lo mismo con más repeticiones e inclinadas al revés.
+1 Draws the branches, thinner far from the stem. | Dibuja las ramas, que se pierden lejos del tallo.
+1 The small ones only appear next to a branch. | Las pequeñas solo aparecen junto a una rama.
+1 Adds the three levels. | Suma los tres niveles.
+=== Surface 1
+# How far the frost has grown | Hasta dónde ha crecido la escarcha
+2 The position with respect to the pivot and the distance from 0 to 1. | La posición respecto al eje y la distancia de 0 a 1.
+1 The distance that the frost reaches. `Bloom` sets it and it varies slightly during the loop. | La distancia que alcanza la escarcha. `Bloom` la indica y varía un poco durante el bucle.
+1 1 where there is already frost. The noise makes the limit irregular. | 1 donde ya hay escarcha. El ruido hace irregular el límite.
+1 The leaves, only in that area. | Las hojas, solo en esa zona.
+# The ice | El hielo
+1 A slow noise inside the ice. | Un ruido lento dentro del hielo.
+1 Blue that becomes lighter with the noise, the distance and the reflection, plus strong highlights. | Azul que se aclara con el ruido, la distancia y el reflejo, más brillos marcados.
+1 Highlights the painted lines of the fan. | Resalta las líneas pintadas del abanico.
+# Frost and frozen edge | Escarcha y borde helado
+1 A light that goes from the pivot to the edge once per loop. | Una luz que va del eje al borde una vez por bucle.
+1 The leaves are almost white, and they shine when the light passes. | Las hojas son casi blancas, y brillan cuando pasa la luz.
+2 The outer edge is covered with white frost, with an irregular limit. | El borde exterior queda cubierto de escarcha blanca, con un límite irregular.
+# Glints | Destellos
+2 Tiny cells, of which 1.5% light up briefly twice per loop. | Celdas diminutas, de las que un 1.5 % se enciende un momento dos veces por bucle.
+1 Adds the glints. | Suma los destellos.
+=== Displace 1
+? A soft movement of the fan and ice spikes at the edge. | Un movimiento suave del abanico y puntas de hielo en el borde.
+1 The distance to the pivot. | La distancia al eje.
+1 A sideways wave once per loop. | Una onda lateral una vez por bucle.
+1 The cubed noise leaves few high points, and only at the edge. | El ruido al cubo deja pocos puntos altos, y solo en el borde.
+1 The spikes go outwards from the pivot. | Las puntas salen hacia fuera desde el eje.

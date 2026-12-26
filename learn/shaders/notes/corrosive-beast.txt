@@ -1,0 +1,32 @@
+summary: A beast covered with green slime that runs down its armor, with bubbles that grow and burst. | Una bestia cubierta de baba verde que resbala por su armadura, con burbujas que crecen y revientan.
+idea: The slime is not a color but a thickness. If you calculate how much slime there is at each point, the same number tells you where it is visible, where its edge is, how bright it is and how much the surface is raised. | La baba no es un color, sino un grosor. Si calculas cuánta baba hay en cada punto, ese mismo número dice dónde se ve, dónde está su borde, cuánto brilla y cuánto sobresale la superficie.
+=== Coat 1
+? The thickness of the slime at a point. It is a separate function because the shape and the color need the same value. | El grosor de la baba en un punto. Es una función aparte porque la forma y el color necesitan el mismo valor.
+1 A noise stretched vertically (9 across and 2.2 in height) that descends: the drips. Adding `t` to the height makes it go down. | Un ruido estirado en vertical (9 a lo ancho y 2.2 a lo alto) que desciende: los goterones. Sumar `t` a la altura lo hace bajar.
+1 Another noise with the same scale on all axes: the thick patches. | Otro ruido con la misma escala en todos los ejes: los pegotes.
+1 A mixture with more weight on the drips. | Una mezcla con más peso en los goterones.
+=== Surface 1
+# Where there is slime | Dónde hay baba
+1 The thickness at this point. | El grosor en este punto.
+1 The minimum thickness that counts as slime. The `Slime` control lowers it, and then it covers more. | El grosor mínimo que cuenta como baba. El control `Slime` lo baja, y entonces cubre más.
+1 1 where there is slime. The margin of 0.05 gives a defined edge. | 1 donde hay baba. El margen de 0.05 da un borde definido.
+1 A thin line just at the edge, where the slime ends. | Una línea fina justo en el borde, donde termina la baba.
+# The armor underneath | La armadura de debajo
+1 The original armor, darkened to green and with highlights. | La armadura original, oscurecida hacia el verde y con brillos.
+# The bubbles | Las burbujas
+1 Cells to place the bubbles. | Celdas para colocar las burbujas.
+1 The age of the bubble, from 0 to 1, twice per loop and different in each cell. | La edad de la burbuja, de 0 a 1, dos veces por bucle y distinta en cada celda.
+1 Its radius grows with age and becomes 0 when it reaches 0.9: that is when it bursts. Some cells have no bubble. | Su radio crece con la edad y pasa a 0 cuando llega a 0.9: ahí revienta. Algunas celdas no tienen burbuja.
+2 The interior of the bubble and its edge, which is a thin line at the distance of the radius. | El interior de la burbuja y su borde, que es una línea fina a la distancia del radio.
+# The slime | La baba
+2 The slime has its own relief, softer than the armor, and with it another reflection is calculated. | La baba tiene su propio relieve, más suave que el de la armadura, y con él se calcula otro reflejo.
+1 How much the thickness exceeds the minimum, from 0 to 1. | Cuánto supera el grosor al mínimo, de 0 a 1.
+1 The color is lighter where it is thicker. The reflection with exponent 5 gives the wet highlights. | El color es más claro donde es más gruesa. El reflejo con exponente 5 da los brillos de lo mojado.
+1 Adds the bubbles and their edges. | Suma las burbujas y sus bordes.
+1 The armor, with the glowing line at the edge of the slime, and on top of it the slime where there is any. | La armadura, con la línea brillante en el borde de la baba, y encima la baba donde la hay.
+2 The lower part and the outline receive green light. At the bottom, that light changes twice per loop. | La parte baja y el contorno reciben luz verde. Abajo, esa luz cambia dos veces por bucle.
+=== Displace 1
+? Gives real volume to the slime. | Le da volumen real a la baba.
+2 The same thickness and the same minimum as in the color. | El mismo grosor y el mismo mínimo que en el color.
+1 How much slime there is, with a wider margin so that the edge has a slope. | Cuánta baba hay, con un margen más ancho para que el borde tenga pendiente.
+1 The surface goes outwards and slightly downwards, because the slime hangs. | La superficie sale hacia fuera y un poco hacia abajo, porque la baba cuelga.

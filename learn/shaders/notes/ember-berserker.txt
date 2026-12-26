@@ -1,0 +1,32 @@
+summary: A warrior with hot iron armor, a cape that burns from below and marks on the skin that beat. | Un guerrero con armadura de hierro caliente, una capa que arde desde abajo y marcas en la piel que laten.
+idea: The model has four materials: iron, cape, skin and plume. The first task is to separate them with the texture, and then each one receives its own treatment with the same palette so that they match. | El modelo tiene cuatro materiales: hierro, capa, piel y penacho. La primera tarea es separarlos con la textura, y después cada uno recibe su tratamiento con la misma paleta para que combinen.
+=== Surface 1
+# Separate the four materials | Separar los cuatro materiales
+1 The plume of the helmet, by its position. | El penacho del casco, por su posición.
+1 The cape: red and dark. | La capa: roja y oscura.
+1 The skin: more red than blue, and light. The plume is excluded because it has a similar color. | La piel: más rojo que azul, y clara. Se excluye el penacho porque tiene un color parecido.
+1 A pulse that beats twice per loop. | Un pulso que late dos veces por bucle.
+# The hot iron | El hierro caliente
+1 Very dark iron with warm highlights. | Hierro muy oscuro con brillos cálidos.
+1 A noise that decides which areas are hot. | Un ruido que decide qué zonas están calientes.
+1 The joints of the armor give light only in the hot areas. | Las juntas de la armadura dan luz solo en las zonas calientes.
+# The cape that burns | La capa que arde
+1 A noise that rises, shifted by the previous one. | Un ruido que sube, desplazado por el anterior.
+1 There is fire where the noise is high; adding the height makes it easier near the ground. | Hay fuego donde el ruido es alto; sumar la altura lo hace más fácil cerca del suelo.
+1 The cape goes from dark red to yellow according to the fire. | La capa va de rojo oscuro a amarillo según el fuego.
+1 The cape replaces the iron in its area. | La capa sustituye al hierro en su zona.
+# Marks on the skin | Marcas en la piel
+? The lines where a smooth noise has a fixed value are closed curves, the same ones that form the level lines of a map. By repeating the noise four times, several parallel curves are obtained. | Las líneas donde un ruido suave tiene un valor fijo son curvas cerradas, las mismas que forman las curvas de nivel de un mapa. Al repetir el ruido cuatro veces se obtienen varias curvas paralelas.
+1 The noise multiplied by 4 and repeated. The result is 1 on the curves. | El ruido multiplicado por 4 y repetido. El resultado es 1 sobre las curvas.
+1 The threshold leaves lines with a defined edge. | El umbral deja líneas con un borde definido.
+1 The original skin with more light and a little red with each beat. | La piel original con más luz y un poco de rojo en cada latido.
+1 The marks glow and become lighter with the beat, with a red glow around them. | Las marcas brillan y se aclaran con el latido, con un resplandor rojo alrededor.
+1 The skin replaces the other materials in its area. | La piel sustituye a los otros materiales en su zona.
+# Plume and flames of the texture | Penacho y llamas de la textura
+1 The plume and the intense orange areas. | El penacho y las zonas de naranja intenso.
+1 They are painted with the brightest fire. | Se pintan con el fuego más brillante.
+=== Displace 1
+? Moves the cape without moving the body. | Mueve la capa sin mover el cuerpo.
+1 The cape is behind and below, so the mask uses Z and the height. | La capa está detrás y abajo, así que la máscara usa Z y la altura.
+1 A noise that rises, centered on 0. | Un ruido que sube, centrado en 0.
+1 The noise pushes the fabric in and out, and a wave moves it sideways. | El ruido empuja la tela hacia dentro y hacia fuera, y una onda la mueve a los lados.

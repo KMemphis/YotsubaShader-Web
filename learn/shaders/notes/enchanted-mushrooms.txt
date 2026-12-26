@@ -1,0 +1,48 @@
+summary: A forest at night with mushrooms that give light, a lit lantern and fireflies. | Un bosque de noche con setas que dan luz, un farol encendido y luciérnagas.
+idea: The original scene is in daylight. For the mushrooms to shine, everything else must first be darkened: a light only looks like a light if its surroundings are darker. | La escena original está a plena luz. Para que las setas brillen, primero hay que oscurecer todo lo demás: una luz solo parece luz si lo que la rodea es más oscuro.
+idea: Afterwards the lights are added in order: the caps, the lantern with the area that it lights, and the fireflies. | Después se suman las luces en orden: los sombreros, el farol con la zona que ilumina, y las luciérnagas.
+=== Blob 1
+? 1 near a point and 0 far away. It is used to select a round area of the model. | 1 cerca de un punto y 0 lejos. Sirve para seleccionar una zona redonda del modelo.
+1 The threshold starts at 60% of the radius, so the edge is soft. | El umbral empieza en el 60 % del radio, así que el borde es suave.
+=== Firefly 1
+? Draws points of light that move inside their cell. | Dibuja puntos de luz que se mueven dentro de su celda.
+1 The scaled position. `shift` allows calling the function twice with different results. | La posición escalada. `shift` permite llamar a la función dos veces con resultados distintos.
+2 The cell and the position inside it. | La celda y la posición dentro de ella.
+2 Two random numbers per cell. | Dos números aleatorios por celda.
+2 The center of the point goes around a small circle once per loop, with a different start in each cell. | El centro del punto da una vuelta pequeña por bucle, con un inicio distinto en cada celda.
+1 The distance to that center. | La distancia a ese centro.
+2 A sharp point and a soft halo. | Un punto nítido y un halo suave.
+1 A flicker that repeats twice per loop. | Un parpadeo que se repite dos veces por bucle.
+1 Adds the point and the halo, and leaves half of the cells empty. | Suma el punto y el halo, y deja vacía la mitad de las celdas.
+=== Surface 1
+# Turn the day into night | Convertir el día en noche
+1 How light the texture is. | Lo clara que es la textura.
+1 A blue between two colors of the palette, according to the texture and the light. | Un azul entre dos colores de la paleta, según la textura y la luz.
+1 Recovers 30% of the original color, tinted blue, so that the materials are still distinguished. | Recupera un 30 % del color original, teñido de azul, para que se sigan distinguiendo los materiales.
+1 The `Night` control goes from the original scene to the night. | El control `Night` va de la escena original a la noche.
+1 Blue light at the outline, which would come from the moon. | Luz azul en el contorno, la que llegaría de la luna.
+# Find the caps | Encontrar los sombreros
+4 The caps are red. The three conditions are: enough red, little green compared with red and little blue. | Los sombreros son rojos. Las tres condiciones son: suficiente rojo, poco verde respecto al rojo y poco azul.
+# Make the caps shine | Hacer brillar los sombreros
+1 A wave that rises twice per loop. | Una onda que sube dos veces por bucle.
+2 Large areas chosen with noise: some mushrooms are orange and others turquoise. | Zonas grandes elegidas con ruido: unas setas son naranjas y otras turquesa.
+2 The color with a minimum brightness, more light with the wave and a lighter tone at its peak. | El color con un brillo mínimo, más luz con la onda y un tono más claro en su punto máximo.
+1 Applies that color only on the caps. | Aplica ese color solo en los sombreros.
+# The lantern | El farol
+1 The position of the lantern in the model. | La posición del farol en el modelo.
+1 The flicker of the flame: two fast sines, with 7 and 13 cycles per loop. As they do not coincide, the result does not look regular. | El temblor de la llama: dos senos rápidos, con 7 y 13 ciclos por bucle. Como no coinciden, el resultado no se ve regular.
+2 The light on the objects nearby: it decreases with the distance and is multiplied by the color of each object. | La luz sobre los objetos cercanos: baja con la distancia y se multiplica por el color de cada objeto.
+1 The glass of the lantern: near its center and with a yellow color. | El cristal del farol: cerca de su centro y de color amarillo.
+2 The flame, painted over the glass. | La llama, pintada sobre el cristal.
+# Protect the character | Proteger al personaje
+1 The light areas without a yellow hue. | Las zonas claras sin tono amarillo.
+3 The area of the face, and inside it the light parts, which are the skin and the hood. | La zona de la cara, y dentro de ella las partes claras, que son la piel y la capucha.
+2 There the original colors are kept, with a little of the lantern light. | Ahí se conservan los colores originales, con un poco de la luz del farol.
+# The fireflies | Las luciérnagas
+1 Two groups with different sizes and at different moments. | Dos grupos con tamaños distintos y en momentos distintos.
+2 They are not drawn on the face or on the caps. | No se dibujan sobre la cara ni sobre los sombreros.
+=== Displace 1
+? The mushrooms widen and narrow with the same wave as their light. | Las setas se ensanchan y se estrechan con la misma onda que su luz.
+1 The wave that rises twice per loop. | La onda que sube dos veces por bucle.
+1 0 near the face, so that the character does not deform. | 0 cerca de la cara, para que el personaje no se deforme.
+1 The movement goes away from the vertical axis. | El movimiento se aleja del eje vertical.

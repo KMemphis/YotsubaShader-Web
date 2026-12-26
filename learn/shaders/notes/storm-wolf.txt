@@ -1,0 +1,45 @@
+summary: A dark wolf crossed by blue lightning, with charged claws and a mask that shines. | Un lobo oscuro recorrido por relámpagos azules, con las garras cargadas y una máscara que brilla.
+idea: For the lightning to look strong, the rest must be dark. So the first thing the shader does is darken the original texture, and only then does it add light. | Para que el relámpago parezca fuerte, el resto tiene que estar oscuro. Por eso lo primero que hace el shader es oscurecer la textura original, y solo después suma luz.
+idea: The energy starts at the claws and rises. A single function, `Surge`, describes that wave, and both the color and the movement use it. | La energía empieza en las garras y sube. Una sola función, `Surge`, describe esa onda, y la usan tanto el color como el movimiento.
+=== Surge 1
+? A wave of energy that rises through the body. | Una onda de energía que sube por el cuerpo.
+1 The height, altered by a noise so that the front of the wave is irregular. | La altura, alterada por un ruido para que el frente de la onda sea irregular.
+1 The position inside the wave, which passes twice per loop. | La posición dentro de la onda, que pasa dos veces por bucle.
+1 It rises slowly to 1 and drops suddenly: a strong front with a soft trail. | Sube despacio hasta 1 y baja de golpe: un frente fuerte con una estela suave.
+=== Bolt 1
+? A lightning bolt: 1 at its center and 0 away from it. | Un relámpago: 1 en su centro y 0 lejos de él.
+1 The scaled position. `jump` moves it to a different place in the noise, and that gives a new bolt. | La posición escalada. `jump` la lleva a otro lugar del ruido, y eso da un relámpago nuevo.
+1 A deformation centered on 0. | Una deformación centrada en 0.
+1 The noise at the deformed position, which makes the line irregular. | El ruido en la posición deformada, que hace irregular la línea.
+1 The distance to 0.5 divided by the width: the center of the line is worth 1. | La distancia a 0.5 dividida entre el ancho: el centro de la línea vale 1.
+=== Surface 1
+# Darken the fur | Oscurecer el pelaje
+1 How light the texture is. | Lo clara que es la textura.
+1 The texture with less light. `Darkness` decides how much. | La textura con menos luz. `Darkness` decide cuánta.
+1 A little blue, so that the dark areas are not a neutral gray. | Un poco de azul, para que las zonas oscuras no sean de un gris neutro.
+1 Light at the outline: it separates the wolf from the background. | Luz en el contorno: separa al lobo del fondo.
+# Where there is energy | Dónde hay energía
+1 The number of the current bolt: there are 14 per loop. | El número del relámpago actual: hay 14 por bucle.
+1 The wave at this point. | La onda en este punto.
+1 1 on the claws and 0 above them. | 1 en las garras y 0 por encima de ellas.
+1 The total: a minimum everywhere, plus the wave, plus the claws. | El total: un mínimo en todas partes, más la onda, más las garras.
+# The lightning | Los relámpagos
+2 A large bolt, and a smaller one that only appears where there is energy. | Un relámpago grande, y otro más pequeño que solo aparece donde hay energía.
+1 The brightest of the two. | El más brillante de los dos.
+1 The large bolt again, wider: its glow. | El relámpago grande otra vez, más ancho: su resplandor.
+1 The strength, with the `Intensity` control. | La fuerza, con el control `Intensity`.
+2 The glow is added, and the center replaces the color of the fur. | El resplandor se suma, y el centro sustituye al color del pelaje.
+1 A little light where the wave passes. | Un poco de luz por donde pasa la onda.
+# Sparks on the claws | Chispas en las garras
+2 The high values of a noise that changes with each bolt, only on the claws. | Los valores altos de un ruido que cambia con cada relámpago, solo en las garras.
+# The mask | La máscara
+1 The area of the face, limited by its position on the three axes. | La zona de la cara, limitada por su posición en los tres ejes.
+2 Inside it, the light parts are the bone and the blue parts are the eyes. | Dentro de ella, las partes claras son el hueso y las azules son los ojos.
+1 A slight pulse, four times per loop. | Un pulso leve, cuatro veces por bucle.
+1 The color of the mask, which keeps the lights and shadows of the texture. | El color de la máscara, que conserva las luces y las sombras de la textura.
+2 Places the mask and the eyes, with the `MaskGlow` control. | Coloca la máscara y los ojos, con el control `MaskGlow`.
+=== Displace 1
+? The body trembles where the wave passes. | El cuerpo tiembla por donde pasa la onda.
+1 The same wave as in the color. | La misma onda que en el color.
+1 A fast vibration, 18 times per loop. | Una vibración rápida, 18 veces por bucle.
+1 Moves the point away from the center of the model and back, only inside the wave. | Aleja el punto del centro del modelo y lo devuelve, solo dentro de la onda.

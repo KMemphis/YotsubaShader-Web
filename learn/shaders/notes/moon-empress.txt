@@ -1,0 +1,15 @@
+summary: A night-blue silk dress with stars, silver ornaments and a light that goes down the embroidery. | Un vestido de seda azul noche con estrellas, adornos de plata y una luz que baja por el bordado.
+idea: The dress must look like fabric, with its folds, and not like a flat image of stars. That is why the folds of the original texture multiply the color, and the stars are added afterwards so that the shadow does not turn them off. | El vestido tiene que parecer tela, con sus pliegues, y no una imagen plana de estrellas. Por eso los pliegues de la textura original multiplican el color, y las estrellas se suman después para que la sombra no las apague.
+=== Surface 1
+# Separate metal and silk | Separar el metal de la seda
+2 Warm colors have more red than blue. Together with the brightness, they mark the metal parts. | Los colores cálidos tienen más rojo que azul. Junto con la claridad, marcan las partes de metal.
+# The silk | La seda
+1 A large noise that rises: the soft changes of tone. | Un ruido grande que sube: los cambios suaves de tono.
+1 The folds: the light multiplied by the drawing of the texture. | Los pliegues: la luz multiplicada por el dibujo de la textura.
+1 Dark blue with those folds, and a lighter blue where the noise is high. | Azul oscuro con esos pliegues, y un azul más claro donde el ruido es alto.
+1 The stars, whose number depends on `Stars`, and the light of the outline. | Las estrellas, cuyo número depende de `Stars`, y la luz del contorno.
+# The silver | La plata
+1 The silver depends almost only on the reflection. | La plata depende casi solo del reflejo.
+# The embroidery | El bordado
+1 A light that goes down once per loop, because the time is added. | Una luz que baja una vez por bucle, porque el tiempo se suma.
+1 Silver on the metal, and the embroidery lines light up when the light passes. | Plata en el metal, y las líneas del bordado se encienden cuando pasa la luz.

@@ -1,0 +1,42 @@
+summary: A monstrous tree with toxic green light that climbs through the cracks of its bark and beats in its mouth. | Un árbol monstruoso con luz verde tóxica que sube por las grietas de su corteza y late en su boca.
+idea: The light must seem to come from inside, so it appears in the cracks and its color spreads to the bark that is next to them. A wave that rises from the roots gives the direction of the movement. | La luz debe parecer que viene de dentro, así que aparece en las grietas y su color se extiende a la corteza que tienen al lado. Una onda que sube desde las raíces da la dirección del movimiento.
+=== Beat 1
+? A pulse that repeats twice per loop, used in the mouth. | Un pulso que se repite dos veces por bucle, usado en la boca.
+2 A cosine from 0 to 1, multiplied by itself so that the bright part is shorter. | Un coseno de 0 a 1, multiplicado por sí mismo para que la parte brillante dure menos.
+=== Climb 1
+? A wave that rises through the trunk. | Una onda que sube por el tronco.
+1 Bands by height that rise with time. The noise makes the front irregular. | Bandas según la altura que suben con el tiempo. El ruido hace irregular el frente.
+1 The cube makes the band narrower. | El cubo estrecha la banda.
+=== Surface 1
+# Prepare the values | Preparar los valores
+1 How light the texture is, as a weighted sum. | Lo clara que es la textura, como suma ponderada.
+2 The pulse and the wave at this point. | El pulso y la onda en este punto.
+# Find the mouth | Encontrar la boca
+1 How reddish the color is, in proportion to its brightness. | Cuánto tira a rojo el color, en proporción a su brillo.
+2 The area where the mouth is: a range of heights, only in front and near the center. | La zona donde está la boca: un rango de alturas, solo delante y cerca del centro.
+1 It must be reddish and be in that area. | Tiene que ser rojizo y estar en esa zona.
+# Cracks in the bark | Grietas en la corteza
+2 Three noises form a displacement that breaks the straight shape of the cracks. | Tres ruidos forman un desplazamiento que rompe la forma recta de las grietas.
+2 Two networks of lines. In both, the vertical scale is lower, so the cracks are long and vertical as in the bark. | Dos redes de líneas. En las dos la escala vertical es menor, así que las grietas son largas y verticales, igual que las de la corteza.
+1 The thickness, with the `Cracks` control. It increases when the wave passes. | El grosor, con el control `Cracks`. Aumenta cuando pasa la onda.
+2 The center of the crack and a wider area around it. | El centro de la grieta y una zona más ancha a su alrededor.
+1 The fine cracks appear next to the large ones and where the wave passes. | Las grietas finas aparecen junto a las grandes y donde pasa la onda.
+1 The darkest lines of the texture also light up when the wave passes. | Las líneas más oscuras de la textura también se encienden cuando pasa la onda.
+# Add the light | Sumar la luz
+1 The bark is everything that is not the mouth. | La corteza es todo lo que no es la boca.
+1 The strength of the light: a minimum, plus the wave, plus the pulse. | La fuerza de la luz: un mínimo, más la onda, más el pulso.
+2 The light in the cracks, and the light that they give to the bark nearby. | La luz en las grietas, y la que dan a la corteza cercana.
+3 The original bark a little darker, then the green light nearby and then the center of the cracks. | La corteza original un poco más oscura, después la luz verde cercana y después el centro de las grietas.
+# The mouth | La boca
+2 A noise that rises, and a temperature that adds the texture, the noise and the pulse. | Un ruido que sube, y una temperatura que suma la textura, el ruido y el pulso.
+2 The color of that temperature replaces the texture in the mouth. | El color de esa temperatura sustituye a la textura en la boca.
+3 The mouth lights the bark around it: a distance that decreases to 0 at 0.55, multiplied by itself. | La boca ilumina la corteza que la rodea: una distancia que baja a 0 en 0.55, multiplicada por sí misma.
+1 A little light at the outline. | Un poco de luz en el contorno.
+=== Displace 1
+? The trunk swells when the wave passes and trembles slightly. | El tronco se hincha cuando pasa la onda y tiembla un poco.
+1 The direction from the center of the model to the point. | La dirección desde el centro del modelo hasta el punto.
+1 The same wave as in the color. | La misma onda que en el color.
+2 How near the point is to the mouth. | Lo cerca que está el punto de la boca.
+1 The swelling: with the wave throughout the tree, and with the pulse near the mouth. | La hinchazón: con la onda en todo el árbol, y con el pulso cerca de la boca.
+1 A fast tremor, of 0.006 at most. | Un temblor rápido, de 0.006 como máximo.
+1 Both movements together. The tremor only appears where the wave passes. | Los dos movimientos juntos. El temblor solo aparece donde pasa la onda.

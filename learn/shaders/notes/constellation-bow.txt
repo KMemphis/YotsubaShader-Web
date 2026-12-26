@@ -1,0 +1,24 @@
+summary: A dark blue bow with a star map drawn in gold and a comet that goes along it. | Un arco azul oscuro con un mapa de estrellas dibujado en oro y un cometa que lo recorre.
+idea: A constellation map has points joined by straight lines. The borders of Voronoi cells give the lines and their centers give the points, so a single function draws both. | Un mapa de constelaciones tiene puntos unidos por líneas rectas. Los bordes de las celdas de Voronoi dan las líneas y sus centros dan los puntos, así que una sola función dibuja las dos cosas.
+=== Surface 1
+# The night sky | El cielo nocturno
+1 A large, slow noise: the clouds of the sky. | Un ruido grande y lento: las nubes del cielo.
+1 The dark blue base with polished highlights. | La base azul oscura con brillos de superficie pulida.
+1 Lightens the densest clouds and adds stars. | Aclara las nubes más densas y suma estrellas.
+# The map | El mapa
+1 Irregular cells, a little taller than they are wide. | Celdas irregulares, un poco más altas que anchas.
+1 The border of the cell: the line that joins the stars. | El borde de la celda: la línea que une las estrellas.
+1 Cuts the line into dashes: the sum of the three coordinates changes along any line, and `step` leaves 70% of each repetition. | Corta la línea en trazos: la suma de las tres coordenadas cambia a lo largo de cualquier línea, y `step` deja el 70 % de cada repetición.
+1 A brightness that lights up once per loop, at a different moment in each cell. | Un brillo que se enciende una vez por bucle, en un momento distinto en cada celda.
+1 The star in the center of the cell, with a glow. | La estrella en el centro de la celda, con un resplandor.
+1 Adds the lines and the stars, with the `Map` control. | Suma las líneas y las estrellas, con el control `Map`.
+2 The light areas of the texture are the ornaments. They are covered with gold that reflects light. | Las zonas claras de la textura son los adornos. Se cubren con oro que refleja la luz.
+# The comet | El cometa
+1 The distance from this point to the comet, which goes through the bow from bottom to top. | La distancia desde este punto hasta el cometa, que recorre el arco de abajo arriba.
+1 The exponent gives a tail that fades, and the second factor a sharp front. | El exponente da una cola que se apaga, y el segundo factor un frente nítido.
+1 Adds the comet and the light of the outline. | Suma el cometa y la luz del contorno.
+2 The string of the bow is a thin, slightly tilted vertical line, found by its position. It shines, and more when the comet passes. | La cuerda del arco es una línea vertical fina y un poco inclinada, que se encuentra por su posición. Brilla, y más cuando pasa el cometa.
+=== Displace 1
+? Thickens the bow where the comet is. | Engrosa el arco donde está el cometa.
+1 The same distance to the comet as in the color. | La misma distancia al cometa que en el color.
+1 Pushes the surface outwards up to 0.012 near the front of the comet. | Empuja la superficie hacia fuera hasta 0.012 cerca del frente del cometa.

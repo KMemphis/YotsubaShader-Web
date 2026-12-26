@@ -1,0 +1,31 @@
+summary: An octopus with dark skin crossed by cyan and magenta waves of light, and eyes that keep their own glow. | Un pulpo de piel oscura recorrido por ondas de luz cian y magenta, con ojos que mantienen su propio brillo.
+idea: The effect is a distance and a repeated wave. If you calculate how far each point is from the head and subtract the time, you get rings that travel towards the tips of the tentacles. | El efecto es una distancia y una onda repetida. Si calculas a qué distancia de la cabeza está cada punto y le restas el tiempo, obtienes anillos que viajan hacia las puntas de los tentáculos.
+idea: To have two colors that alternate, the same wave is read twice, the second time shifted by half a cycle. | Para tener dos colores que se alternan, la misma onda se lee dos veces, la segunda desplazada medio ciclo.
+=== Pulse 1
+? The shape of one wave of light: it turns on quickly and goes out slowly. | La forma de una onda de luz: se enciende rápido y se apaga despacio.
+1 `frac` repeats the value from 0 to 1, one repetition per wave. | `frac` repite el valor de 0 a 1, una repetición por onda.
+1 The fast rise: it reaches 1 in the first 12% of the cycle. | La subida rápida: llega a 1 en el primer 12 % del ciclo.
+1 The slow fall, from 12% to 50%. The rest of the cycle is dark. | La bajada lenta, del 12 % al 50 %. El resto del ciclo está oscuro.
+1 The product of both gives the complete shape. | El producto de las dos da la forma completa.
+=== Surface 1
+# Separate the eyes from the skin | Separar los ojos de la piel
+1 How light the texture is: a weighted sum of red, green and blue, written as a dot product. | Lo clara que es la textura: una suma ponderada de rojo, verde y azul, escrita como producto escalar.
+1 The eyes are lime green. The three conditions are: much more green than blue, at least as much green as red, and enough green. They are multiplied because all three must be met. | Los ojos son verde lima. Las tres condiciones son: mucho más verde que azul, al menos tanto verde como rojo, y suficiente verde. Se multiplican porque se tienen que cumplir las tres.
+# Create the two waves | Crear las dos ondas
+? The rings must be measured from the head, but perfect circles would look artificial. That is why the distance is altered with noise. | Los anillos se miden desde la cabeza, pero unos círculos perfectos se verían artificiales. Por eso la distancia se altera con ruido.
+2 The distance to the center of the head, and then a variation of up to 0.06 that makes the edge of the waves irregular. | La distancia al centro de la cabeza, y después una variación de hasta 0.06 que hace irregular el borde de las ondas.
+1 The position in the cycle. `Waves` sets how many rings fit in the body, and the time moves them two cycles per loop. | La posición en el ciclo. `Waves` indica cuántos anillos caben en el cuerpo, y el tiempo los mueve dos ciclos por bucle.
+2 The same wave twice. The negative sign makes the bright front go first in the direction of travel, and adding 0.5 shifts the second one by half a cycle. | La misma onda dos veces. El signo negativo hace que el frente brillante vaya delante en la dirección del movimiento, y sumar 0.5 desplaza la segunda medio ciclo.
+# Color the skin | Dar color a la piel
+2 The base goes from the first to the second color of the palette according to the texture, and then receives the simple light. | La base va del primer al segundo color de la paleta según la textura, y después recibe la luz sencilla.
+1 The light areas of the texture will shine more than the dark ones. That way the waves do not erase the relief of the skin. | Las zonas claras de la textura brillarán más que las oscuras. Así las ondas no borran el relieve de la piel.
+2 The skin is replaced by cyan where the first wave passes and by magenta where the second one passes. | La piel se sustituye por cian donde pasa la primera onda y por magenta donde pasa la segunda.
+# Reinforce the brightest part | Reforzar la parte más brillante
+2 `max` takes the stronger of the two waves and the exponent 5 leaves only its peak. That part becomes almost white. | `max` toma la más fuerte de las dos ondas y el exponente 5 deja solo su punto máximo. Esa parte se vuelve casi blanca.
+3 A light at the outline. Its color follows the wave that is passing, and it is stronger when there is one. | Una luz en el contorno. Su color sigue a la onda que está pasando, y es más fuerte cuando hay una.
+# Light the eyes | Encender los ojos
+1 A value that goes up and down four times per loop (25.13 is four full turns). | Un valor que sube y baja cuatro veces por bucle (25.13 son cuatro vueltas completas).
+2 The color of the eyes changes with the wave and becomes lighter with each beat. | El color de los ojos cambia con la onda y se aclara con cada latido.
+1 The color is applied only where the `lime` mask is 1. | El color se aplica solo donde la máscara `lime` vale 1.
+# Connect the strength | Conectar la fuerza
+1 With `Intensity` at 0 the original octopus is seen, and the effect is complete from 0.67. | Con `Intensity` en 0 se ve el pulpo original, y el efecto está completo desde 0.67.

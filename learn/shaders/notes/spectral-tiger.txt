@@ -1,0 +1,47 @@
+summary: A spirit tiger, blue and luminous, crossed by lightning, with eyes that shine. | Un tigre espíritu, azul y luminoso, recorrido por relámpagos, con ojos que brillan.
+idea: Lightning is a thin, irregular and very bright line that changes quickly. A fast noise compared with 0.5 gives that line, and a wave of energy that goes through the body decides where it is strongest. | Un relámpago es una línea fina, irregular y muy brillante que cambia rápido. Un ruido rápido comparado con 0.5 da esa línea, y una onda de energía que recorre el cuerpo decide dónde es más fuerte.
+idea: The face must remain readable. There is a mask for it, and all the effects are reduced there. | La cara tiene que seguir leyéndose. Hay una máscara para ella, y todos los efectos se reducen ahí.
+=== Bolt 1
+? The distance to a lightning bolt. `scale` sets the size, `per` the speed and `shift` gives a different drawing. | La distancia a un relámpago. `scale` indica el tamaño, `per` la velocidad y `shift` da un dibujo distinto.
+1 The position, which advances through the noise with the time. | La posición, que avanza por el ruido con el tiempo.
+1 A deformation centered on 0. | Una deformación centrada en 0.
+2 The noise at the deformed position, and its distance to 0.5: 0 is the center of the bolt. | El ruido en la posición deformada, y su distancia a 0.5: 0 es el centro del relámpago.
+=== EyeDist 1
+? The distance to the slot of an eye. | La distancia a la ranura de un ojo.
+1 The direction in which the eye is tilted. | La dirección en la que está inclinado el ojo.
+2 The position with respect to the eye, and how much of it goes in that direction. | La posición respecto al ojo, y cuánto de ella va en esa dirección.
+2 The distance to a short segment of 0.07 on each side: that makes the eye elongated and not round. | La distancia a un segmento corto de 0.07 a cada lado: eso hace que el ojo sea alargado y no redondo.
+=== Surface 1
+# Prepare the masks | Preparar las máscaras
+1 How light the texture is. | Lo clara que es la textura.
+1 The stripes. | Las rayas.
+1 The face: the front and upper part. | La cara: la parte delantera y alta.
+# The spirit body | El cuerpo de espíritu
+1 The light fur. | El pelo claro.
+2 The tone depends on the fur, on the outline and on the light. | El tono depende del pelo, del contorno y de la luz.
+1 The stripes darken. | Las rayas se oscurecen.
+# The wave of energy | La onda de energía
+1 A narrow band that goes through the body twice per loop. | Una franja estrecha que recorre el cuerpo dos veces por bucle.
+1 It lightens the fur where it passes, except on the face. | Aclara el pelo por donde pasa, menos en la cara.
+# The lightning | Los relámpagos
+2 Two sets, one large and one smaller and faster. | Dos conjuntos, uno grande y otro más pequeño y rápido.
+1 Where they appear: above all on the stripes and where the wave passes. | Dónde aparecen: sobre todo en las rayas y por donde pasa la onda.
+1 Their strength, with the `Lightning` control. | Su fuerza, con el control `Lightning`.
+2 A wide glow and a thin center for each one. | Un resplandor ancho y un centro fino para cada uno.
+2 The glow is painted cyan and the center white. | El resplandor se pinta de cian y el centro de blanco.
+# Stripes, outline and face | Rayas, contorno y cara
+1 The stripes light up when the wave passes. | Las rayas se encienden cuando pasa la onda.
+1 Light at the outline. | Luz en el contorno.
+2 The face recovers the contrast of the original texture. | La cara recupera el contraste de la textura original.
+1 The strength of everything so far, with `Intensity`. | La fuerza de todo lo anterior, con `Intensity`.
+# The eyes | Los ojos
+1 The distance to the nearest eye. | La distancia al ojo más cercano.
+1 A fast flicker, seven times per loop. | Un parpadeo rápido, siete veces por bucle.
+2 The glow and the interior of the eye. | El resplandor y el interior del ojo.
+1 The strength, with the `Eyes` control. | La fuerza, con el control `Eyes`.
+2 The glow in cyan and the eye in white. | El resplandor en cian y el ojo en blanco.
+=== Displace 1
+? The body swells where the wave of energy passes. | El cuerpo se hincha por donde pasa la onda de energía.
+1 The same wave as in the color. | La misma onda que en el color.
+1 0 on the head, so that it does not deform. | 0 en la cabeza, para que no se deforme.
+1 Up to 0.014 along the normal. | Hasta 0.014 en la dirección de la normal.

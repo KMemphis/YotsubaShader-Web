@@ -1,0 +1,30 @@
+summary: A scepter of dark plates with green fire in its cracks and trapped faces in its sphere. | Un cetro de placas oscuras con fuego verde en sus grietas y caras atrapadas en su esfera.
+idea: Inside the sphere there must be something that looks at you. It is enough with pairs of dark dots over luminous smoke: with two dots at the same height, the smoke is already seen as a face. | Dentro de la esfera tiene que haber algo que te mire. Bastan parejas de puntos oscuros sobre un humo luminoso: con dos puntos a la misma altura, el humo ya se ve como una cara.
+=== Surface 1
+# Locate the sphere and the staff | Situar la esfera y el bastón
+1 The position with respect to the center of the sphere at the tip. | La posición respecto al centro de la esfera de la punta.
+1 The position along the scepter, from 0 at the bottom to 1 at the tip. | La posición a lo largo del cetro, de 0 abajo a 1 en la punta.
+1 1 inside the sphere and 0 outside. | 1 dentro de la esfera y 0 fuera.
+# The dark plates | Las placas oscuras
+2 Irregular cells, each with a slight inclination of its own. | Celdas irregulares, cada una con una leve inclinación propia.
+1 Greenish black, with strong highlights. | Negro verdoso, con brillos marcados.
+1 The border between plates. | El borde entre placas.
+# The green fire | El fuego verde
+2 A noise that rises, shifted by another. | Un ruido que sube, desplazado por otro.
+1 There is fire where the noise is high, more easily near the sphere. | Hay fuego donde el ruido es alto, con más facilidad cerca de la esfera.
+1 Light in the cracks and fire on the plates, with the `Fire` control. | Luz en las grietas y fuego sobre las placas, con el control `Fire`.
+# The sphere | La esfera
+1 The smoke that turns inside. | El humo que se mueve dentro.
+1 Irregular cells: each one will be a face. | Celdas irregulares: cada una será una cara.
+1 Two dots per square. `abs` repeats the dot on both sides of the center. | Dos puntos por cuadrado. `abs` repite el punto a los dos lados del centro.
+1 The light of each face, which decreases from its center. | La luz de cada cara, que baja desde su centro.
+1 The smoke, the light of the faces and the brightest areas. | El humo, la luz de las caras y las zonas más brillantes.
+1 The eyes in dark, only where there is a face, and the lit edge of the sphere. | Los ojos en oscuro, solo donde hay una cara, y el borde iluminado de la esfera.
+1 The sphere replaces the plates. | La esfera sustituye a las placas.
+# Light around the sphere | Luz alrededor de la esfera
+2 The nearby plates receive green light, and so does the outline. | Las placas cercanas reciben luz verde, y también el contorno.
+=== Displace 1
+? Enlarges the sphere and makes the rest tremble. | Agranda la esfera y hace temblar el resto.
+1 The distance to the center of the sphere. | La distancia al centro de la esfera.
+1 A noise that rises. | Un ruido que sube.
+1 0.022 for the sphere and up to 0.005 for everything. | 0.022 para la esfera y hasta 0.005 para todo.

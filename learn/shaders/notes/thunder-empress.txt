@@ -1,0 +1,25 @@
+summary: A violet silk dress crossed by lightning, with metal ornaments and rings of energy in the hand. | Un vestido de seda violeta recorrido por relámpagos, con adornos de metal y anillos de energía en la mano.
+idea: The energy needs an origin. It is placed in the hand of the character: there is a glow there and rings that open, so the lightning on the dress is understood as something the character controls. | La energía necesita un origen. Se coloca en la mano del personaje: ahí hay un resplandor y anillos que se abren, y así los relámpagos del vestido se entienden como algo que el personaje controla.
+=== Surface 1
+# Separate the metal | Separar el metal
+2 Warm colors and light areas: the ornaments. | Colores cálidos y zonas claras: los adornos.
+# The flash | El destello
+2 6 steps per loop. In most of them there is a flash that starts suddenly and fades. | 6 pasos por bucle. En la mayoría hay un destello que empieza de golpe y se apaga.
+# The silk and the lightning | La seda y los relámpagos
+2 The distance to the bolt, and its brightness: a thin center and a glow. | La distancia al relámpago, y su brillo: un centro fino y un resplandor.
+1 Violet silk with the folds of the texture and light at the outline. | Seda violeta con los pliegues de la textura y luz en el contorno.
+1 Adds the lightning, with the `Bolts` control. | Suma los relámpagos, con el control `Bolts`.
+# The ornaments | Los adornos
+1 Light metal, which also receives the flash. | Metal claro, que también recibe el destello.
+1 A light that goes down through the embroidery twice per loop. | Una luz que baja por el bordado dos veces por bucle.
+1 Silk or metal, and the embroidery lit by that light and by the flash. | Seda o metal, y el bordado encendido por esa luz y por el destello.
+# The energy in the hand | La energía de la mano
+1 The position with respect to the hand. | La posición respecto a la mano.
+1 A ring that grows and disappears twice per loop. | Un anillo que crece y desaparece dos veces por bucle.
+1 The glow of the hand and the ring, with the `Charge` control. | El resplandor de la mano y el anillo, con el control `Charge`.
+# The face | La cara
+1 The original skin, a little warmer, which receives light from the outline and from the flash. | La piel original, un poco más cálida, que recibe luz del contorno y del destello.
+=== Displace 1
+? Moves only the lower part of the dress. | Mueve solo la parte baja del vestido.
+1 A range of heights: the skirt, without the feet. | Un rango de alturas: la falda, sin los pies.
+1 A sideways wave twice per loop. | Una onda lateral dos veces por bucle.

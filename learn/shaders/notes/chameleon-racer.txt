@@ -1,0 +1,28 @@
+summary: Car paint that changes color with the viewing angle, with metallic flakes and a light that crosses the body. | Una pintura de coche que cambia de color según el ángulo de visión, con escamas metálicas y una luz que cruza la carrocería.
+idea: In a color-shifting paint the hue depends on the angle between the surface and the eye. So the main value of this effect is `dot(normal, view)`, and with it a position in the palette is chosen. | En una pintura tornasol el tono depende del ángulo entre la superficie y el ojo. Por eso el valor principal de este efecto es `dot(normal, vista)`, y con él se elige una posición en la paleta.
+idea: Real paint also has a transparent varnish on top, which reflects white light, and small metal flakes underneath. They are two independent sums over the base color. | La pintura real tiene además un barniz transparente encima, que refleja luz blanca, y escamas pequeñas de metal debajo. Son dos sumas independientes sobre el color base.
+=== Surface 1
+# Color according to the angle | Color según el ángulo
+1 How much the surface looks at the camera: 1 from the front and 0 from the side. | Cuánto mira la superficie a la cámara: 1 de frente y 0 de lado.
+1 The position in the palette. The angle is the main part, the position on the car adds variation and `t` shifts the colors during the loop. `frac` makes it start again at 0 when it passes 1. | La posición en la paleta. El ángulo es la parte principal, la posición en el coche añade variación y `t` desplaza los colores durante el bucle. `frac` la hace volver a 0 cuando pasa de 1.
+1 `abs(x * 2 - 1)` goes from 1 to 0 and back to 1. That way the end of the cycle has the same color as the start and there is no visible jump. | `abs(x * 2 - 1)` va de 1 a 0 y vuelve a 1. Así el final del ciclo tiene el mismo color que el principio y no se ve un salto.
+1 The color a little further along the palette. It will be used in the reflections, because in this paint the highlight has a different hue from the body. | El color un poco más adelante en la paleta. Se usará en los reflejos, porque en esta pintura el brillo tiene otro tono que la carrocería.
+1 The base color with the simple light, plus the reflection in the second color. | El color base con la luz sencilla, más el reflejo en el segundo color.
+# Metallic flakes | Escamas metálicas
+? Each flake is a tiny mirror with its own inclination, and it is only visible when it reflects the light towards the eye. | Cada escama es un espejo diminuto con su propia inclinación, y solo se ve cuando refleja la luz hacia el ojo.
+2 Very small cells, 150 per unit, and a random number for each one. | Celdas muy pequeñas, 150 por unidad, y un número aleatorio para cada una.
+1 Builds a random direction with three random numbers and compares it with the reflection. The exponent 6 leaves only the flakes that point almost exactly there. | Construye una dirección aleatoria con tres números aleatorios y la compara con el reflejo. El exponente 6 deja solo las escamas que apuntan casi exactamente ahí.
+1 A twinkle that repeats three times per loop, with a different start in each flake. | Un parpadeo que se repite tres veces por bucle, con un inicio distinto en cada escama.
+1 Adds the flakes. `step` leaves them in 45% of the cells. | Suma las escamas. `step` las deja en el 45 % de las celdas.
+# The varnish and the light that crosses | El barniz y la luz que cruza
+2 White light only in the strongest reflections, which is what the varnish shows. | Luz blanca solo en los reflejos más fuertes, que es lo que muestra el barniz.
+2 A diagonal band that travels along the car once per loop. `exp` makes it narrow with soft edges. | Una franja diagonal que recorre el coche una vez por bucle. `exp` la hace estrecha y de bordes suaves.
+# Separate the black parts | Separar las partes negras
+1 The dark areas of the texture (windows, moldings). The height is added so that the shadows of the upper bodywork are not counted. | Las zonas oscuras de la textura (cristales, molduras). Se suma la altura para no contar las sombras de la parte alta de la carrocería.
+2 The wheels are circles seen from the side. `step` chooses the center of the front or the rear wheel, and the distance to it gives the disc. | Las ruedas son círculos vistos de lado. `step` elige el centro de la rueda delantera o de la trasera, y la distancia a él da el disco.
+1 A black, glossy material with a little of the paint color reflected. | Un material negro y brillante con un poco del color de la pintura reflejado.
+1 The black replaces the paint on those parts. | El negro sustituye a la pintura en esas partes.
+1 Adds the second color at the outline. | Suma el segundo color en el contorno.
+=== Displace 1
+? A minimal vertical vibration of the bodywork; the wheels stay still. | Una vibración vertical mínima de la carrocería; las ruedas se quedan quietas.
+1 Moves up to 0.003 up and down, only from the height of the wheels upwards. | Mueve hasta 0.003 arriba y abajo, solo desde la altura de las ruedas hacia arriba.

@@ -1,0 +1,19 @@
+summary: A red silk dress whose lower part burns, with lotus petals, gold and a natural face. | Un vestido de seda roja cuya parte baja arde, con pétalos de loto, oro y una cara natural.
+idea: The character has silk, metal and skin, and each one must react differently. The texture already distinguishes them by color: metal is warm and light, and skin has its own function. | El personaje tiene seda, metal y piel, y cada uno debe reaccionar de forma distinta. La textura ya los distingue por el color: el metal es cálido y claro, y la piel tiene su propia función.
+=== Surface 1
+# Separate metal and silk | Separar el metal de la seda
+2 Warm colors have more red than blue. Together with the brightness, they mark the gold parts. | Los colores cálidos tienen más rojo que azul. Junto con la claridad, marcan las partes de oro.
+# Silk that burns | Seda que arde
+2 Two noises that rise. The first one shifts the second to obtain curved tongues of fire. | Dos ruidos que suben. El primero desplaza al segundo para obtener lenguas de fuego curvas.
+1 A value that grows towards the lower part of the dress. | Un valor que crece hacia la parte baja del vestido.
+1 There is fire where the noise is high. Adding the height makes the requirement lower at the bottom, so it burns more there. | Hay fuego donde el ruido es alto. Sumar la altura baja la exigencia en la parte inferior, así que ahí arde más.
+1 The silk with its own light, plus the light of the fire. | La seda con su propia luz, más la luz del fuego.
+# Lotus petals | Pétalos de loto
+1 Irregular cells to place the flowers. | Celdas irregulares para colocar las flores.
+1 Each flower opens and closes once per loop, at its own moment. | Cada flor se abre y se cierra una vez por bucle, en su momento.
+1 Concentric rings around the center of the cell. Subtracting `open` moves them outwards, and the last two factors limit the size and leave some cells empty. | Anillos concéntricos alrededor del centro de la celda. Restar `open` los mueve hacia fuera, y los dos últimos factores limitan el tamaño y dejan vacías algunas celdas.
+1 Adds them to the silk. | Los suma a la seda.
+# Gold and engravings | Oro y grabados
+1 The gold takes a lighter color where the reflection is stronger. | El oro toma un color más claro donde el reflejo es más fuerte.
+1 A light that rises through the dress once per loop. | Una luz que sube por el vestido una vez por bucle.
+1 Gold on the metal parts, and the embroidery lines light up when the light passes. | Oro en las partes de metal, y las líneas del bordado se encienden cuando pasa la luz.
