@@ -49,8 +49,8 @@ export function makeApi(data) {
       if (!doc) return undefined;
       const st = normalizeStyle(style);
       if (!st) return doc;
-      const only = doc.blocks.filter((b) => !b.style || b.style === st);
-      return { ...doc, blocks: only, markdown: doc.markdown.replace(/```\w*[^\n]*style=(\w+)[^\n]*\n[\s\S]*?```\n?/g, (m, s) => (s === st ? m : '')) };
+      const only = doc.blocks.filter((b) => !b.style || normalizeStyle(b.style) === st);
+      return { ...doc, blocks: only, markdown: doc.markdown.replace(/```\w*[^\n]*style=(\w+)[^\n]*\n[\s\S]*?```\n?/g, (m, s) => (normalizeStyle(s) === st ? m : '')) };
     },
 
     searchDocs(query, l = 'en', limit = 8) {
