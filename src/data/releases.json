@@ -1,7 +1,400 @@
 {
   "repo": "KMemphis/YotsubaShader",
-  "fetched": "2026-12-18",
+  "fetched": "2026-12-29",
   "releases": [
+    {
+      "tag": "v1.1.4",
+      "name": "Yotsuba Shader V1.1.4",
+      "date": "2026-12-29T03:29:37Z",
+      "prerelease": false,
+      "url": "https://github.com/KMemphis/YotsubaShader/releases/tag/v1.1.4",
+      "author": "KMemphis",
+      "body": "## What's Changed\n* Recoger los recursos heredados de las clases base by @KMemphis in https://github.com/KMemphis/YotsubaShader/pull/92\n\n\n**Full Changelog**: https://github.com/KMemphis/YotsubaShader/compare/v1.1.3...v1.1.4",
+      "assets": []
+    },
+    {
+      "tag": "v1.1.3",
+      "name": "Yotsuba Shader V1.1.3",
+      "date": "2026-12-28T12:39:27Z",
+      "prerelease": false,
+      "url": "https://github.com/KMemphis/YotsubaShader/releases/tag/v1.1.3",
+      "author": "KMemphis",
+      "body": "**Full Changelog**: https://github.com/KMemphis/YotsubaShader/compare/v1.1.2...v1.1.3",
+      "assets": [
+        {
+          "name": "Yotsuba-Shader-Hub-linux-arm64.AppImage",
+          "size": 184510984,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.3/Yotsuba-Shader-Hub-linux-arm64.AppImage"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-linux-x64.AppImage",
+          "size": 186870264,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.3/Yotsuba-Shader-Hub-linux-x64.AppImage"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-osx-arm64.pkg",
+          "size": 185280166,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.3/Yotsuba-Shader-Hub-osx-arm64.pkg"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-osx-x64.pkg",
+          "size": 187929566,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.3/Yotsuba-Shader-Hub-osx-x64.pkg"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-win-arm64.exe",
+          "size": 193565000,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.3/Yotsuba-Shader-Hub-win-arm64.exe"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-win-x64.exe",
+          "size": 197373165,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.3/Yotsuba-Shader-Hub-win-x64.exe"
+        },
+        {
+          "name": "YotsubaShader-1.1.3-linux-arm64.tar.gz",
+          "size": 56323749,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.3/YotsubaShader-1.1.3-linux-arm64.tar.gz"
+        },
+        {
+          "name": "YotsubaShader-1.1.3-linux-x64.tar.gz",
+          "size": 58521476,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.3/YotsubaShader-1.1.3-linux-x64.tar.gz"
+        },
+        {
+          "name": "YotsubaShader-1.1.3-osx-arm64.tar.gz",
+          "size": 55963065,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.3/YotsubaShader-1.1.3-osx-arm64.tar.gz"
+        },
+        {
+          "name": "YotsubaShader-1.1.3-osx-x64.tar.gz",
+          "size": 58166751,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.3/YotsubaShader-1.1.3-osx-x64.tar.gz"
+        },
+        {
+          "name": "YotsubaShader-1.1.3-win-arm64.zip",
+          "size": 58699054,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.3/YotsubaShader-1.1.3-win-arm64.zip"
+        },
+        {
+          "name": "YotsubaShader-1.1.3-win-x64.zip",
+          "size": 60520384,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.3/YotsubaShader-1.1.3-win-x64.zip"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.2",
+      "name": "Yotsuba Shader v1.1.2",
+      "date": "2026-12-23T12:43:22Z",
+      "prerelease": false,
+      "url": "https://github.com/KMemphis/YotsubaShader/releases/tag/v1.1.2",
+      "author": "KMemphis",
+      "body": "## What's Changed\n* Arreglar las locations de los varyings cuando hay varios vertex en un… by @KMemphis in https://github.com/KMemphis/YotsubaShader/pull/90\n\n\n**Full Changelog**: https://github.com/KMemphis/YotsubaShader/compare/v1.1.1...v1.1.2",
+      "assets": [
+        {
+          "name": "Yotsuba-Shader-Hub-linux-arm64.AppImage",
+          "size": 184510984,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.2/Yotsuba-Shader-Hub-linux-arm64.AppImage"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-linux-x64.AppImage",
+          "size": 186870264,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.2/Yotsuba-Shader-Hub-linux-x64.AppImage"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-osx-arm64.pkg",
+          "size": 185280166,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.2/Yotsuba-Shader-Hub-osx-arm64.pkg"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-osx-x64.pkg",
+          "size": 187929566,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.2/Yotsuba-Shader-Hub-osx-x64.pkg"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-win-arm64.exe",
+          "size": 193565000,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.2/Yotsuba-Shader-Hub-win-arm64.exe"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-win-x64.exe",
+          "size": 197373165,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.2/Yotsuba-Shader-Hub-win-x64.exe"
+        },
+        {
+          "name": "YotsubaShader-1.1.2-linux-arm64.tar.gz",
+          "size": 56347331,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.2/YotsubaShader-1.1.2-linux-arm64.tar.gz"
+        },
+        {
+          "name": "YotsubaShader-1.1.2-linux-x64.tar.gz",
+          "size": 58523650,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.2/YotsubaShader-1.1.2-linux-x64.tar.gz"
+        },
+        {
+          "name": "YotsubaShader-1.1.2-osx-arm64.tar.gz",
+          "size": 55983869,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.2/YotsubaShader-1.1.2-osx-arm64.tar.gz"
+        },
+        {
+          "name": "YotsubaShader-1.1.2-osx-x64.tar.gz",
+          "size": 58187820,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.2/YotsubaShader-1.1.2-osx-x64.tar.gz"
+        },
+        {
+          "name": "YotsubaShader-1.1.2-win-arm64.zip",
+          "size": 58724524,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.2/YotsubaShader-1.1.2-win-arm64.zip"
+        },
+        {
+          "name": "YotsubaShader-1.1.2-win-x64.zip",
+          "size": 60545864,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.2/YotsubaShader-1.1.2-win-x64.zip"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.0",
+      "name": "Yotsuba Shader V1.1.0",
+      "date": "2026-12-18T12:35:28Z",
+      "prerelease": false,
+      "url": "https://github.com/KMemphis/YotsubaShader/releases/tag/v1.1.0",
+      "author": "KMemphis",
+      "body": "## What's Changed\n* A plugin for Unity has been added. Includes support for ShaderLab and… by @KMemphis in https://github.com/KMemphis/YotsubaShader/pull/88\n\nComplete Unity plugin integration and register SPIR-V generator ID\n\n- Register YotsubaShader's SPIR-V generator ID (52, tool version 1.7)\n  in the module header and update the serialization header test.\n- Add Unity (ShaderLab and Compute) to plugin-smoke CI across all six\n  RIDs: stage it, compile the smoke shader for it and verify output.\n- Skip NuGet lookups when a staged plugin already matches the CLI\n  version, so CI can test plugins before they are published.\n- Document the Unity target/plugin in README and RELEASING, and update\n  the staging and verification script examples.\n\nVerified with SpirVSerializationTests (9/9), pack_release.sh plus\nverify_release.py (27 packages including YotsubaShader.Extensions.Unity),\nand plugin smoke tests for fna, monogame, kni and unity.\n\n**Full Changelog**: https://github.com/KMemphis/YotsubaShader/compare/7ddbfae3e3a7c8f4fb7e21c5bf74f4cc56fa412c...v1.1.0\n",
+      "assets": [
+        {
+          "name": "RELEASES-linux-arm64",
+          "size": 198,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/RELEASES-linux-arm64"
+        },
+        {
+          "name": "RELEASES-linux-x64",
+          "size": 194,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/RELEASES-linux-x64"
+        },
+        {
+          "name": "RELEASES-osx-arm64",
+          "size": 194,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/RELEASES-osx-arm64"
+        },
+        {
+          "name": "RELEASES-osx-x64",
+          "size": 190,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/RELEASES-osx-x64"
+        },
+        {
+          "name": "RELEASES-win-arm64",
+          "size": 194,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/RELEASES-win-arm64"
+        },
+        {
+          "name": "RELEASES-win-x64",
+          "size": 190,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/RELEASES-win-x64"
+        },
+        {
+          "name": "releases.linux-arm64.json",
+          "size": 820,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/releases.linux-arm64.json"
+        },
+        {
+          "name": "releases.linux-x64.json",
+          "size": 813,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/releases.linux-x64.json"
+        },
+        {
+          "name": "releases.osx-arm64.json",
+          "size": 813,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/releases.osx-arm64.json"
+        },
+        {
+          "name": "releases.osx-x64.json",
+          "size": 807,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/releases.osx-x64.json"
+        },
+        {
+          "name": "releases.win-arm64.json",
+          "size": 813,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/releases.win-arm64.json"
+        },
+        {
+          "name": "releases.win-x64.json",
+          "size": 807,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/releases.win-x64.json"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-linux-arm64.AppImage",
+          "size": 180210184,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/Yotsuba-Shader-Hub-linux-arm64.AppImage"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-linux-x64.AppImage",
+          "size": 182569464,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/Yotsuba-Shader-Hub-linux-x64.AppImage"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-osx-arm64.pkg",
+          "size": 180907391,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/Yotsuba-Shader-Hub-osx-arm64.pkg"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-osx-x64.pkg",
+          "size": 183561736,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/Yotsuba-Shader-Hub-osx-x64.pkg"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-win-arm64.exe",
+          "size": 189242542,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/Yotsuba-Shader-Hub-win-arm64.exe"
+        },
+        {
+          "name": "Yotsuba-Shader-Hub-win-x64.exe",
+          "size": 193050702,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/Yotsuba-Shader-Hub-win-x64.exe"
+        },
+        {
+          "name": "YotsubaShader-1.1.0-linux-arm64.tar.gz",
+          "size": 56323751,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader-1.1.0-linux-arm64.tar.gz"
+        },
+        {
+          "name": "YotsubaShader-1.1.0-linux-x64.tar.gz",
+          "size": 58508241,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader-1.1.0-linux-x64.tar.gz"
+        },
+        {
+          "name": "YotsubaShader-1.1.0-osx-arm64.tar.gz",
+          "size": 55943446,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader-1.1.0-osx-arm64.tar.gz"
+        },
+        {
+          "name": "YotsubaShader-1.1.0-osx-x64.tar.gz",
+          "size": 58155690,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader-1.1.0-osx-x64.tar.gz"
+        },
+        {
+          "name": "YotsubaShader-1.1.0-win-arm64.zip",
+          "size": 58702585,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader-1.1.0-win-arm64.zip"
+        },
+        {
+          "name": "YotsubaShader-1.1.0-win-x64.zip",
+          "size": 60523925,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader-1.1.0-win-x64.zip"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.0.6-linux-arm64-full.nupkg",
+          "size": 179371010,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.0.6-linux-arm64-full.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.0.6-linux-x64-full.nupkg",
+          "size": 181793357,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.0.6-linux-x64-full.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.0.6-osx-arm64-full.nupkg",
+          "size": 183394402,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.0.6-osx-arm64-full.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.0.6-osx-x64-full.nupkg",
+          "size": 186295204,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.0.6-osx-x64-full.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.0.6-win-arm64-full.nupkg",
+          "size": 183019936,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.0.6-win-arm64-full.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.0.6-win-x64-full.nupkg",
+          "size": 185221921,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.0.6-win-x64-full.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.1.0-linux-arm64-delta.nupkg",
+          "size": 34119459,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.1.0-linux-arm64-delta.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.1.0-linux-arm64-full.nupkg",
+          "size": 179422288,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.1.0-linux-arm64-full.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.1.0-linux-x64-delta.nupkg",
+          "size": 3834278,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.1.0-linux-x64-delta.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.1.0-linux-x64-full.nupkg",
+          "size": 181813194,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.1.0-linux-x64-full.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.1.0-osx-arm64-delta.nupkg",
+          "size": 3407339,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.1.0-osx-arm64-delta.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.1.0-osx-arm64-full.nupkg",
+          "size": 183424022,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.1.0-osx-arm64-full.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.1.0-osx-x64-delta.nupkg",
+          "size": 3407311,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.1.0-osx-x64-delta.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.1.0-osx-x64-full.nupkg",
+          "size": 186324819,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.1.0-osx-x64-full.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.1.0-win-arm64-delta.nupkg",
+          "size": 9007962,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.1.0-win-arm64-delta.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.1.0-win-arm64-full.nupkg",
+          "size": 183063726,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.1.0-win-arm64-full.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.1.0-win-x64-delta.nupkg",
+          "size": 9612685,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.1.0-win-x64-delta.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-1.1.0-win-x64-full.nupkg",
+          "size": 185265742,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-1.1.0-win-x64-full.nupkg"
+        },
+        {
+          "name": "YotsubaShader.Hub-osx-arm64-Portable.zip",
+          "size": 183016494,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-osx-arm64-Portable.zip"
+        },
+        {
+          "name": "YotsubaShader.Hub-osx-x64-Portable.zip",
+          "size": 185694316,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-osx-x64-Portable.zip"
+        },
+        {
+          "name": "YotsubaShader.Hub-win-arm64-Portable.zip",
+          "size": 182955478,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-win-arm64-Portable.zip"
+        },
+        {
+          "name": "YotsubaShader.Hub-win-x64-Portable.zip",
+          "size": 185157494,
+          "url": "https://github.com/KMemphis/YotsubaShader/releases/download/v1.1.0/YotsubaShader.Hub-win-x64-Portable.zip"
+        }
+      ]
+    },
     {
       "tag": "v1.0.6",
       "name": "Yotsuba Shader V1.0.6",
@@ -1659,7 +2052,7 @@
     {
       "login": "KMemphis",
       "url": "https://github.com/KMemphis",
-      "commits": 43
+      "commits": 64
     }
   ]
 }
