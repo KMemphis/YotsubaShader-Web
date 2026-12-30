@@ -8,5 +8,8 @@ videos/*/*.mp4 # too big for git: publish them with the site (or host on YouTube
 content/assets/advanced/**/*.mp4
 content/assets/expert/**/*.mp4
 content/assets/production/**/*.mp4
-audio/*/production/*.mp3
-audio/*/production/**/*.mp3
+audio/*/production/*/*.mp3
+!audio/*/production/*/*.hlsl.mp3
+!audio/*/production/*/*.msl.mp3
+!audio/*/production/*/*.wgsl.mp3
+!audio/*/production/*/*.spirv.mp3

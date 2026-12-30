@@ -126,11 +126,12 @@ Then add `video: ep01` to the first chapter that video covers, in both languages
 
 GitHub Pages gives 1 GB per site, and the videos and the narration are more than that. `lib/media.mjs` says which site serves each file:
 
-- The videos of `advanced`, `expert` and `production`, and the narration of `production`, are in the repo `KMemphis/YotsubaShader.Resources`, not in this one.
+- The videos of `advanced`, `expert` and `production`, and the narration of the engine pages of `production`, are in the repo `KMemphis/YotsubaShader.Resources`, not in this one.
 - The narration of the other sections, except `get-started`, is published by the main site in `/learn-audio/`.
+- `get-started`, and the other code styles of `production`, stay in learn. Pages with the same narration share one file.
 - `npm run dev` uses the local files.
 
-After a new video or new narration of `production`, copy them and push that repo first, and this one after:
+After a new video or new narration of those pages, copy them and push that repo first, and this one after:
 
 ```bash
 node tools/publish-media.mjs <folder of the Resources checkout>

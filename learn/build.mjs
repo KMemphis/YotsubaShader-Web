@@ -5,6 +5,7 @@
 //   SITE_URL=https://learn.yotsubashader.com node build.mjs
 
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
@@ -256,9 +257,15 @@ function build() {
   const here = (base, at) => (from) => local || !remote(`${at}/${path.relative(base, from).split(path.sep).join('/')}`);
   copyDir(path.join(CONTENT, 'assets'), path.join(DIST, 'assets'), here(path.join(CONTENT, 'assets'), '/assets'));
   copyDir(AUDIO, path.join(DIST, 'audio'), here(AUDIO, '/audio'));
+  const same = new Map(), first = new Map(); // pages of several engines with the same narration share one file
+  if (!local && fs.existsSync(AUDIO)) for (const f of fs.readdirSync(path.join(DIST, 'audio'), { recursive: true }).map(String).sort()) {
+    if (!f.endsWith('.mp3')) continue;
+    const file = path.join(DIST, 'audio', f), hash = createHash('sha1').update(fs.readFileSync(file)).digest('hex'), url = '/audio/' + f.split(path.sep).join('/');
+    if (first.has(hash)) { same.set(url, first.get(hash)); fs.rmSync(file); } else first.set(hash, url);
+  }
   if (!local && fs.existsSync(AUDIO)) for (const f of fs.readdirSync(AUDIO, { recursive: true })) { // the timing files stay here and point to the narration
     if (!String(f).endsWith('.json')) continue;
-    const t = JSON.parse(fs.readFileSync(path.join(AUDIO, f), 'utf8')), src = t.src && remote(t.src);
+    const t = JSON.parse(fs.readFileSync(path.join(AUDIO, f), 'utf8')), src = t.src && (remote(t.src) ?? same.get(t.src));
     if (src) write(path.join('audio', String(f)), JSON.stringify({ ...t, src }));
   }
   copyDir(VIDEOS, path.join(DIST, 'videos'));

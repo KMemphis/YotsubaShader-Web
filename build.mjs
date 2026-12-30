@@ -25,7 +25,7 @@ import syntaxes from './src/pages/syntaxes.mjs';
 import technologies from './src/pages/technologies.mjs';
 import community from './src/pages/community.mjs';
 import playground from './src/pages/playground.mjs';
-import { SITE_AUDIO } from './learn/lib/media.mjs';
+import { isSite } from './learn/lib/media.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
@@ -158,9 +158,9 @@ function build() {
   fs.rmSync(DIST, { recursive: true, force: true });
   copyDir(STATIC, DIST);
   // Narration of learn.yotsubashader.com that does not fit in its own GitHub Pages site (learn/lib/media.mjs).
-  for (const lang of ['en', 'es']) for (const s of SITE_AUDIO) {
-    const from = path.join(ROOT, 'learn', 'audio', lang, s);
-    if (!args.has('--serve') && fs.existsSync(from)) fs.cpSync(from, path.join(DIST, 'learn-audio', lang, s), { recursive: true, filter: (f) => !f.endsWith('.json') });
+  const audio = path.join(ROOT, 'learn', 'audio');
+  if (!args.has('--serve') && fs.existsSync(audio)) for (const f of fs.readdirSync(audio, { recursive: true })) {
+    if (isSite('/audio/' + String(f).split(path.sep).join('/'))) fs.cpSync(path.join(audio, f), path.join(DIST, 'learn-audio', f));
   }
 
   const missing = Object.values(SYNTAX_META).filter((m) => !fs.existsSync(path.join(REPO_DIR, repoPath(m.project))));
