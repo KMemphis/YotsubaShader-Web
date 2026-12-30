@@ -43,6 +43,8 @@
   })));
   const setStyle = (style, persist) => {
     if (persist) store.set('ys-style', style);
+    const only = document.documentElement.dataset.only?.split(' '); // the styles that this engine accepts
+    if (only && !only.includes(style)) style = only[0];
     document.documentElement.dataset.code = style;
     document.dispatchEvent(new CustomEvent('codestyle', { detail: style }));
     groups.forEach((g) => {
@@ -64,6 +66,24 @@
   /* route (XNA, Godot...): remember the explicit choice; if the reader is in another route, offer to switch */
   const here = document.body.dataset.route;
   $$('#route-pick a').forEach((a) => a.addEventListener('click', () => store.set('ys-route', a.dataset.route)));
+  // Home: each tutorial of the learning path remembers what was read and opens the last chapter visited.
+  $$('.step').forEach((el) => {
+    let seen = [];
+    try { seen = JSON.parse(store.get('ys-seen') || '[]'); } catch {}
+    const base = el.dataset.step, routes = (el.dataset.routes || '').split(' ').filter(Boolean), mine = seen.filter((p) => p.startsWith(base));
+    if (!mine.length) return;
+    // the same chapter in two engines counts once
+    const n = new Set(mine.map((p) => { const a = p.slice(base.length).split('/').filter(Boolean); if (routes.includes(a[0])) a.shift(); return a.join('/'); })).size, total = +el.dataset.total;
+    const go = $('.step-go', el), read = $('.step-read', el);
+    el.classList.add('started');
+    if (go) { go.textContent = go.dataset.go; go.href = mine[mine.length - 1]; }
+    // the button of each engine opens the last chapter read in that engine (the default one has no folder of its own)
+    $$('.engine-btn', el).forEach((a) => {
+      const last = mine.filter((p) => a.pathname === base ? !routes.includes(p.slice(base.length).split('/')[0]) : p.startsWith(a.pathname)).pop();
+      if (last) a.href = last;
+    });
+    read.textContent = read.dataset.text.replace('{a}', Math.min(n, total)).replace('{b}', total); read.hidden = false;
+  });
   $$('a[data-pick-route]').forEach((a) => a.addEventListener('click', () => store.set('ys-route', a.dataset.pickRoute)));
   // narrow screens: the route pills scroll sideways, so bring the current one into view
   const current = $('#route-pick a[aria-current]');
@@ -168,6 +188,31 @@
     }
   }
 
+  /* home: the looping videos load when they are near and play only while they are on screen */
+  const loops = $$('video[data-loop]');
+  if (loops.length) {
+    let on = !matchMedia('(prefers-reduced-motion: reduce)').matches && store.get('ys-loops') !== 'off';
+    const visible = new Set(), still = new Map();
+    // the still picture first: a video starts to load when every picture on screen has arrived
+    const picture = (v) => { if (!still.has(v)) { v.poster = v.dataset.poster; const i = new Image(); i.src = v.dataset.poster; still.set(v, i.decode().catch(() => {})); } return still.get(v); };
+    const play = (v) => Promise.all([...visible].map(picture)).then(() => { if (!on || !visible.has(v)) return; if (!v.src) v.src = v.dataset.src; v.muted = true; v.play().catch(() => {}); });
+    const near = new IntersectionObserver((all) => all.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) { picture(v); near.unobserve(v); } }), { rootMargin: '600px' });
+    const seen = new IntersectionObserver((all) => all.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) { visible.add(v); if (on) play(v); } else { visible.delete(v); v.pause(); } }), { threshold: 0.1 });
+    loops.forEach((v) => { near.observe(v); seen.observe(v); });
+    const b = $('#loops-toggle'), label = () => (b.textContent = on ? b.dataset.pause : b.dataset.play);
+    if (b) { b.hidden = false; label(); b.addEventListener('click', () => { on = !on; store.set('ys-loops', on ? 'on' : 'off'); label(); visible.forEach((v) => (on ? play(v) : v.pause())); }); }
+  }
+
+  /* videos inside a chapter: each one starts from the beginning when it comes into view, and stops when it leaves */
+  const clips = $$('.article video[loop]');
+  if (clips.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver((all) => all.forEach(({ target: v, isIntersecting }) => {
+      if (!isIntersecting) return v.pause();
+      if (v.paused) { v.currentTime = 0; v.play().catch(() => {}); }
+    }), { threshold: 0.45 });
+    clips.forEach((v) => seen.observe(v));
+  }
+
   /* listen to the page: audio from tts.mjs + word-by-word highlight */
   const listen = $('#listen');
   if (listen) {
@@ -179,11 +224,27 @@
       label.textContent = { idle: ui.listen, loading: ui.loading, playing: ui.pause, paused: ui.resume, error: ui.error }[st];
     };
     setState('idle');
+    const perStyle = JSON.parse(listen.dataset.styles || 'null');
+    const codeStyle = () => document.documentElement.dataset.code || 'glsl';
+    const voice = () => ({ audio: listen.dataset.src, ...perStyle?.[codeStyle()], style: codeStyle() });
+    const forget = () => { audio = null; words = []; byBlock = new Map(); cur = active = -1; };
+    if (perStyle) {
+      listen.hidden = !voice().audio;
+      document.addEventListener('codestyle', () => {
+        listen.hidden = !voice().audio;
+        if (!audio) return;
+        audio.pause(); cancelAnimationFrame(raf); show(-1); forget(); setState('idle');
+        document.body.classList.remove('is-listening');
+        document.dispatchEvent(new CustomEvent('narration:stop'));
+      });
+    }
     ['wheel', 'touchmove', 'keydown'].forEach((ev) => addEventListener(ev, () => (lastUserScroll = Date.now()), { passive: true }));
 
     const build = (meta) => {
       // one entry per word: its time is its block's time spread over the words by length
+      const style = codeStyle();
       $$('.article .w[data-b]').forEach((el) => {
+        for (let v = el.closest('[data-s]'); v; v = v.parentElement.closest('[data-s]')) if (!v.dataset.s.split(' ').includes(style)) return; // text of another style
         const b = +el.dataset.b;
         if (!byBlock.has(b)) byBlock.set(b, []);
         byBlock.get(b).push(el);
@@ -233,7 +294,10 @@
       starting = true;
       setState('loading');
       try {
-        const meta = await (await fetch(listen.dataset.src)).json();
+        // pages in five code styles have a voice, and sometimes an animation, for each one
+        const own = voice();
+        const [meta, own2] = await Promise.all([fetch(own.audio).then((r) => r.json()), own.stage ? fetch(own.stage).then((r) => r.json()) : null]);
+        if (own.style !== codeStyle()) return setState('idle'); // the style changed while it was loading
         build(meta);
         audio = new Audio(meta.src);
         audio.preload = 'auto';
@@ -244,13 +308,13 @@
         audio.addEventListener('error', () => { cancelAnimationFrame(raf); setState('error'); });
         document.body.classList.add('is-listening');
         // the stage (stage.js) follows the same audio: it gets the audio element and every word with its start time
-        document.dispatchEvent(new CustomEvent('narration:start', { detail: { audio, words: words.map(({ el, start }) => ({ el, start })) } }));
+        document.dispatchEvent(new CustomEvent('narration:start', { detail: { audio, words: words.map(({ el, start }) => ({ el, start })), scenes: own2?.scenes } }));
         await audio.play();
       } catch { setState('error'); } finally { starting = false; }
     };
 
     listen.addEventListener('click', () => {
-      if (!audio || listen.dataset.state === 'error') { audio = null; words = []; byBlock = new Map(); cur = active = -1; return start(); }
+      if (!audio || listen.dataset.state === 'error') { forget(); return start(); }
       if (audio.paused) audio.play(); else audio.pause();
     });
     // click any spoken word to jump there

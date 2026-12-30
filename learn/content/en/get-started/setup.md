@@ -53,11 +53,18 @@ Notice that `MyShaders` is a C# library like any other. That is the nice thing a
 
 The Yotsuba Shader Hub installs the compiler and the plugin for your engine in a few clicks, and it checks that everything is in place. You do not need to type any command for it.
 
-Download the installer from the [latest release](https://github.com/KMemphis/YotsubaShader/releases/latest) and open it:
+Download the installer for your system and open it:
 
-- **macOS:** `Yotsuba-Shader-Hub-osx-arm64.pkg` (Apple silicon) or `Yotsuba-Shader-Hub-osx-x64.pkg` (Intel).
-- **Windows:** `Yotsuba-Shader-Hub-win-x64.exe` (or `win-arm64`).
-- **Linux:** `Yotsuba-Shader-Hub-linux-x64.AppImage` (or `linux-arm64`). Make it executable and run it.
+| System | File |
+| --- | --- |
+| Windows (most computers) | [Yotsuba-Shader-Hub-win-x64.exe](https://github.com/KMemphis/Yotsuba-Shader-Hub/releases/latest/download/Yotsuba-Shader-Hub-win-x64.exe) |
+| Windows with an ARM processor | [Yotsuba-Shader-Hub-win-arm64.exe](https://github.com/KMemphis/Yotsuba-Shader-Hub/releases/latest/download/Yotsuba-Shader-Hub-win-arm64.exe) |
+| macOS with Apple Silicon | [Yotsuba-Shader-Hub-osx-arm64.pkg](https://github.com/KMemphis/Yotsuba-Shader-Hub/releases/latest/download/Yotsuba-Shader-Hub-osx-arm64.pkg) |
+| macOS with Intel | [Yotsuba-Shader-Hub-osx-x64.pkg](https://github.com/KMemphis/Yotsuba-Shader-Hub/releases/latest/download/Yotsuba-Shader-Hub-osx-x64.pkg) |
+| Linux x64 | [Yotsuba-Shader-Hub-linux-x64.AppImage](https://github.com/KMemphis/Yotsuba-Shader-Hub/releases/latest/download/Yotsuba-Shader-Hub-linux-x64.AppImage) |
+| Linux ARM | [Yotsuba-Shader-Hub-linux-arm64.AppImage](https://github.com/KMemphis/Yotsuba-Shader-Hub/releases/latest/download/Yotsuba-Shader-Hub-linux-arm64.AppImage) |
+
+The links always download the most recent version. On Linux, make the file executable before you open it.
 
 Use the installer, not the portable zip. If macOS or Windows warns that it comes from an unidentified developer, open it anyway: on macOS, right-click the app and choose **Open**; on Windows, choose **More info** and then **Run anyway**.
 

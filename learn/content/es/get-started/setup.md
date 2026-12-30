@@ -53,11 +53,18 @@ Mira que `MisShaders` es una librería de C# como cualquier otra. Eso es lo buen
 
 El Yotsuba Shader Hub instala el compilador y el plugin de tu motor en unos clics, y comprueba que todo quede en su sitio. No necesitas escribir ningún comando.
 
-Descarga el instalador de la [última versión](https://github.com/KMemphis/YotsubaShader/releases/latest) y ábrelo:
+Descarga el instalador de tu sistema y ábrelo:
 
-- **macOS:** `Yotsuba-Shader-Hub-osx-arm64.pkg` (Apple silicon) o `Yotsuba-Shader-Hub-osx-x64.pkg` (Intel).
-- **Windows:** `Yotsuba-Shader-Hub-win-x64.exe` (o `win-arm64`).
-- **Linux:** `Yotsuba-Shader-Hub-linux-x64.AppImage` (o `linux-arm64`). Dale permiso de ejecución y ábrelo.
+| Sistema | Archivo |
+| --- | --- |
+| Windows (la mayoría de los equipos) | [Yotsuba-Shader-Hub-win-x64.exe](https://github.com/KMemphis/Yotsuba-Shader-Hub/releases/latest/download/Yotsuba-Shader-Hub-win-x64.exe) |
+| Windows con procesador ARM | [Yotsuba-Shader-Hub-win-arm64.exe](https://github.com/KMemphis/Yotsuba-Shader-Hub/releases/latest/download/Yotsuba-Shader-Hub-win-arm64.exe) |
+| macOS con Apple Silicon | [Yotsuba-Shader-Hub-osx-arm64.pkg](https://github.com/KMemphis/Yotsuba-Shader-Hub/releases/latest/download/Yotsuba-Shader-Hub-osx-arm64.pkg) |
+| macOS con Intel | [Yotsuba-Shader-Hub-osx-x64.pkg](https://github.com/KMemphis/Yotsuba-Shader-Hub/releases/latest/download/Yotsuba-Shader-Hub-osx-x64.pkg) |
+| Linux x64 | [Yotsuba-Shader-Hub-linux-x64.AppImage](https://github.com/KMemphis/Yotsuba-Shader-Hub/releases/latest/download/Yotsuba-Shader-Hub-linux-x64.AppImage) |
+| Linux ARM | [Yotsuba-Shader-Hub-linux-arm64.AppImage](https://github.com/KMemphis/Yotsuba-Shader-Hub/releases/latest/download/Yotsuba-Shader-Hub-linux-arm64.AppImage) |
+
+Los enlaces descargan siempre la versión más reciente. En Linux, dale permiso de ejecución al archivo antes de abrirlo.
 
 Usa el instalador, no el zip portable. Si macOS o Windows avisan de que viene de un desarrollador no identificado, ábrelo igualmente: en macOS, clic derecho sobre la app y **Abrir**; en Windows, **Más información** y luego **Ejecutar de todas formas**.
 

@@ -26,6 +26,7 @@ export function applyRoute(body, routeIds, text) {
   const { vars = {}, macros = {} } = text || {};
   const missing = new Set();
   const expand = (name, argStr) => {
+    if (/^(glsl|hlsl|msl|wgsl|spirv)$/.test(name)) return null; // {{hlsl msl: text}} belongs to the code styles (lib/markdown.mjs)
     const args = argStr.trim() ? argStr.trim().split(/\s+/) : [];
     if (name in macros) return typeof macros[name] === 'function' ? macros[name](...args) : macros[name].replace(/\$(\d)/g, (_, n) => args[n - 1] ?? '');
     if (name in vars) return vars[name];

@@ -52,6 +52,21 @@ links between chapters (`[text](../reference/compile.md#targets)`, validated at 
 ```
 ````
 
+## Sections written once, shown in five styles
+
+`first: 0` in a section of `site.config.mjs` numbers its introduction 0, so the first real chapter is 1 (`expert`, whose text cites chapter numbers).
+
+A section with `styles: true` in `site.config.mjs` (today, `advanced` and `expert`) is written only in the GLSL style. `lib/adv-styles.mjs` makes the HLSL, MSL, WGSL and SPIR-V versions at build time, and the style selector of the page changes all of them together:
+
+- Code blocks and `` `code` `` words change by themselves.
+- `⟦fract⟧` is a function name in a title or in plain text.
+- `{{hlsl msl: A sentence for these styles.}}` is a text that other styles do not show. Put it at the end of a paragraph: the animations count the sentences.
+- In `stage/`, the texts and the code change too. `{ style: { hlsl: 'b0', default: '0' } }` writes one by hand.
+
+Every style has its own audio (`light.spirv.mp3`), only when it says something different. `tts.mjs` reads again only the paragraphs that change and cuts the rest out of the GLSL audio, so generate that one first.
+
+After changing a shader, compile it in the five styles and compare the pictures.
+
 ## Routes (one Get Started per engine)
 
 `content/<lang>/get-started/*.md` is a single source rendered once per route: MonoGame (default URLs), `/kni/`, `/fna/`, `/godot/`, `/unity/`, `/raylib/` and `/silknet/`. Routes live in `ROUTES` and `ROUTE_TEXT` in `site.config.mjs`; the engine is resolved in `lib/routes.mjs`.
@@ -106,6 +121,20 @@ node automation/publish-video.mjs ep01 "¿Qué es un shader?" es
 ```
 
 Then add `video: ep01` to the first chapter that video covers, in both languages. The `.mp4` files are git-ignored (too big); deploy them with the site.
+
+## Big files
+
+GitHub Pages gives 1 GB per site, and the videos and the narration are more than that. `lib/media.mjs` says which site serves each file:
+
+- The videos of `advanced`, `expert` and `production`, and the narration of `production`, are in the repo `KMemphis/YotsubaShader.Resources`, not in this one.
+- The narration of the other sections, except `get-started`, is published by the main site in `/learn-audio/`.
+- `npm run dev` uses the local files.
+
+After a new video or new narration of `production`, copy them and push that repo first, and this one after:
+
+```bash
+node tools/publish-media.mjs <folder of the Resources checkout>
+```
 
 ## Listen stage (motion graphics while a page is read aloud)
 
@@ -162,6 +191,15 @@ A stage has two parts:
    - Cues outside `:::xna` / `:::godot` blocks give every route the scene. A chapter whose text differs per route (`visor`, `next-steps`) puts
      route-specific cues inside the blocks (`x_…`, `g_…`): the build keeps only the scenes whose cue is on that route's page.
    - Phrases are matched as whole words, so write them the way they are spoken (inline code is spoken, tables and code blocks are not).
+
+   - **Scenes without cue lines** (sections `advanced` and `expert`): a scene has `from: '#12'` and its beats are `'#12.1'`: block 12 of the narration (the page's
+     `data-b`), second sentence. `'#12.1~0.5'` is half way through that sentence and `'#12+0.6'` is 0.6 s after it starts. The numbers belong to the
+     narration, so **a change in the text of a chapter means new audio (`node tts.mjs --batch`) and a look at the numbers of its stage**.
+   - The kinds in `static/js/stage-3d.js` (loaded only by these pages): `model` (dragon, sword or jar with stacked shaders), `plane`, `graph` (curves
+     with a point that reads input and output), `vec` (arrows on a surface), `flow` (boxes and arrows), `rows` (a table that fills in), `dial` and
+     `clip` (a Shader Viewer recording). `lib/stage-kit.mjs` has the short helpers: `kick`, `say`, `slot`, `row`, `model`, `chain`, `clip`.
+   - `clip('light', [['#19', 'choose'], …])` ties a sentence to an action of the recording. The seconds of every action are in `lib/clips.json` (`lib/clips-expert.json` for `expert`, where the helper is `see('particles', …)`), so
+     a new recording needs its new times there. An item's `dur` is the length of its fade in; a recording's length is `len`.
 
 The build fails if a cue has no scene. A beat phrase that is not in the narration is reported in the browser console when Listen starts.
 The stage only appears on pages whose audio is up to date (the same rule as the Listen button).

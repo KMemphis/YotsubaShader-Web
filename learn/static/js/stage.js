@@ -24,6 +24,8 @@
   const easeIO = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   const prog = (t, a, d = 0.6) => (reduce.matches ? (t >= a ? 1 : 0) : clamp((t - a) / d));
   const lerp = (a, b, k) => a + (b - a) * k;
+  /** the size at which the longest line of these codes fits in the panel (the CSS uses the smaller of this and its own size) */
+  const fitCode = (el, ...codes) => el.style.setProperty('--fit', `${(80 / 0.61 / Math.max(...codes.flatMap((c) => c.split('\n').map((l) => l.length)))).toFixed(3)}cqw`);
   const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, '');
   const DPR = () => Math.min(window.devicePixelRatio || 1, 2);
@@ -75,6 +77,7 @@
   KINDS.code = KINDS.term = (spec, api) => {
     const el = h('div', 's-code' + (spec.k === 'term' ? ' term' : '') + (spec.cls ? ' ' + spec.cls : ''));
     if (spec.code.title) el.append(h('div', 's-code-title', spec.code.title));
+    fitCode(el, spec.code.code);
     const pre = h('pre'), lines = [];
     for (const html of spec.code.lines) {
       const ln = h('div', 'ln'), src = h('span', 'src', html);
@@ -118,7 +121,8 @@
 
   /* a row or a slot (items on top of each other) */
   KINDS.row = (spec, api) => group('s-row', spec, api);
-  KINDS.slot = (spec, api) => group('s-slot', spec, api);
+  // in a slot, a text leaves before the next one enters: two texts are never seen on top of each other
+  KINDS.slot = (spec, api) => group('s-slot', { ...spec, items: spec.items.map((i) => (i.k === 'text' ? { ...i, early: true } : i)) }, api);
   function group(cls, spec, api) {
     const el = h('div', cls + (spec.cls ? ' ' + spec.cls : ''));
     const kids = (spec.items || []).map((s) => item(s, { ...api, world: false }));
@@ -1004,6 +1008,7 @@
     const tEl = titleA || titleB ? h('div', 's-code-title', `<span class="ta">${titleA || ''}</span><span class="tb">${titleB || ''}</span>`) : null;
     if (tEl) el.append(tEl);
     const pre = h('pre'); el.append(pre);
+    fitCode(el, spec.from.code, spec.to.code);
     const A = spec.from.code.replace(/\n$/, '').split('\n'), B = spec.to.code.replace(/\n$/, '').split('\n');
     const LA = spec.from.lines, LB = spec.to.lines;
     // longest common subsequence of lines (trimmed)
@@ -1052,6 +1057,9 @@
     };
   };
 
+  // more kinds for the pages that load stage-3d.js (the advanced tutorial)
+  if (window.stageKinds) Object.assign(KINDS, window.stageKinds({ clamp, ease, easeIO, prog, lerp, h, fit, DPR, C, rr, font, dot, canvasKind, item, reduce }));
+
   /* --------------------------------------------------------- items + scenes */
   function item(spec, api) {
     const make = KINDS[spec.k];
@@ -1082,7 +1090,7 @@
     return {
       el: wrap,
       render(t) {
-        const p = ease(prog(t, a, spec.dur || 0.6)), q = out === Infinity ? 0 : ease(prog(t, out, 0.45));
+        const p = ease(prog(t, a, spec.dur || 0.6)), q = out === Infinity ? 0 : spec.early ? ease(prog(t, out - 0.25, 0.25)) : ease(prog(t, out, 0.45));
         let o = p * (1 - q), P = null;
         if (K) { P = pose(t); o *= P.o; }
         wrap.style.opacity = o;
@@ -1105,6 +1113,7 @@
   }
 
   /* --------------------------------------------------------------- timeline */
+  let SCENES = DATA.scenes; // the ones of the chosen code style
   let audio = null, timeline = [], raf = 0, closed = false;
 
   function build(words) {
@@ -1125,16 +1134,22 @@
       const r = look(from, to);
       return r >= 0 ? r : look(from, seq.length);
     };
+    // moments given by number: { b: block, c: letters before the word } (lib/stage.mjs, bindSpeech)
+    const where = new Map();
+    seq.forEach((x, i) => { const b = +x.el.dataset.b; if (!where.has(b)) where.set(b, []); where.get(b).push(i); });
+    const locate = ({ b, c }) => { let n = 0; for (const i of where.get(b) || []) { if (n >= c) return i; n += seq[i].el.textContent.length; } return (where.get(b) || [-1])[0]; };
+    for (const s of SCENES) if (s.from) { const i = locate(s.from); if (i >= 0) cues.push({ id: s.id, at: i }); }
+    cues.sort((x, y) => x.at - y.at);
     cues.forEach((cue, i) => {
-      const scene = DATA.scenes.find((s) => s.id === cue.id);
+      const scene = SCENES.find((s) => s.id === cue.id);
       if (!scene) return;
       const next = cues[i + 1]?.at ?? seq.length;
       const start = i === 0 ? 0 : seq[cue.at]?.start ?? Infinity;
       const end = cues[i + 1] ? seq[next]?.start ?? Infinity : Infinity;
       const beats = { end: end - start };
       for (const [name, phrase] of Object.entries(scene.beats || {})) {
-        const j = typeof phrase === 'string' ? find(phrase, cue.at, next) : -1;
-        if (j < 0) { console.warn(`stage: beat "${name}" (“${phrase}”) of scene "${scene.id}" is not in the narration`); beats[name] = 0; }
+        const j = typeof phrase === 'string' ? find(phrase, cue.at, next) : phrase && phrase.b != null ? locate(phrase) : -1;
+        if (j < 0) { console.warn(`stage: beat "${name}" (“${typeof phrase === 'string' ? phrase : JSON.stringify(phrase)}”) of scene "${scene.id}" is not in the narration`); beats[name] = 0; }
         else beats[name] = seq[j].start - start;
       }
       const api = {
@@ -1212,6 +1227,7 @@
 
   document.addEventListener('narration:start', (e) => {
     audio = e.detail.audio;
+    SCENES = e.detail.scenes ?? DATA.scenes;
     closed = false;
     build(e.detail.words);
     audio.addEventListener('loadedmetadata', ticks);
@@ -1223,6 +1239,7 @@
     enter();
   });
 
+  document.addEventListener('narration:stop', () => { cancelAnimationFrame(raf); exit(); audio = null; });
   $('#stage-close').addEventListener('click', () => { closed = true; exit(); });
   // clicking the animation pauses / resumes the narration, like the Pause button
   $('#stage-screen').addEventListener('click', (e) => {

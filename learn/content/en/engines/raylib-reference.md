@@ -123,6 +123,12 @@ string name = args.Length > 0 ? args[0] : "Gradient";
 // Shaders that declare only the clock (a Clock with Seconds) read the seconds first; the others read width, height and seconds.
 bool clockOnly = name is "Plasma" or "Underwater";
 
+// The shaders and the photo are in the Tutorial folder. An editor runs the viewer from Viewer/bin, so go up until you find it.
+while (!Directory.Exists("MyShaders") && Directory.GetParent(Environment.CurrentDirectory) is { } parent)
+{
+    Environment.CurrentDirectory = parent.FullName;
+}
+
 Raylib.SetConfigFlags(ConfigFlags.ResizableWindow);
 Raylib.InitWindow(800, 450, name);
 

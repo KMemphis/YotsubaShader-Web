@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, highlight } from './highlight.mjs';
+import { inlineToStyle, onlyStyle, STYLE_ORDER, toStyle as anyStyle, variants } from './adv-styles.mjs';
 
 const LOGOS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'static', 'img', 'engines');
 
@@ -40,9 +41,14 @@ export function parseFrontmatter(src) {
 function inline(text, ctx) {
   const stash = [];
   const keep = (html) => `\u0000${stash.push(html) - 1}\u0000`;
-  let s = text.replace(/`([^`]+)`/g, (_, c) => keep(`<code>${esc(c)}</code>`));
+  // Sections with `styles` (site.config.mjs) are written in the GLSL style. `code` and ⟦fract⟧ (a function name in plain text) change with
+  // the chosen style, and {{hlsl msl: text}} is a text only for those styles.
+  if (ctx.styles) text = text.replace(/\{\{((?:glsl|hlsl|msl|wgsl|spirv)(?: \w+)*): ?([\s\S]*?)\}\}/g, (_, styles, inner) => keep(`<span data-s="${styles}">${inline(inner, ctx)}</span>`))
+    .replace(/⟦([^⟧]+)⟧/g, (_, c) => keep(variants((st) => esc(inlineToStyle(c, st, ctx.styles)))));
+  let s = text.replace(/`([^`]+)`/g, (_, c) => keep(ctx.styles ? variants((st) => `<code>${esc(inlineToStyle(c, st, ctx.styles))}</code>`) : `<code>${esc(c)}</code>`));
   s = esc(s);
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, alt, src, title) =>
+    /\.mp4$/.test(src) ? keep(`<video src="${ctx.resolveAsset(src)}" aria-label="${alt}" loop muted playsinline controls preload="metadata"></video>`) :
     keep(`<img src="${ctx.resolveAsset(src)}" alt="${alt}" loading="lazy"${title ? ` title="${title}"` : ''}>`),
   );
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
@@ -110,7 +116,7 @@ function tokenize(src) {
         else if (isBlank(l) && i + 1 < lines.length && (listRe.test(lines[i + 1]) && lines[i + 1].match(listRe)[1].length === base)) i++;
         else break;
       }
-      out.push({ t: 'list', ordered, items });
+      out.push({ t: 'list', ordered, start: parseInt(lm[2], 10) || 1, items });
       continue;
     }
     const para = [];
@@ -136,14 +142,16 @@ function codeBlock(tok, ctx) {
 }
 
 function render(tokens, ctx, headings) {
+  const toStyle = (code, st, lang) => (ctx.sampler ? anyStyle(code, st, lang).replace(/\b(Filtro|Filter)\b(?=[;,)])/g, ctx.sampler) : anyStyle(code, st, lang));
+  const styleList = ctx.only ?? STYLE_ORDER; // an engine may accept only some of the styles
   let html = '';
   for (let k = 0; k < tokens.length; k++) {
     const tk = tokens[k];
     switch (tk.t) {
       case 'h': {
         if (tk.level === 1) break; // title comes from frontmatter
-        const id = ctx.uniqueId(slugify(tk.text) || 'section');
-        if (tk.level === 2 || tk.level === 3) headings.push({ id, text: tk.text.replace(/`/g, ''), level: tk.level });
+        const id = ctx.uniqueId(slugify(tk.text) || 'section'), styled = ctx.styles && /⟦/.test(tk.text);
+        if (tk.level === 2 || tk.level === 3) headings.push({ id, text: tk.text.replace(/[`⟦⟧]/g, ''), level: tk.level, ...(styled && { html: inline(tk.text, ctx) }) });
         html += `<h${tk.level} id="${id}">${inline(tk.text, ctx)}<a class="anchor" href="#${id}" aria-label="${ctx.t.linkHere}">#</a></h${tk.level}>`;
         break;
       }
@@ -152,7 +160,7 @@ function render(tokens, ctx, headings) {
       case 'table': html += renderTable(tk.rows, ctx); break;
       case 'list': {
         const tag = tk.ordered ? 'ol' : 'ul';
-        html += `<${tag}>${tk.items
+        html += `<${tag}${tk.ordered && tk.start !== 1 ? ` start="${tk.start}"` : ''}>${tk.items
           .map((it) => {
             const inner = render(tokenize(it.join('\n')), ctx, headings);
             return `<li>${inner.replace(/^<p>([\s\S]*?)<\/p>(?=<(ul|ol)|$)/, '$1')}</li>`;
@@ -180,7 +188,7 @@ function render(tokens, ctx, headings) {
       case 'code': {
         if (tk.lang === 'buttons') {
           // ```buttons: one Markdown link per line, drawn as a row of buttons.
-          html += `<div class="buttons">${tk.code.split('\n').filter((l) => l.trim()).map((l) => inline(l.trim(), ctx).replace('<a ', '<a class="button" ')).join('')}</div>`;
+          html += `<div class="buttons">${tk.code.split('\n').filter((l) => l.trim() && !(/^\{\{(\w+): /.exec(l.trim()) && !styleList.includes(/^\{\{(\w+): /.exec(l.trim())[1]))).map((l) => inline(l.trim(), ctx).replace('<a ', '<a class="button" ')).join('')}</div>`;
           break;
         }
         if (tk.lang === 'routes') {
@@ -201,8 +209,12 @@ function render(tokens, ctx, headings) {
             .map((g, n) => `<button role="tab" type="button" data-tab="${n}" aria-selected="${n === 0}">${g.attrs.tab.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</button>`)
             .join('')}</div>${group.map((g, n) => `<div class="code-panel" role="tabpanel" data-tab="${n}"${n ? ' hidden' : ''}>${codeBlock(g, ctx)}</div>`).join('')}</div>`;
           void gid;
-        } else if (tk.attrs.style && STYLES[tk.attrs.style]) {
-          const group = [tk];
+        } else if (tk.attrs.for) {
+          // ```csharp for="msl spirv": a file that only those styles need. It is not said by the audio.
+          const of = tk.attrs.for.split(' ').filter((st) => styleList.includes(st));
+          if (of.length) html += `<div data-s="${of.join(' ')}">${codeBlock(tk, ctx)}</div>`;
+        } else if (tk.attrs.style && STYLES[tk.attrs.style] || (ctx.styles && !tk.attrs.plain && /^(csharp|bash)$/.test(tk.lang) && styleList.some((st) => toStyle(tk.code, st, ctx.styles) !== tk.code))) {
+          const group = tk.attrs.style ? [tk] : styleList.map((st) => ({ ...tk, attrs: { ...tk.attrs, style: st }, code: toStyle(tk.code, st, ctx.styles) }));
           while (tokens[k + 1]?.t === 'code' && tokens[k + 1].attrs.style && STYLES[tokens[k + 1].attrs.style]) group.push(tokens[++k]);
           ctx.usesStyles = true;
           html += `<div class="code-group" data-styles="${group.map((g) => g.attrs.style).join(' ')}"><div class="code-tabs" role="tablist" aria-label="${ctx.t.codeStyle}">${group
@@ -231,6 +243,6 @@ export function renderMarkdown(body, ctx) {
   };
   const headings = [];
   const html = render(tokenize(body), full, headings);
-  const text = html.replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
-  return { html, headings, text, usesStyles: full.usesStyles };
+  const text = (ctx.styles ? onlyStyle(html, ctx.only?.[0] ?? 'glsl') : html).replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
+  return { html, headings, text, usesStyles: full.usesStyles || !!ctx.styles };
 }

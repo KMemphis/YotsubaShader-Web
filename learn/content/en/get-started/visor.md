@@ -901,6 +901,12 @@ string name = args.Length > 0 ? args[0] : "Gradient";
 // Shaders that declare only the clock (a Clock with Seconds) read the seconds first; the others read width, height and seconds.
 bool clockOnly = name is "Plasma" or "Underwater";
 
+// The shaders and the photo are in the Tutorial folder. An editor runs the viewer from Viewer/bin, so go up until you find it.
+while (!Directory.Exists("MyShaders") && Directory.GetParent(Environment.CurrentDirectory) is { } parent)
+{
+    Environment.CurrentDirectory = parent.FullName;
+}
+
 Raylib.SetConfigFlags(ConfigFlags.ResizableWindow);
 Raylib.InitWindow(800, 450, name);
 
@@ -1303,6 +1309,12 @@ string name = args.Length > 0 ? args[0] : "Gradient";
 // Shaders that declare only the clock (a Clock with Seconds) read the seconds first; the others read width, height and seconds.
 bool clockOnly = name is "Plasma" or "Underwater";
 
+// The shaders and the photo are in the Tutorial folder. An editor runs the viewer from Viewer/bin, so go up until you find it.
+while (!Directory.Exists("MyShaders") && Directory.GetParent(Environment.CurrentDirectory) is { } parent)
+{
+    Environment.CurrentDirectory = parent.FullName;
+}
+
 var options = WindowOptions.Default with
 {
     Size = new Vector2D<int>(800, 450),
@@ -1432,6 +1444,12 @@ string name = args.Length > 0 ? args[0] : "Gradient";
 // Shaders that declare only the clock (a Clock with Seconds) read the seconds first; the others read width, height and seconds.
 bool clockOnly = name is "Plasma" or "Underwater";
 
+// The shaders and the photo are in the Tutorial folder. An editor runs the viewer from Viewer/bin, so go up until you find it.
+while (!Directory.Exists("MyShaders") && Directory.GetParent(Environment.CurrentDirectory) is { } parent)
+{
+    Environment.CurrentDirectory = parent.FullName;
+}
+
 var options = WindowOptions.Default with
 {
     Size = new Vector2D<int>(800, 450),
@@ -1557,6 +1575,12 @@ using Silk.NET.Windowing;
 
 string name = args.Length > 0 ? args[0] : "Gradient";
 
+// The shaders and the photo are in the Tutorial folder. An editor runs the viewer from Viewer/bin, so go up until you find it.
+while (!Directory.Exists("MyShaders") && Directory.GetParent(Environment.CurrentDirectory) is { } parent)
+{
+    Environment.CurrentDirectory = parent.FullName;
+}
+
 var options = WindowOptions.DefaultVulkan with
 {
     Size = new Vector2D<int>(800, 450),
@@ -1603,6 +1627,12 @@ using Buffer = Silk.NET.WebGPU.Buffer;
 string name = args.Length > 0 ? args[0] : "Gradient";
 // Shaders that declare only the clock (a Clock with Seconds) read the seconds first; the others read width, height and seconds.
 bool clockOnly = name is "Plasma" or "Underwater";
+
+// The shaders and the photo are in the Tutorial folder. An editor runs the viewer from Viewer/bin, so go up until you find it.
+while (!Directory.Exists("MyShaders") && Directory.GetParent(Environment.CurrentDirectory) is { } parent)
+{
+    Environment.CurrentDirectory = parent.FullName;
+}
 
 var options = WindowOptions.Default with
 {

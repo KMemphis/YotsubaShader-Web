@@ -3,18 +3,23 @@
 export const SITE = {
   url: process.env.SITE_URL || 'https://learn.yotsubashader.com',
   mainSite: 'https://yotsubashader.com',
+  sponsorUrl: 'https://github.com/sponsors/KMemphis', // donate button of the home page
   editUrl: null, // e.g. 'https://github.com/<org>/<repo>/edit/main/Web/learn/content' -> shows "Edit this page"
   defaultLang: 'en',
 };
 
 export const LANGS = { en: { label: 'English', html: 'en' }, es: { label: 'Español', html: 'es' } };
 
-// Section order = order in the home page and the top bar. `dir` is the folder under content/<lang>/.
+// Section order = order in the home page and the top bar. A section with `step` (its looping video in assets/home) is part of the learning path of the home page. `dir` is the folder under content/<lang>/.
 export const SECTIONS = [
-  { id: 'custom-engine', icon: 'cpu' },
-  { id: 'engines', icon: 'puzzle' },
+  // the learning path: four tutorials, in this order (`step`)
+  { id: 'get-started', icon: 'spark', routes: true, step: 'plasma' },
+  { id: 'advanced', icon: 'cube', styles: true, step: 'advanced' },
+  { id: 'expert', icon: 'layers', styles: true, first: 0, step: 'expert' },
+  { id: 'production', icon: 'layers', styles: true, first: 0, step: 'production' },
   { id: 'examples', icon: 'image', examples: true },
-  { id: 'get-started', icon: 'spark', routes: true },
+  { id: 'engines', icon: 'puzzle' },
+  { id: 'custom-engine', icon: 'cpu' },
   { id: 'reference', icon: 'book' },
   { id: 'api', icon: 'code' },
   // reached from the Get Started banner: not in the top bar nor in the home cards
@@ -36,16 +41,21 @@ export const ENGINES = [
 // Routes of the Get Started: the same chapters, one page per route. `prefix` is the URL folder under /<lang>/get-started/
 // (the default route has none, so its URLs never change). Text per route and language: `vars` ({{name}}) and `macros`
 // ({{name arg}}, with $1, $2), see lib/routes.mjs.
+// `styles`: the code styles that the engine accepts in the pages with many passes (see PAGE_ROUTE). None = the five. `sampler`: the name
+// that the engine asks for in the sampler of those styles.
 export const ROUTES = [
-  { id: 'monogame', prefix: '', default: true, groups: ['xna'], name: { en: 'MonoGame', es: 'MonoGame' }, hint: { en: 'MonoGame DesktopGL', es: 'MonoGame DesktopGL' } },
-  { id: 'kni', prefix: 'kni/', groups: ['xna'], name: { en: 'KNI', es: 'KNI' }, hint: { en: 'KNI with SDL2 and OpenGL', es: 'KNI con SDL2 y OpenGL' } },
-  { id: 'fna', prefix: 'fna/', groups: ['xna'], name: { en: 'FNA', es: 'FNA' }, hint: { en: 'FNA with SDL3', es: 'FNA con SDL3' } },
+  { id: 'monogame', prefix: '', default: true, groups: ['xna'], styles: ['glsl', 'spirv'], name: { en: 'MonoGame', es: 'MonoGame' }, hint: { en: 'MonoGame DesktopGL', es: 'MonoGame DesktopGL' } },
+  { id: 'kni', prefix: 'kni/', groups: ['xna'], styles: ['glsl', 'spirv'], name: { en: 'KNI', es: 'KNI' }, hint: { en: 'KNI with SDL2 and OpenGL', es: 'KNI con SDL2 y OpenGL' } },
+  { id: 'fna', prefix: 'fna/', groups: ['xna'], styles: ['glsl', 'spirv'], name: { en: 'FNA', es: 'FNA' }, hint: { en: 'FNA with SDL3', es: 'FNA con SDL3' } },
   { id: 'godot', prefix: 'godot/', groups: [], name: { en: 'Godot', es: 'Godot' }, hint: { en: 'Godot 4, GDScript and C#', es: 'Godot 4, GDScript y C#' } },
-  { id: 'unity', prefix: 'unity/', groups: [], name: { en: 'Unity', es: 'Unity' }, hint: { en: 'Unity 6, Built-In Render Pipeline', es: 'Unity 6, Built-In Render Pipeline' } },
+  { id: 'unity', prefix: 'unity/', groups: [], styles: ['hlsl', 'msl', 'wgsl'], sampler: 'linear_clamp', name: { en: 'Unity', es: 'Unity' }, hint: { en: 'Unity 6, Built-In Render Pipeline', es: 'Unity 6, Built-In Render Pipeline' } },
   { id: 'raylib', prefix: 'raylib/', groups: [], name: { en: 'raylib-cs', es: 'raylib-cs' }, hint: { en: 'raylib-cs with OpenGL 3.3', es: 'raylib-cs con OpenGL 3.3' } },
   { id: 'silknet', prefix: 'silknet/', groups: [], name: { en: 'Silk.NET', es: 'Silk.NET' }, hint: { en: 'Silk.NET with OpenGL, OpenGL ES, Vulkan or WebGPU', es: 'Silk.NET con OpenGL, OpenGL ES, Vulkan o WebGPU' } },
 ];
 
+// A section without `routes` can still have some pages with one version per engine: the ones with `routes: true` in the
+// frontmatter. PAGE_ROUTE is the version without a folder in its URL: /es/production/connect/ and /es/production/kni/connect/.
+export const PAGE_ROUTE = 'silknet';
 
 // The vertex struct fields, per route, language and code style. XNA: the two fields of the tutorial, numbered slots.
 // Godot: all the data Godot delivers per vertex, named exactly as Godot names it (the plugin reads the name).
@@ -161,13 +171,15 @@ const SHADER_ATTRS = {
   raylib: '[ShaderTargets(Target.OpenGL_33)]',
   silknet: '[ShaderTargets(Target.OpenGL_33 | Target.OpenGLES_30 | Target.Vulkan_13 | Target.WebGpu)]',
 };
-for (const [id, attrs] of Object.entries(SHADER_ATTRS)) for (const lang of ['en', 'es']) ROUTE_TEXT[id][lang].vars.shaderAttrs = attrs;
+for (const [id, attrs] of Object.entries(SHADER_ATTRS)) for (const lang of ['en', 'es']) Object.assign(ROUTE_TEXT[id][lang].vars, { shaderAttrs: attrs, route: id });
 
 // Source languages shown as banners on the home page, stacked in this order. Each has its own colours (c1 bright, c2 mid,
 // c3 deep) and an `example`: the shader drawn on the left side. The left side has two panes, chosen with the squares:
 // the first shows only the language name, the second only the example. `links`: for each section the chapter (slug)
 // written for this language; a section with no entry opens the section index. The copy lives in UI.<lang>.banners.<id>.
 export const SOURCE_LANGUAGES = [
+  /* The C# panel is hidden: the engines are now buttons of the Get Started card, and Quick setup is at the top of the home page.
+     To show it again, remove this comment.
   {
     id: 'csharp', name: 'C#', c1: '#b98cff', c2: '#6b3fc4', c3: '#1e0f47', links: {},
     // button inside the card, under the text: the guide that does not depend on an engine
@@ -189,6 +201,7 @@ export const SOURCE_LANGUAGES = [
         => input.Color;
 }`,
   },
+  */
   {
     id: 'custom', name: 'Engine', c1: '#5eead4', c2: '#0f766e', c3: '#042f2e', links: {},
     // buttons of this banner (instead of the engines): graphics APIs, each opening its own chapter of the Custom engine section
@@ -216,7 +229,29 @@ export const UI = {
     siteName: 'Yotsuba Shader',
     siteTag: 'Learn',
     homeTitle: 'Learn Yotsuba Shader',
-    homeLead: 'Guides, tutorials and reference for writing shaders in C# and compiling them for any backend.',
+    homeLead: 'Write shaders in C#, from your first color to the complete image of a game.',
+    homePath: 'See the four tutorials',
+    pathTitle: 'Your learning path',
+    pathLead: 'Four tutorials, in order. Each one uses what you learned in the previous one.',
+    pathCan: 'At the end you will be able to',
+    pathStart: 'Start',
+    pathGo: 'Continue',
+    pathPick: 'Choose your engine',
+    donate: 'Donate',
+    donateWhy: 'Help improve the tutorials and the development of Yotsuba Shader.',
+    pathDone: (a, b) => `${a} of ${b} chapters read`,
+    path: {
+      'get-started': { can: 'Write a shader from scratch, move it with time and see it in your engine.' },
+      advanced: { can: 'Turn an idea of yours into a formula and apply it to a 3D model.' },
+      expert: { can: 'Explain how any effect is made, choose the right technique and make it fast.' },
+      production: { can: 'Join all the passes of a game: materials, light, final image and a special attack.' },
+    },
+    homeProject: 'Take it to your project',
+    homeProjectLead: 'Choose your graphics API.',
+    homeLookup: 'Look things up',
+    wallAll: 'See the hundred examples',
+    loopsPause: 'Pause the videos',
+    loopsPlay: 'Play the videos',
     bannerLabel: 'Source languages',
     bannerKicker: 'Tutorial',
     bannerDots: 'Choose a source language',
@@ -235,6 +270,9 @@ export const UI = {
       engines: { title: 'Use it in existing engines', short: 'Engines', blurb: 'Step-by-step integration for the engines your team already uses.' },
       examples: { title: 'Shader examples', short: 'Examples', blurb: 'One hundred effects for 3D models, each with a tutorial that explains the shader line by line.' },
       'get-started': { title: 'Get Started', short: 'Get Started', blurb: 'Learn from scratch how to create shaders with Yotsuba Shader.' },
+      advanced: { title: 'Advanced shaders', short: 'Advanced', blurb: '3D models, several textures and mathematics: learn to reason and to create your own effects.' },
+      expert: { title: 'Expert shaders', short: 'Expert', blurb: 'Distances, compute shaders, shadows, fluids and optimization: understand any effect and make it fast.' },
+      production: { title: 'Production shaders', short: 'Production', blurb: 'Light, characters, worlds and final image: build the complete look of a game and take it to your engine.' },
       reference: { title: 'Documentation', short: 'Documentation', blurb: 'Language, attributes, compiler and backends, in detail.' },
       'quick-setup': { title: 'Quick setup', short: 'Quick setup', blurb: 'Install the compiler and compile a test shader.' },
       api: { title: 'API Reference', short: 'API', blurb: 'Every attribute of the five syntaxes, the CLI commands and the compiler library.' },
@@ -285,7 +323,29 @@ export const UI = {
     siteName: 'Yotsuba Shader',
     siteTag: 'Aprende',
     homeTitle: 'Aprende Yotsuba Shader',
-    homeLead: 'Guías, tutoriales y referencia para escribir shaders en C# y compilarlos para cualquier backend.',
+    homeLead: 'Escribe shaders en C#, desde tu primer color hasta la imagen completa de un juego.',
+    homePath: 'Ver los cuatro tutoriales',
+    pathTitle: 'Tu ruta de aprendizaje',
+    pathLead: 'Cuatro tutoriales, en orden. Cada uno usa lo que aprendiste en el anterior.',
+    pathCan: 'Al terminar vas a poder',
+    pathStart: 'Empezar',
+    pathGo: 'Continuar',
+    pathPick: 'Elige tu engine',
+    donate: 'Donar',
+    donateWhy: 'Ayuda a mejorar los tutoriales y el desarrollo de Yotsuba Shader.',
+    pathDone: (a, b) => `${a} de ${b} capítulos leídos`,
+    path: {
+      'get-started': { can: 'Escribir un shader desde cero, moverlo con el tiempo y verlo en tu engine.' },
+      advanced: { can: 'Convertir una idea tuya en una fórmula y aplicarla a un modelo 3D.' },
+      expert: { can: 'Explicar cómo está hecho cualquier efecto, elegir la técnica adecuada y hacer que sea rápido.' },
+      production: { can: 'Unir todos los pases de un juego: materiales, luz, imagen final y un ataque especial.' },
+    },
+    homeProject: 'Llévalo a tu proyecto',
+    homeProjectLead: 'Elige tu API gráfica.',
+    homeLookup: 'Guías y referencia',
+    wallAll: 'Ver los cien ejemplos',
+    loopsPause: 'Pausar los vídeos',
+    loopsPlay: 'Reproducir los vídeos',
     bannerLabel: 'Lenguajes de origen',
     bannerKicker: 'Tutorial',
     bannerDots: 'Elige un lenguaje de origen',
@@ -304,6 +364,9 @@ export const UI = {
       engines: { title: 'Usar en engines existentes', short: 'Engines', blurb: 'Integración paso a paso para los engines que tu equipo ya usa.' },
       examples: { title: 'Ejemplos de shaders', short: 'Ejemplos', blurb: 'Cien efectos para modelos 3D, cada uno con un tutorial que explica el shader línea por línea.' },
       'get-started': { title: 'Get Started', short: 'Get Started', blurb: 'Aprende desde cero a crear shaders con Yotsuba Shader.' },
+      advanced: { title: 'Shaders avanzados', short: 'Avanzado', blurb: 'Modelos 3D, varias texturas y matemáticas: aprende a razonar y a crear tus propios efectos.' },
+      expert: { title: 'Shaders expertos', short: 'Experto', blurb: 'Distancias, compute shaders, sombras, fluidos y optimización: entiende cualquier efecto y hazlo rápido.' },
+      production: { title: 'Shaders de producción', short: 'Producción', blurb: 'Luz, personajes, mundos e imagen final: construye el aspecto completo de un juego y llévalo a tu motor.' },
       reference: { title: 'Documentación', short: 'Documentación', blurb: 'Lenguaje, atributos, compilador y backends, en detalle.' },
       'quick-setup': { title: 'Configuración rápida', short: 'Configuración rápida', blurb: 'Instala el compilador y compila un shader de prueba.' },
       api: { title: 'Referencia de la API', short: 'API', blurb: 'Cada atributo de las cinco sintaxis, los comandos de la CLI y la librería del compilador.' },

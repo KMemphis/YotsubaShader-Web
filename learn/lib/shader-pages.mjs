@@ -296,6 +296,9 @@ function structRows(name, lines, notes, where) {
   return rows;
 }
 
+/** the name of one example, for the home page */
+export const effectTitle = (slug, lang) => readEffect(slug).title[lang];
+
 export function examplePages(lang, ui) {
   const t = TEXT[lang];
   const all = slugs().map((slug) => { const e = readEffect(slug); return { ...e, group: GROUPS.find((g) => g.models.includes(e.model)).id, notes: readNotes(slug) }; });

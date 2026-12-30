@@ -4,3 +4,9 @@ dist/
 .tts/
 audio-cache/
 videos/*/*.mp4 # too big for git: publish them with the site (or host on YouTube)
+# published from KMemphis/YotsubaShader.Resources (lib/media.mjs, tools/publish-media.mjs)
+content/assets/advanced/**/*.mp4
+content/assets/expert/**/*.mp4
+content/assets/production/**/*.mp4
+audio/*/production/*.mp3
+audio/*/production/**/*.mp3

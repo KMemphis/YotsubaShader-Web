@@ -96,6 +96,12 @@ string name = args.Length > 0 ? args[0] : "Degradado";
 // Los shaders que declaran solo el reloj (un Reloj con Segundos) leen primero los segundos; los demás leen ancho, alto y segundos.
 bool clockOnly = name is "Plasma" or "BajoElAgua";
 
+// Los shaders y la foto están en la carpeta Tutorial. Un editor ejecuta el visor desde Visor/bin, así que sube hasta encontrarla.
+while (!Directory.Exists("MisShaders") && Directory.GetParent(Environment.CurrentDirectory) is { } parent)
+{
+    Environment.CurrentDirectory = parent.FullName;
+}
+
 var options = WindowOptions.Default with
 {
     Size = new Vector2D<int>(800, 450),
@@ -230,6 +236,12 @@ string name = args.Length > 0 ? args[0] : "Degradado";
 // Los shaders que declaran solo el reloj (un Reloj con Segundos) leen primero los segundos; los demás leen ancho, alto y segundos.
 bool clockOnly = name is "Plasma" or "BajoElAgua";
 
+// Los shaders y la foto están en la carpeta Tutorial. Un editor ejecuta el visor desde Visor/bin, así que sube hasta encontrarla.
+while (!Directory.Exists("MisShaders") && Directory.GetParent(Environment.CurrentDirectory) is { } parent)
+{
+    Environment.CurrentDirectory = parent.FullName;
+}
+
 var options = WindowOptions.Default with
 {
     Size = new Vector2D<int>(800, 450),
@@ -359,6 +371,12 @@ using Silk.NET.Maths;
 using Silk.NET.Windowing;
 
 string name = args.Length > 0 ? args[0] : "Degradado";
+
+// Los shaders y la foto están en la carpeta Tutorial. Un editor ejecuta el visor desde Visor/bin, así que sube hasta encontrarla.
+while (!Directory.Exists("MisShaders") && Directory.GetParent(Environment.CurrentDirectory) is { } parent)
+{
+    Environment.CurrentDirectory = parent.FullName;
+}
 
 var options = WindowOptions.DefaultVulkan with
 {
@@ -1108,6 +1126,12 @@ using Buffer = Silk.NET.WebGPU.Buffer;
 string name = args.Length > 0 ? args[0] : "Degradado";
 // Los shaders que declaran solo el reloj (un Reloj con Segundos) leen primero los segundos; los demás leen ancho, alto y segundos.
 bool clockOnly = name is "Plasma" or "BajoElAgua";
+
+// Los shaders y la foto están en la carpeta Tutorial. Un editor ejecuta el visor desde Visor/bin, así que sube hasta encontrarla.
+while (!Directory.Exists("MisShaders") && Directory.GetParent(Environment.CurrentDirectory) is { } parent)
+{
+    Environment.CurrentDirectory = parent.FullName;
+}
 
 var options = WindowOptions.Default with
 {

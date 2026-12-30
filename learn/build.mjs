@@ -11,11 +11,13 @@ import { fileURLToPath } from 'node:url';
 
 import { parseFrontmatter, renderMarkdown } from './lib/markdown.mjs';
 import { homePage, chapterPage, notFoundPage, rootRedirect } from './lib/layout.mjs';
-import { SITE, LANGS, SECTIONS, ENGINES, UI, ROUTES, ROUTE_TEXT } from './site.config.mjs';
+import { SITE, LANGS, SECTIONS, ENGINES, UI, ROUTES, ROUTE_TEXT, PAGE_ROUTE } from './site.config.mjs';
 import { applyRoute } from './lib/routes.mjs';
 import { hashBlocks } from './lib/tts.mjs';
 import { loadStages, resolveStage } from './lib/stage.mjs';
+import { STYLE_ORDER } from './lib/adv-styles.mjs';
 import { examplePages, exampleFiles } from './lib/shader-pages.mjs';
+import { remote, published, withRemote } from './lib/media.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
@@ -27,6 +29,7 @@ const TTS_DUMP = path.join(ROOT, '.tts'); // spoken text of every page, read by 
 const STAGE = path.join(ROOT, 'stage'); // <section>/<page>.mjs: motion graphics shown while a page is read aloud (lib/stage.mjs)
 let stages = new Map(); // filled by loadStages() before every build
 const args = new Set(process.argv.slice(2));
+const local = args.has('--serve'); // the local server has every file; the published site takes the big ones from other sites (lib/media.mjs)
 
 const urlOf = (lang, section, slug, prefix = '') => `/${lang}/${section}/${prefix}${slug && slug !== 'index' ? slug + '/' : ''}`;
 
@@ -46,9 +49,9 @@ function videoInfo(lang, id) {
   return { src: u + '.mp4', vtt: has('.vtt') ? u + '.vtt' : '', poster: has('.jpg') ? u + '.jpg' : '', minutes: meta.minutes || 0, title: meta.title || '' };
 }
 
-function copyDir(from, to) {
+function copyDir(from, to, filter) {
   if (!fs.existsSync(from)) return;
-  fs.cpSync(from, to, { recursive: true });
+  fs.cpSync(from, to, { recursive: true, ...(filter && { filter }) });
 }
 
 function build() {
@@ -67,7 +70,7 @@ function build() {
         // pages made from learn/shaders (lib/shader-pages.mjs) instead of Markdown files
         let pages = [];
         try { pages = examplePages(lang, UI[lang]); } catch (e) { errors.push(`shaders (${lang}): ${e.message}`); }
-        pages = pages.map((p, n) => ({ ...p, id: p.slug, file: '', rel: `${s.id}/${p.slug}.md`, route: null, status: 'current', num: n + 1, url: urlOf(lang, s.id, p.slug), path: `${s.id}${p.slug === 'index' ? '' : '/' + p.slug}` }));
+        pages = pages.map((p, n) => ({ ...p, id: p.slug, file: '', rel: `${s.id}/${p.slug}.md`, route: null, status: 'current', num: n + (s.first ?? 1), url: urlOf(lang, s.id, p.slug), path: `${s.id}${p.slug === 'index' ? '' : '/' + p.slug}` }));
         sets.push({ lang, section: s.id, route: null, pages });
         data[lang][s.id] = pages;
         continue;
@@ -75,9 +78,16 @@ function build() {
       const dir = path.join(CONTENT, lang, s.id);
       const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')) : [];
       if (!files.includes('index.md')) errors.push(`content/${lang}/${s.id}/index.md is missing (it is the section overview)`);
-      for (const route of s.routes ? ROUTES : [null]) {
-        const prefix = route ? route.prefix : '';
+      // A page with `routes: true` in its frontmatter has one version per engine. The first list of the section has the PAGE_ROUTE version;
+      // the list of every other engine repeats the pages that have no versions, so the menu is complete.
+      const pageRoutes = !s.routes && files.some((f) => parseFrontmatter(fs.readFileSync(path.join(dir, f), 'utf8')).meta.routes);
+      let main = null;
+      for (const setRoute of s.routes ? ROUTES : pageRoutes ? [null, ...ROUTES.filter((r) => r.id !== PAGE_ROUTE)] : [null]) {
         const pages = files.map((f) => {
+          const own = !s.routes && parseFrontmatter(fs.readFileSync(path.join(dir, f), 'utf8')).meta.routes;
+          if (!s.routes && setRoute && !own) return main.find((p) => p.rel === `${s.id}/${f}`);
+          const route = own && !setRoute ? ROUTES.find((r) => r.id === PAGE_ROUTE) : setRoute;
+          const prefix = !route ? '' : s.routes ? route.prefix : setRoute ? route.id + '/' : '';
           const raw = fs.readFileSync(path.join(dir, f), 'utf8');
           const { meta, body: rawBody } = parseFrontmatter(raw);
           let body = rawBody;
@@ -91,12 +101,13 @@ function build() {
             id: slug, slug, file: `${s.id}/${f}`, rel: `${s.id}/${f}`, route: route?.id || null,
             title: meta.title || slug, summary: meta.summary || '', status: meta.status === 'planned' ? 'planned' : 'current',
             order: typeof meta.order === 'number' ? meta.order : slug === 'index' ? -1 : 1000, body,
-            video: videoInfo(lang, meta.video),
+            video: videoInfo(lang, meta.video), only: own ? route.styles ?? null : null, sampler: own ? route.sampler : undefined,
             redirect: meta.redirect || '',
             url: urlOf(lang, s.id, slug, prefix),
             path: `${s.id}${prefix ? '/' + prefix.replace(/\/$/, '') : ''}${slug === 'index' ? '' : '/' + slug}`,
           };
         });
+        main ??= pages;
         for (const p of pages) {
           if (!p.redirect) continue;
           const target = ROUTES.find((r) => r.id === p.redirect);
@@ -104,15 +115,15 @@ function build() {
           else p.href = urlOf(lang, 'get-started', '', target.prefix);
         }
         pages.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
-        pages.forEach((p, n) => (p.num = n + 1));
-        sets.push({ lang, section: s.id, route: route?.id || null, pages });
-        if (!route || route.id === defaultRoute.id) data[lang][s.id] = pages;
+        pages.forEach((p, n) => (p.num = n + (s.first ?? 1)));
+        sets.push({ lang, section: s.id, route: setRoute?.id || null, partial: !!(setRoute && !s.routes), pages });
+        if (!setRoute || (s.routes && setRoute.id === defaultRoute.id)) data[lang][s.id] = pages;
       }
     }
   }
   // rel -> page, as seen from a route: pages of sections without routes are shared by all
   const byRel = (lang, route) =>
-    new Map(sets.filter((x) => x.lang === lang && (x.route === null || x.route === route)).flatMap((x) => x.pages).map((p) => [p.rel, p]));
+    new Map(sets.filter((x) => x.lang === lang && (x.route === null || x.route === route || (route === undefined && x.route === defaultRoute.id && !x.partial))).flatMap((x) => x.pages).map((p) => [p.rel, p]));
 
   /* pass 2: render */
   const searchIndex = {};
@@ -133,12 +144,15 @@ function build() {
     for (const set of sets.filter((x) => x.lang === lang)) {
       const s = SECTIONS.find((x) => x.id === set.section);
       const pages = set.pages;
-      const rels = byRel(lang, set.route ?? defaultRoute.id);
-      const routeName = set.route && set.route !== defaultRoute.id ? ROUTES.find((r) => r.id === set.route).name[lang] : '';
       for (const page of pages) {
+        if (set.partial && !page.route) continue; // already done in the first list of the section
+        const rels = byRel(lang, page.route ?? undefined);
+        const routeName = page.route && (s.routes ? page.route !== defaultRoute.id : true) ? ROUTES.find((r) => r.id === page.route).name[lang] : '';
         const dir = path.posix.dirname(page.rel);
         const ctx = {
           t: { ...UI[lang] },
+          only: page.only, sampler: page.sampler,
+          styles: s.styles ? lang : null, // written once in the GLSL style, shown in the five (lib/adv-styles.mjs)
           resolveLink(href) {
             if (/^(\/|#|mailto:)/.test(href)) return href;
             const [file, hash] = href.split('#');
@@ -152,7 +166,7 @@ function build() {
           resolveAsset(src) {
             if (/^(\/|https?:)/.test(src)) return src;
             const clean = src.replace(/^(\.\.?\/)+/, '');
-            if (!fs.existsSync(path.join(CONTENT, clean))) errors.push(`${lang}/${page.rel}: missing image "${src}"`);
+            if (!fs.existsSync(path.join(CONTENT, clean)) && !published.has('/' + clean)) errors.push(`${lang}/${page.rel}: missing image "${src}"`);
             return '/' + clean;
           },
         };
@@ -166,32 +180,38 @@ function build() {
           h: r.headings.map((h) => [h.id, h.text]), x: (page.summary + ' ' + r.text).slice(0, page.render ? 600 : 4000),
         });
       }
-      if (!set.route || set.route === defaultRoute.id) sectionInfo[s.id] = { count: pages.length, minutes: pages.reduce((a, p) => a + p.minutes, 0) };
+      if (!set.partial && (!set.route || set.route === defaultRoute.id)) sectionInfo[s.id] = { count: pages.length, minutes: pages.reduce((a, p) => a + p.minutes, 0) };
     }
 
     const altFor = (page) =>
-      Object.fromEntries(Object.keys(LANGS).map((l) => [l, byRel(l, page.route ?? defaultRoute.id).has(page.rel) ? byRel(l, page.route ?? defaultRoute.id).get(page.rel).url : `/${l}/`]));
+      Object.fromEntries(Object.keys(LANGS).map((l) => [l, byRel(l, page.route ?? undefined).get(page.rel)?.url ?? `/${l}/`]));
     // the same chapter in every route (only for sections with routes)
     const routesFor = (page) =>
-      page.route ? ROUTES.map((r) => ({ id: r.id, name: r.name[lang], hint: r.hint[lang], url: byRel(lang, r.id).get(page.rel).url, current: r.id === page.route, default: !!r.default })) : null;
+      page.route ? ROUTES.map((r) => ({ id: r.id, name: r.name[lang], hint: page.rel.startsWith('get-started/') || r.id !== PAGE_ROUTE ? r.hint[lang] : { es: 'Silk.NET con WebGPU', en: 'Silk.NET with WebGPU' }[lang], url: byRel(lang, r.id).get(page.rel).url, current: r.id === page.route, default: SECTIONS.find((s) => s.id === page.rel.split('/')[0]).routes ? !!r.default : r.id === PAGE_ROUTE })) : null;
     const home = homePage({ lang, sections: sectionInfo, alt: Object.fromEntries(Object.keys(LANGS).map((l) => [l, `/${l}/`])) });
     outputs.push([`${lang}/index.html`, home]);
     allUrls.add(`/${lang}/`);
     for (const set of sets.filter((x) => x.lang === lang)) {
       const pages = set.pages;
       pages.forEach((page, index) => {
+        if (set.partial && !page.route) return;
         allUrls.add(page.url);
-        const key = page.url.slice(1, -1); // es/get-started/colors
+        const dumped = new Map(); // hash of the spoken text -> its timing file, for the styles of this page that say the same
         const speech = {
           // Called with the page's spoken blocks. Returns the timing file URL only when audio exists AND was made from this exact text.
-          audioFor(blocks) {
-            const hash = hashBlocks(blocks);
+          // `style`: the same page read in another code style; `like` are the blocks of the page as written, so both are cut into the same chunks.
+          audioFor(blocks, style = 'glsl', like = null) {
+            if (like && blocks.every((b, i) => b.toLowerCase() === like[i].toLowerCase())) blocks = like; // Pow and pow sound the same
+            const hash = hashBlocks(blocks), key = style === 'glsl' ? page.url.slice(1, -1) : `${page.url.slice(1, -1)}.${style}`;
+            if (dumped.has(hash)) return dumped.get(hash);
             fs.mkdirSync(path.dirname(path.join(TTS_DUMP, key)), { recursive: true });
-            fs.writeFileSync(path.join(TTS_DUMP, key + '.json'), JSON.stringify({ key, lang, hash, blocks }));
+            fs.writeFileSync(path.join(TTS_DUMP, key + '.json'), JSON.stringify({ key, lang, hash, blocks, ...(like && { like }) }));
+            dumped.set(hash, null);
+            const found = (src) => (dumped.set(hash, src), src);
             const f = path.join(AUDIO, key + '.json');
-            if (fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8')).hash === hash) return `/audio/${key}.json`;
-            if (audioByHash.has(hash)) return `/audio/${audioByHash.get(hash)}.json`;
-            if (fs.existsSync(f)) staleAudio.push(key);
+            if (fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8')).hash === hash) return found(`/audio/${key}.json`);
+            if (audioByHash.has(hash)) return found(`/audio/${audioByHash.get(hash)}.json`);
+            if (fs.existsSync(f) || style !== 'glsl') staleAudio.push(key);
             return null;
           },
         };
@@ -200,21 +220,27 @@ function build() {
           outputs.push([page.url.slice(1) + 'index.html', `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${page.title}</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE.url}${to}"><meta http-equiv="refresh" content="0;url=${to}"><script>try{localStorage.setItem('ys-route',${JSON.stringify(page.redirect)})}catch(e){}location.replace(${JSON.stringify(to)})</script></head><body><a href="${to}">${page.title}</a></body></html>`]);
           return;
         }
-        let stage = null;
+        let stage = null, stageStyles = null;
+        const styled = !!SECTIONS.find((x) => x.id === set.section).styles;
         const scenes = stages.get(`${set.section}/${page.slug}`);
         if (scenes) {
-          const r = resolveStage(scenes, lang, Object.keys(LANGS), (set.route && ROUTE_TEXT[set.route]?.[lang]?.vars) || {}, set.route);
+          const r = resolveStage(scenes, lang, Object.keys(LANGS), (page.route && ROUTE_TEXT[page.route]?.[lang]?.vars) || {}, page.route, page.only?.[0]);
           r.errors.forEach((e) => errors.push(`stage/${set.section}/${page.slug}.mjs (${lang}): ${e}`));
           const cues = [...page.html.matchAll(/class="scene-cue" data-scene="([^"]+)"/g)].map((m) => m[1]);
-          for (const c of cues) if (!r.scenes.some((x) => x.id === c)) errors.push(`${lang}/${page.rel}: [!SCENE] ${c} has no scene in stage/${set.section}/${page.slug}.mjs`);
-          stage = r.scenes.filter((x) => cues.includes(x.id));
+          const used = JSON.stringify(r.scenes); // a cue can also be only a place to count from: '#cue+2'
+          for (const c of cues) if (!r.scenes.some((x) => x.id === c) && !new RegExp(`"#${c}\\b`).test(used)) errors.push(`${lang}/${page.rel}: [!SCENE] ${c} has no scene in stage/${set.section}/${page.slug}.mjs`);
+          // a scene that starts at a cue of another engine (`from: '#cue'`) is not in this page
+          const here = (x) => (typeof x.from === 'string' && /^#[a-z]/.test(x.from) ? cues.includes(/^#(\w+)/.exec(x.from)[1]) : x.from != null || cues.includes(x.id));
+          stage = r.scenes.filter(here);
+          // the same animation with the code of every other style
+          if (styled) stageStyles = Object.fromEntries((page.only ?? STYLE_ORDER).slice(1).map((st) => [st, resolveStage(scenes, lang, Object.keys(LANGS), (page.route && ROUTE_TEXT[page.route]?.[lang]?.vars) || {}, page.route, st).scenes.filter(here)]));
         }
-        outputs.push([page.url.slice(1) + 'index.html', chapterPage({ lang, section: set.section, pages, page, index, alt: altFor(page), speech: page.render ? null : speech, routes: routesFor(page), stage })]);
+        outputs.push([page.url.slice(1) + 'index.html', chapterPage({ lang, section: set.section, pages, page, index, alt: altFor(page), speech: page.render ? null : speech, routes: routesFor(page), stage, stageStyles, styled, extra: (f, text) => outputs.push([f, text]), stageError: (e) => errors.push(`stage/${set.section}/${page.slug}.mjs (${lang}): ${e}`) })]);
       });
     }
     outputs.push([`${lang}/404.html`, notFoundPage(lang)]);
   }
-  for (const [f, html] of outputs) write(f, html);
+  for (const [f, html] of outputs) write(f, local ? html : withRemote(html));
   write('index.html', rootRedirect());
   write('404.html', notFoundPage(SITE.defaultLang));
   for (const lang of Object.keys(LANGS)) write(`search-${lang}.json`, JSON.stringify(searchIndex[lang]));
@@ -227,8 +253,14 @@ function build() {
   copyDir(STATIC, DIST);
   for (const [f, code] of exampleFiles()) write(f, code);
   fs.copyFileSync(path.join(ROOT, 'lib/highlight.mjs'), path.join(DIST, 'js/highlight.js')); // colors the files that a tutorial loads on demand
-  copyDir(path.join(CONTENT, 'assets'), path.join(DIST, 'assets'));
-  copyDir(AUDIO, path.join(DIST, 'audio'));
+  const here = (base, at) => (from) => local || !remote(`${at}/${path.relative(base, from).split(path.sep).join('/')}`);
+  copyDir(path.join(CONTENT, 'assets'), path.join(DIST, 'assets'), here(path.join(CONTENT, 'assets'), '/assets'));
+  copyDir(AUDIO, path.join(DIST, 'audio'), here(AUDIO, '/audio'));
+  if (!local && fs.existsSync(AUDIO)) for (const f of fs.readdirSync(AUDIO, { recursive: true })) { // the timing files stay here and point to the narration
+    if (!String(f).endsWith('.json')) continue;
+    const t = JSON.parse(fs.readFileSync(path.join(AUDIO, f), 'utf8')), src = t.src && remote(t.src);
+    if (src) write(path.join('audio', String(f)), JSON.stringify({ ...t, src }));
+  }
   copyDir(VIDEOS, path.join(DIST, 'videos'));
   if (staleAudio.length) console.warn(`Audio out of date (text changed, run node tts.mjs): ${staleAudio.join(', ')}`);
 
