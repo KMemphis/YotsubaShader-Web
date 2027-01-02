@@ -4,7 +4,8 @@
 //   vec    arrows on a surface (normal, light, view…) with their angle and their dot
 //   flow   boxes, pictures or models joined by arrows (inheritance trees, passes)
 //   rows   a table whose cells appear one by one
-//   clip   a Shader Viewer recording that keeps in step with the narration
+//   clip   a Shader Viewer or Blender recording that keeps in step with the narration
+//   mesh   a model while it is being made: points, edges, faces, UV map and bones (tutorial `blender`)
 // Numbers that change with the narration are "tracks": 0.5, or [start, [beat, value, seconds], …], or { loop: [from, to, seconds] }.
 window.stageKinds = (H) => {
   const { clamp, ease, easeIO, prog, lerp, h, fit, DPR, C, rr, font, dot, canvasKind, item, reduce } = H;
@@ -417,6 +418,55 @@ float z=az(vec3(i,6.,7.)+.5);vec2 q=rot(aP.xy,i)*SIZE*mix(.3,1.8,z*z*z);P=R*c+Rt
       if (Math.abs(off) > 0.35) { if (!v.seeking) v.currentTime = p.s; } else v.playbackRate = clamp(p.rate + off * 1.2, 0.25, 6);
       if (v.paused) v.play().catch(() => {});
     } };
+  };
+  /* ================================================================== mesh: a model while it is being made */
+  // Its shapes come from Blender (assets/blender/mesh/<name>.json: { pal, states: { name: { v, f, c, s, sv, e } } }) or from `states`, with x to the
+  // right, y to the back and z up, as in Blender. v: points [x,y,z,…]; f: faces, lists of points; c: color of every face (number in `pal`);
+  // s: faces chosen; sv: points chosen; se / e: edges chosen / loose edges (bones, curves). Two shapes with the same faces turn into each other
+  // (that is also how a UV map unfolds); if not, one fades into the next.
+  // { k:'mesh', src, seq: [['#3', 'cube'], ['#4', 'top', 1.2]], show: { v, e, f, axes, grid } tracks, cam: { yaw, pitch, dist, x, y, z } tracks, spin, flat, notes: [{ at, out, p:[x,y,z], text }] }
+  const MESHES = new Map();
+  const mesh3 = (src) => { if (!MESHES.has(src)) { const o = { d: null }; MESHES.set(src, o); fetch(src).then((r) => r.json()).then((d) => { o.d = d; }).catch(() => {}); } return MESHES.get(src); };
+  const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  K.mesh = (spec, api) => {
+    const asp = spec.aspect || 1.35, D = spec.src ? mesh3(spec.src) : { d: { states: spec.states, pal: spec.pal } };
+    const seq = (spec.seq || [[0, 'a']]).map(([b, s, d = 1], i) => ({ a: i ? at(api, b, 0) : 0, s, d })), show = spec.show || {}, cam = spec.cam || {};
+    const S = { v: track(show.v ?? 0, api), e: track(show.e ?? 1, api), f: track(show.f ?? 1, api), s: track(show.s ?? 1, api), axes: track(show.axes ?? 0, api), grid: track(show.grid ?? 0, api) };
+    const M = { yaw: track(cam.yaw ?? 35, api), pitch: track(cam.pitch ?? 22, api), dist: track(cam.dist ?? 6, api), x: track(cam.x ?? 0, api), y: track(cam.y ?? 0, api), z: track(cam.z ?? 0, api) }, spin = spec.spin ?? 8;
+    const notes = (spec.notes || []).map((n) => ({ ...n, a: at(api, n.at, 0), o: at(api, n.out, Infinity) }));
+    const base = canvasKind(asp, () => (g, w, hh, t) => {
+      const d = D.d; if (!d) return; const pal = (d.pal || ['#8d8d9c']).map(rgb);
+      const ya = ((M.yaw(t) + (reduce.matches ? 0 : spin * t)) * Math.PI) / 180, pi = (M.pitch(t) * Math.PI) / 180, di = M.dist(t), cx = M.x(t), cy = M.y(t), cz = M.z(t), F = hh * 1.35, cs = Math.cos(ya), sn = Math.sin(ya), cp = Math.cos(pi), sp = Math.sin(pi);
+      const view = (x, y, z) => { x -= cx; y -= cy; z -= cz; const X = x * cs + y * sn, Y = -x * sn + y * cs, q = Y * cp - z * sp, u = Y * sp + z * cp; return [X, u, q]; }; // q: farther from the camera is larger
+      const flat = !!spec.flat, pr = (p) => { const k = flat ? F / di : F / Math.max(0.05, di + p[2]); return [w / 2 + p[0] * k, hh / 2 - p[1] * k]; };
+      const P3 = (x, y, z) => pr(view(x, y, z)), line = (a, b) => { g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); };
+      const gk = S.grid(t); if (gk > 0.01) { g.lineWidth = 1; g.strokeStyle = `rgba(255,255,255,${0.12 * gk})`; const n = spec.gridSize || 4; for (let i = -n; i <= n; i++) { line(P3(i, -n, 0), P3(i, n, 0)); line(P3(-n, i, 0), P3(n, i, 0)); } }
+      let i = 0; seq.forEach((q, n) => { if (t >= q.a) i = n; }); const B = d.states[seq[i].s], A = i ? d.states[seq[i - 1].s] : B, u = i ? easeIO(prog(t, seq[i].a, seq[i].d)) : 1; if (!B) return;
+      const same = A.v.length === B.v.length && (A.f || []).length === (B.f || []).length;
+      const draw = (s, v, o) => {
+        if (o < 0.01) return; const n = v.length / 3, V = new Array(n), Q = new Array(n); for (let k = 0; k < n; k++) { V[k] = view(v[k * 3], v[k * 3 + 1], v[k * 3 + 2]); Q[k] = pr(V[k]); }
+        const chosen = new Set(s.s || []), sk = S.s(t), fk = S.f(t) * o, ek = S.e(t) * o, vk = S.v(t) * o, faces = (s.f || []).map((f, k) => { let z = 0; for (const j of f) z += V[j][2]; return [z / f.length, f, k]; }).sort((a, b) => b[0] - a[0]);
+        g.lineJoin = 'round';
+        for (const [, f, k] of faces) {
+          // normal of the face, by Newell's method
+          let nx = 0, ny = 0, nz = 0; for (let j = 0; j < f.length; j++) { const a = V[f[j]], b = V[f[(j + 1) % f.length]]; nx += (a[1] - b[1]) * (a[2] + b[2]); ny += (a[2] - b[2]) * (a[0] + b[0]); nz += (a[0] - b[0]) * (a[1] + b[1]); }
+          const l = Math.hypot(nx, ny, nz) || 1, c = V[f[0]], back = flat ? nz > 0 : (nx * c[0] + ny * c[1] + nz * (c[2] + di)) > 0, si = back ? -1 : 1, li = clamp((-0.42 * nx + 0.72 * ny - 0.55 * nz) * si / l), sh = spec.unlit ? 1 : 0.34 + 0.78 * li;
+          let q = pal[s.c ? s.c[k] : 0] || pal[0]; if (chosen.has(k)) q = q.map((x, m) => lerp(x, [255, 122, 178][m], 0.72 * sk));
+          g.beginPath(); f.forEach((j, m) => (m ? g.lineTo(...Q[j]) : g.moveTo(...Q[j]))); g.closePath();
+          const cc = `rgb(${q.map((x) => Math.min(255, (x * sh) | 0)).join(',')})`; if (fk > 0.01) { g.globalAlpha = fk; g.fillStyle = cc; g.fill(); }
+          if (ek > 0.01) { g.globalAlpha = ek; g.strokeStyle = fk > 0.4 ? (chosen.has(k) && sk > 0.5 ? '#ffd3e4' : 'rgba(12,8,20,.75)') : '#b9b9cb'; g.lineWidth = Math.max(1, w * (spec.lw ?? 0.0022)); g.stroke(); } else if (fk > 0.4) { g.strokeStyle = cc; g.lineWidth = 0.8; g.stroke(); }
+        }
+        g.globalAlpha = o; g.lineCap = 'round';
+        for (const [a, b, m] of s.e || []) { g.strokeStyle = COL[m] || m || VIOLET; g.lineWidth = Math.max(2, w * (spec.ew ?? 0.006)); line(Q[a], Q[b]); dot(g, ...Q[a], w * 0.007, WHITE); dot(g, ...Q[b], w * 0.005, WHITE); }
+        for (const [a, b] of s.se || []) { g.globalAlpha = o * sk; g.strokeStyle = PINK; g.lineWidth = Math.max(2.5, w * 0.006); line(Q[a], Q[b]); }
+        if (vk > 0.01) { g.globalAlpha = vk; for (let k = 0; k < n; k++) dot(g, ...Q[k], w * 0.0055, VIOLET); }
+        g.globalAlpha = o * sk; for (const k of s.sv || []) dot(g, ...Q[k], w * 0.0095, PINK); g.globalAlpha = 1;
+      };
+      if (u >= 1) draw(B, B.v, 1); else if (same) draw(B, B.v.map((x, k) => lerp(A.v[k], x, u)), 1); else { draw(A, A.v, 1 - clamp(u * 2)); draw(B, B.v, clamp(u * 2 - 0.6)); }
+      const ax = S.axes(t); if (ax > 0.01) { g.globalAlpha = ax; g.lineWidth = 3; const L = spec.axis || 1.6, O = spec.origin || [0, 0, 0]; [['X', '#ff5566', [L, 0, 0]], ['Y', '#7bd14b', [0, L, 0]], ['Z', '#4b9dff', [0, 0, L]]].forEach(([n, c, p]) => { const q = P3(O[0] + p[0], O[1] + p[1], O[2] + p[2]); g.strokeStyle = g.fillStyle = c; line(P3(...O), q); font(g, w, 0.045, 750); g.textAlign = 'center'; g.textBaseline = 'middle'; const e = P3(O[0] + p[0] * 1.14, O[1] + p[1] * 1.14, O[2] + p[2] * 1.14); g.fillText(n, ...e); }); g.globalAlpha = 1; }
+      for (const n of notes) { const k = ease(prog(t, n.a, 0.4)) * (1 - prog(t, n.o, 0.3)); if (!k) continue; const q = P3(...n.p); g.globalAlpha = k; dot(g, ...q, w * 0.008, WHITE); font(g, w, 0.038, 700); const dx = (n.dx ?? 0.06) * w, dy = (n.dy ?? -0.06) * hh; g.strokeStyle = WHITE; g.lineWidth = 2; line(q, [q[0] + dx, q[1] + dy]); g.fillStyle = WHITE; g.textAlign = dx < 0 ? 'right' : 'left'; g.textBaseline = 'middle'; g.fillText(n.text, q[0] + dx + (dx < 0 ? -6 : 6), q[1] + dy); g.globalAlpha = 1; }
+    })(spec, api);
+    box(base.el, spec, asp, 88, 50); base.el.style.aspectRatio = asp; base.el.style.minHeight = 0; { const c = base.el.querySelector('canvas'); if (c) c.style.aspectRatio = asp; } return base;
   };
   return K;
 };

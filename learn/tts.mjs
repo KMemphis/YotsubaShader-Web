@@ -92,7 +92,7 @@ function planPieces(dump) {
     const changed = c.items.map((x, i) => x.text !== base.items[i].text);
     if (!changed.includes(true)) return [c];
     if (c.items.some((x) => REREAD.has(`${dump.key.replace(/\.\w+$/, '')}#${x.index}`))) return [c];
-    const { file } = chunkInfo(base, dump.lang);
+    const { file } = chunkInfo(base, dump.voice);
     if (!fs.existsSync(file)) return [c];
     const pcm = fs.readFileSync(file), times = alignChunk(base.items, pcm), n = c.items.length, total = pcm.length / 2 / RATE;
     const len = (i) => times[i][times[i].length - 1][1] - times[i][0][0];
@@ -135,7 +135,23 @@ async function pool(items, size, fn) {
 
 // Respellings so the voice says these words correctly (the page keeps the written form).
 const SAY = { en: [['C#', 'C sharp'], ['Yotsuba', 'Yot soo ba']], es: [['C#', 'Ce sharp'], ['Yotsuba', 'Yot su ba']] };
-const say = (t, lang) => (SAY[lang] || []).reduce((x, [a, b]) => x.split(a).join(b), t);
+// The Blender tutorial also names keys, buttons and colors: the voice gets them as words. Only there, so the audio of the other pages stays valid.
+const KEYS = {
+  es: { key: 'la tecla ', plus: 'más', dot: 'punto', slash: 'barra', minus: 'botón menos', times: 'por', over: 'entre', dotAfter: /(pulsa|Pulsa|tecla) \.(?= )/g, slashAfter: /(pulsa|Pulsa|con) \/(?=[ ,.])/g, button: /botón −/g },
+  en: { key: 'the key ', plus: 'plus', dot: 'dot', slash: 'slash', minus: 'minus button', times: 'times', over: 'divided by', dotAfter: /(press|Press|the) \.(?= )/g, slashAfter: /(press|Press|with|numpad) \/(?=[ ,.])/g, button: /− button/g },
+};
+function sayKeys(t, lang) {
+  const k = KEYS[lang];
+  return t
+    .replace(k.dotAfter, (_, a) => `${a} ${/tecla|the/.test(a) ? '' : k.key}${k.dot}`).replace(k.slashAfter, (_, a) => `${a} ${k.key}${k.slash}`).replace(k.button, k.minus)
+    .replace(/\b(Ctrl|Shift|Alt) \+ /g, `$1 ${k.plus} `).replace(/\bCtrl\b/g, 'Control')
+    .replace(/\b(?=[0-9A-F]*\d)(?=[0-9A-F]*[A-F])[0-9A-F]{6}\b/g, (h) => [...h].join(' '))
+    .replace(/(\d)f\b/g, '$1').replace(/ × | \* /g, ` ${k.times} `).replace(/(\d) \/ (?=[\d(])/g, `$1 ${k.over} `);
+}
+const say = (t, voice) => {
+  const [lang, keys] = voice.split('-');
+  return (SAY[lang] || []).reduce((x, [a, b]) => x.split(a).join(b), keys ? sayKeys(t, lang) : t);
+};
 
 function chunkInfo(chunk, lang) {
   const text = say(chunk.items.map((b) => b.text).join('\n\n'), lang);
@@ -166,7 +182,7 @@ function encodeMp3(pcm, file) {
 
 async function doPage(dump, key) {
   const chunks = planPieces(dump);
-  const results = await pool(chunks, CONCURRENCY, (c) => (c.cut ? { pcm: c.cut.pcm.subarray(Math.round(c.cut.from * RATE) * 2, Math.round(c.cut.to * RATE) * 2), cached: true } : chunkAudio(c, key, dump.lang)));
+  const results = await pool(chunks, CONCURRENCY, (c) => (c.cut ? { pcm: c.cut.pcm.subarray(Math.round(c.cut.from * RATE) * 2, Math.round(c.cut.to * RATE) * 2), cached: true } : chunkAudio(c, key, dump.voice)));
   const silence = Buffer.alloc(Math.round(RATE * PAUSE_BETWEEN_CHUNKS) * 2);
   const parts = [];
   const timings = new Array(dump.blocks.length).fill(null);
@@ -193,7 +209,7 @@ async function runBatch(pages, key) {
     const m = new Map();
     for (const d of pages) for (const c of planPieces(d)) {
       if (c.cut) continue;
-      const i = chunkInfo(c, d.lang);
+      const i = chunkInfo(c, d.voice);
       if (!fs.existsSync(i.file)) m.set(i.id, i);
     }
     return m;
@@ -299,6 +315,7 @@ function listDumps(dir = DUMP) {
 }
 
 const dumps = listDumps().map((f) => JSON.parse(fs.readFileSync(f, 'utf8')))
+  .map((d) => ({ ...d, voice: /(^|\/)blender(\/|$)/.test(d.key) ? d.lang + '-blender' : d.lang }))
   .filter((d) => (!LANG || d.lang === LANG) && (!ONLY || d.key.includes(ONLY)) && (!flag('base') || !d.like))
   .sort((a, b) => a.key.localeCompare(b.key));
 const todo = dumps.filter((d) => {
@@ -312,7 +329,7 @@ const chars = selected.reduce((a, d) => a + d.blocks.reduce((x, b) => x + b.leng
 console.log(`${dumps.length} pages match, ${todo.length} need audio, doing ${selected.length} (${chars.toLocaleString()} characters)`);
 if (flag('dry')) {
   const missing = new Map();
-  for (const d of selected) for (const c of planPieces(d)) { if (c.cut) continue; const { id, file, text } = chunkInfo(c, d.lang); if (!fs.existsSync(file)) missing.set(id, text.length); }
+  for (const d of selected) for (const c of planPieces(d)) { if (c.cut) continue; const { id, file, text } = chunkInfo(c, d.voice); if (!fs.existsSync(file)) missing.set(id, text.length); }
   console.log(`${missing.size} different chunks are not in the cache (${[...missing.values()].reduce((a, b) => a + b, 0).toLocaleString()} characters to pay for)`);
   process.exit(0);
 }

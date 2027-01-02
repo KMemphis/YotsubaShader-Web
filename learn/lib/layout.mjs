@@ -56,7 +56,7 @@ function shell({ lang, title, description, path, alt, body, bodyClass = '', sect
     .filter((l) => alt?.[l] !== undefined)
     .map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE.url}${alt[l]}">`)
     .join('');
-  // The four tutorials (`step`) share one link in the top menu, Get Started: it opens the learning path of the home page.
+  // The five tutorials (`step`) share one link in the top menu, Get Started: it opens the learning path of the home page.
   const pathLink = `<a href="${url(lang)}#path"${section === 'get-started' ? ' aria-current="true"' : ''}>${t.sections['get-started'].short}</a>`;
   const sectionLinks = pathLink + SECTIONS.filter((s) => !s.hidden && !s.step && written(s.id, lang)).map(
     (s) => `<a href="${url(lang, s.id)}"${section === s.id ? ' aria-current="page"' : ''}>${t.sections[s.id].short}</a>`,
@@ -112,7 +112,7 @@ ${body}
 <script src="/js/learn.js" defer></script>
 ${bodyClass === 'home' ? '<script src="/js/banner.js" defer></script>' : ''}
 ${section === 'examples' ? '<script src="/js/examples.js" defer></script>' : ''}
-${stage && ['advanced', 'expert', 'production'].includes(section) ? '<script src="/js/stage-3d.js" defer></script>' : ''}
+${stage && ['advanced', 'expert', 'production', 'blender'].includes(section) ? '<script src="/js/stage-3d.js" defer></script>' : ''}
 ${stage ? '<script src="/js/stage.js" defer></script>' : ''}
 
 </body></html>`;
@@ -228,7 +228,7 @@ export function chapterPage({ lang, section, pages, page, index, alt, speech, ro
   const sec = t.sections[section];
   const prev = pages[index - 1], next = pages[index + 1];
   const sidebar = pages
-    .map((p) => `<li><a href="${p.href || p.url}" data-page="${p.id}"${p === page ? ' aria-current="page"' : ''}><span class="num">${p.num}</span><span class="lbl">${esc(p.title)}</span>${p.status === 'planned' ? `<span class="badge">${t.planned}</span>` : ''}<span class="done" aria-hidden="true">${icon('check')}</span></a></li>`)
+    .map((p, i) => `${p.part && p.part !== pages[i - 1]?.part ? `<li class="part">${esc(p.part)}</li>` : ''}<li><a href="${p.href || p.url}" data-page="${p.id}"${p === page ? ' aria-current="page"' : ''}><span class="num">${p.num}</span><span class="lbl">${esc(p.title)}</span>${p.status === 'planned' ? `<span class="badge">${t.planned}</span>` : ''}<span class="done" aria-hidden="true">${icon('check')}</span></a></li>`)
     .join('');
   const toc = page.headings.length
     ? `<nav class="toc" aria-label="${t.onThisPage}"><div class="toc-title">${t.onThisPage}</div><ul>${page.headings.map((h) => `<li class="l${h.level}"><a href="#${h.id}">${h.html ?? esc(h.text)}</a></li>`).join('')}</ul></nav>`

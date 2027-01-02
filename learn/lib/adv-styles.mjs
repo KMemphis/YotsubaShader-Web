@@ -17,7 +17,7 @@ const FN = {
   spirv: {
     sign: 'FSign', fract: 'Fract', mix: 'FMix', dFdx: 'OpDPdx', dFdy: 'OpDPdy', discard: 'OpKill', dot: 'OpDot', abs: 'FAbs', min: 'FMin', max: 'FMax', clamp: 'FClamp',
     sin: 'Sin', cos: 'Cos', acos: 'Acos', atan: 'Atan', floor: 'Floor', cross: 'Cross', normalize: 'Normalize', length: 'Length', sqrt: 'Sqrt', smoothstep: 'SmoothStep',
-    step: 'Step', exp: 'Exp', pow: 'Pow', reflect: 'Reflect', fwidth: 'OpFwidth', log2: 'Log2', log: 'Log', round: 'Round', distance: 'Distance', inversesqrt: 'InverseSqrt', exp2: 'Exp2',
+    step: 'Step', exp: 'Exp', pow: 'Pow', reflect: 'Reflect', refract: 'Refract', fwidth: 'OpFwidth', log2: 'Log2', log: 'Log', round: 'Round', distance: 'Distance', inversesqrt: 'InverseSqrt', exp2: 'Exp2',
   },
 };
 const ATAN2 = { hlsl: 'atan2', msl: 'atan2', wgsl: 'atan2', spirv: 'Atan2' };
@@ -115,7 +115,7 @@ function vectorSize(text, code) {
 }
 
 /** shaders that hang from a base without textures and declare their own: they also need the sampler */
-const OWN = /\bnamespace (?:ShadersExpertos|ExpertShaders|ShadersProduccion|ProductionShaders);/;
+const OWN = /\bnamespace (?:ShadersExpertos|ExpertShaders|ShadersProduccion|ProductionShaders|ShadersBlender|BlenderShaders);/;
 /** in these projects every class with a model inherits the three textures and the sampler of the base, in 2, 3, 4 and 5 */
 const INHERIT = /(?<=^public (?:abstract )?class \w+ : )(?=(?:Material|Suelo|Ground|Paisaje|Landscape|PaisajeGuardado|StoredLandscape|PiedraDelPatio|CourtyardStone|LienzoConMovimiento|CanvasWithMotion)\b)/m;
 
@@ -180,7 +180,7 @@ export function toStyle(code, style, lang) {
     const three = /\b(Tres|Three)\(\w+\.sample\(/.exec(out)?.[1], shared = /\bnamespace (?:ShadersProduccion|ProductionShaders);/.test(out);
     // here the two bases of every shader have the function, so the other type goes next to it
     if (shared) out = out.replace(/\bvec4 (\w+) = (\w+\.read\()/g, 'vec4<float> $1 = $2').replace(/(    protected static vec3 (Tres|Three)\(vec4 v\)\n    \{\n.*\n    \}\n)/, (all, f, name) => `${f}\n    // ${METAL_READ[lang]}\n    protected static vec3 ${name}(vec4<float> v)\n    {\n        return new vec3(v.X, v.Y, v.Z);\n    }\n`);
-    if (three && !shared && /\babstract class\b/.test(out)) out = out.replace(/(\[sampler\(\d+\)\] protected Sampler \w+;\n)/, `$1\n    // ${METAL_READ[lang]}\n    protected static vec3 ${three}(vec4<float> v)\n    {\n        return new vec3(v.X, v.Y, v.Z);\n    }\n`);
+    if (three && !shared && /\babstract class\b|\bnamespace (?:ShadersBlender|BlenderShaders);/.test(out)) out = out.replace(/(\[sampler\(\d+\)\] protected Sampler \w+;\n)/, `$1\n    // ${METAL_READ[lang]}\n    protected static vec3 ${three}(vec4<float> v)\n    {\n        return new vec3(v.X, v.Y, v.Z);\n    }\n`);
   }
   // The vertex input of HLSL names what each value is: POSITION, NORMAL and TEXCOORD.
   if (style === 'hlsl') out = out.replace(/(public struct \w+\s*\{)([^}]*)(\})/g, (all, open, body, close) => (/ Position;/.test(body) && !body.includes('SV_Position')

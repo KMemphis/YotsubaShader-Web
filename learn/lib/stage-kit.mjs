@@ -2,7 +2,7 @@
 // Moments are written '#block.sentence' (see bindSpeech in stage.mjs).
 import fs from 'node:fs';
 const read = (f) => (fs.existsSync(new URL(f, import.meta.url)) ? JSON.parse(fs.readFileSync(new URL(f, import.meta.url), 'utf8')) : { en: {}, es: {} });
-const CLIPS = { advanced: read('./clips.json'), expert: read('./clips-expert.json'), production: read('./clips-production.json') }; // seconds of every action in the Shader Viewer recordings
+const CLIPS = { advanced: read('./clips.json'), expert: read('./clips-expert.json'), production: read('./clips-production.json'), blender: read('./clips-blender.json') }; // seconds of every action in the Shader Viewer recordings
 export const L = (en, es) => ({ en, es });
 export const cs = (title, code) => ({ title, code, lang: 'csharp' });
 export const kick = (en, es, x) => ({ k: 'kicker', text: L(en, es), ...x });
@@ -35,6 +35,11 @@ export function chain(at, ...parts) {
 export const tr = (v) => (Array.isArray(v) ? L(v[0], v[1]) : v);
 export const see = (name, keys, x) => clip(name, keys, x, 'expert');
 export const watch = (name, keys, x) => clip(name, keys, x, 'production');
+/** Blender tutorial: `act` is a recording of Blender (one for both languages), `hub` one of the Shader Viewer, `mesh` a model being made */
+export const act = (name, keys, x) => clip('b-' + name, keys, { src: `/assets/blender/clips/${name}.mp4`, ...x }, 'blender');
+export const hub = (name, keys, x) => clip(name, keys, x, 'blender');
+export const mesh = (src, seq, x) => ({ k: 'mesh', ...(typeof src === 'string' ? { src: `/assets/blender/mesh/${src}.json` } : { states: src }), seq, ...x });
+export const pic = (name, at, x) => ({ k: 'img', src: `/assets/blender/${name}.jpg`, w: 92, at, ...x });
 export const mono = (at, t, x) => ({ k: 'text', cls: 's-mono', text: tr(t), at, ...x });
 /** a picture drawn by a fragment: U is the place in it (0 to 1, y up), T the time, A to F the params */
 export const plane = (at, frag, x) => ({ k: 'plane', at, w: 84, aspect: 1.6, frag, ...x });

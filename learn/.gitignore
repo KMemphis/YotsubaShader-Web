@@ -13,3 +13,10 @@ audio/*/production/*/*.mp3
 !audio/*/production/*/*.msl.mp3
 !audio/*/production/*/*.wgsl.mp3
 !audio/*/production/*/*.spirv.mp3
+# published from KMemphis/YotsubaShader.Blender and .Blender.2 (node tools/publish-media.mjs <checkout> blender, or blender2)
+content/assets/blender/**/*.mp4
+content/assets/blender/**/*.blend
+content/assets/blender/**/*.glb
+audio/*/blender/**/*.mp3
+audio/*/blender.mp3
+audio/*/blender.*.mp3

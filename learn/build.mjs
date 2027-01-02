@@ -100,7 +100,7 @@ function build() {
           if (!meta.title) errors.push(`content/${lang}/${s.id}/${f}: frontmatter "title" is required`);
           return {
             id: slug, slug, file: `${s.id}/${f}`, rel: `${s.id}/${f}`, route: route?.id || null,
-            title: meta.title || slug, summary: meta.summary || '', status: meta.status === 'planned' ? 'planned' : 'current',
+            title: meta.title || slug, part: meta.part || '', summary: meta.summary || '', status: meta.status === 'planned' ? 'planned' : 'current',
             order: typeof meta.order === 'number' ? meta.order : slug === 'index' ? -1 : 1000, body,
             video: videoInfo(lang, meta.video), only: own ? route.styles ?? null : null, sampler: own ? route.sampler : undefined,
             redirect: meta.redirect || '',
@@ -153,7 +153,7 @@ function build() {
         const ctx = {
           t: { ...UI[lang] },
           only: page.only, sampler: page.sampler,
-          styles: s.styles ? lang : null, // written once in the GLSL style, shown in the five (lib/adv-styles.mjs)
+          styles: s.styles && (s.styles !== 'code' || /^```csharp/m.test(page.body)) ? lang : null, // written once in the GLSL style, shown in the five (lib/adv-styles.mjs)
           resolveLink(href) {
             if (/^(\/|#|mailto:)/.test(href)) return href;
             const [file, hash] = href.split('#');
@@ -222,7 +222,7 @@ function build() {
           return;
         }
         let stage = null, stageStyles = null;
-        const styled = !!SECTIONS.find((x) => x.id === set.section).styles;
+        const kindOf = SECTIONS.find((x) => x.id === set.section).styles, styled = !!kindOf && (kindOf !== 'code' || page.usesStyles);
         const scenes = stages.get(`${set.section}/${page.slug}`);
         if (scenes) {
           const r = resolveStage(scenes, lang, Object.keys(LANGS), (page.route && ROUTE_TEXT[page.route]?.[lang]?.vars) || {}, page.route, page.only?.[0]);
